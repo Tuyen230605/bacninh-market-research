@@ -1,0 +1,10 @@
+{
+  "release_id": "bn-2026-12-18",
+  "_note": "Chỉ chứa tham số khởi tạo (mã vùng, tọa độ, trọng số). KHÔNG chứa kết quả tính – mọi số liệu lấy live từ API (TECH §14).",
+  "compare": ["09187", "09265", "09496"],
+  "focus_ward": "09265",
+  "target": "convenience",
+  "radius": { "A": [106.0763, 21.1861], "B": [106.1420, 21.1578], "radius_m": 1000, "categories": [] },
+  "weights_alt": { "density": 0.25, "competition": 0.5, "road": 0.15, "business": 0.1 },
+  "camera": { "bbox": [106.0325, 21.0021, 106.2702, 21.2280] }
+}

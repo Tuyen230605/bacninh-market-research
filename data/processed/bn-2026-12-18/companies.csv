@@ -1,0 +1,243 @@
+company_id,tax_code,legal_name,sector_code,vsic_hint,sector_label,sector_method,status,source_id,source_locator,verified_at,site_count
+C-abb-elds,,Nhà máy ABB ELDS,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/13614826894,,1
+C-acecook-bac-ninh,,Công ty Cổ phần Acecook Chi nhánh Bắc Ninh,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,way/1550064142,,1
+C-advanex,,Công ty Advanex Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/12829549144,,1
+C-air-liquide,,Công ty AIR LIQUIDE Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1414264338,,1
+C-akzonobel,,Công ty TNHH AkzoNobel Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1421284542,,1
+C-amkor-technology,,Công ty TNHH Amkor Technology Việt Nam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/1510454597,,1
+C-amors-vina,,아모스 Amors Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/12832833402,,1
+C-anh-khoa-phat,,Công ty TNHH Anh Khoa Phát,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14073991910,,1
+C-anyone-vina,,Công ty Anyone Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1327415909,,1
+C-asean-tire,,Công ty TNHH Asean Tire,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1550059348,,1
+C-bao-bi-yuto,,Công ty TNHH Bao bì YUTO Việt Nam,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1416479040,,1
+C-bao-hiem-vietinbank-dong-bac,,Bảo hiểm VietinBank Đông Bắc,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13923364974,,1
+C-bao-hiem-xa-hoi,,bảo hiểm xã hội,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/11409410294,,1
+C-bao-hiem-xa-hoi-co-so-gia-binh,,Bảo hiểm xã hội cơ sở Gia Bình,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1489160267,,1
+C-bao-hiem-xa-hoi-co-so-luong-tai,,Bảo hiểm xã hội cơ sở Lương Tài,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1489351283,,1
+C-bao-hiem-xa-hoi-thanh-pho-bac-ninh,,Bảo hiểm xã hội Thành phố Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1469832378,,2
+C-bao-viet-bac-ninh,,Bảo Việt Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1031048334,,1
+C-be-tong-68,,Công ty Bê Tông 68,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/12832833404,,1
+C-be-tong-duc-an,,công ty bê tông đức an,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/5690378523,,1
+C-betterial-film-technology,,Công ty TNHH Betterial Film Technology Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510552119,,1
+C-bien-the-hitachi-energy,,Nhà máy biến thế Hitachi Energy,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/13614826892,,1
+C-bong-den-phich-nuoc-rang-dong,,Công ty Cổ phần Bóng đèn Phích nước Rạng Đông,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1410367041,,1
+C-bujeon-electronic,,Công Ty TNHH Bujeon Việt Nam Electronic,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/1417700121,,1
+C-buu-cuc-j-t-bich-dong-thai-nguyen,,"Bưu cục J&T Bích Động, Thái Nguyên",services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/11409436272,,1
+C-bw-esr-nam-son-hap-linh-logistics-park,,BW ESR Nam Son Hap Linh Logistics Park,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,way/1569045918,,1
+C-cang-can-tan-cang-que-vo,,Cảng cạn Tân Cảng Quế Võ,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,way/973597471,,1
+C-cang-cat-kinh-dap-cau,,Cảng cát Công ty Kính Đáp Cầu,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1389858876,,1
+C-cang-chuyen-dung-day-chuyen-sang-tuyen-cat,,Cảng chuyên dùng & Dây chuyền sàng tuyển cát,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/962700112,,1
+C-cang-dap-cau,,Cảng Đáp Cầu,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,way/962700176,,1
+C-cang-tan-chi,,Cảng Tân Chi,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,way/1532229542,,1
+C-cang-tri-phuong,,Cảng Tri Phương,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,way/1454689969,,1
+C-canon,,Công ty TNHH Canon Việt Nam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/654638714,,2
+C-cathay-life,,Cathay Life,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14098947845,,1
+C-che-tao-lilama-69-1,,Nhà máy Chế tạo (LILAMA 69.1),other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1414264337,,1
+C-cho-luc-nam,,Chợ Lục Nam,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/5690345821,,1
+C-co-khi-coteccons,,Nhà máy cơ khí Coteccons,mechanical,C24-30,Cơ khí – kim loại – ô tô,keyword,unknown,SRC-OSM,way/1550059347,,1
+C-co-khi-xay-dung-so-2-ha-bac,,Công ty Cổ phần Cơ khí xây dựng số 2 Hà Bắc,mechanical,C24-30,Cơ khí – kim loại – ô tô,keyword,unknown,SRC-OSM,way/1222693356,,1
+C-coma-26,,Công ty Coma 26,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1414264339,,1
+C-comg-ty-sach-va-thiet-bi-truong-hoc-bac-ninh,,Cômg ty Cổ phần Sách và Thiết bị Trường học Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13814740987,,1
+C-cong-nghe-afar,,Công ty TNHH Công nghệ AFAR Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1540737212,,1
+C-cong-nghe-ky-thuat-cao-hi-p,,Công ty TNHH Công nghệ Kỹ thuật cao Hi-P Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1424915727,,1
+C-cong-nghe-semicomm,,CÔNG TY TNHH CÔNG NGHỆ SEMICOMM VIỆT NAM,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13483050283,,1
+C-cong-nghe-thuc-pham-chau-a-san-xuat-mi-an-lien-g,,Công ty Công nghệ Thực phẩm Châu Á - Nhà máy sản xuất Mì ăn liền & Gia vị,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,way/1550059346,,1
+C-cong-nghe-tu-dong-hoa-trung-viet-trung,,Công Ty TNHH Công Nghệ Tự Động Hóa Trung Việt Trung,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14096264852,,1
+C-cong-nghe-we-go,,Công ty TNHH Công nghệ We Go Việt Nam,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13705950186,,1
+C-cong-nghiep-jushun,,Công ty TNHH Công nghiệp Jushun Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1540737210,,1
+C-cong-nghiep-kimsen,,Công ty Cổ phần Công nghiệp KIMSEN,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1558157819,,1
+C-cua-hang-vlxd-anh-quan,,Cửa hàng VLXD Anh Quân,mechanical,C24-30,Cơ khí – kim loại – ô tô,keyword,unknown,SRC-OSM,node/13430458078,,1
+C-cua-hang-vlxd-thuy-anh,,Cửa hàng VLXD Thúy Anh,mechanical,C24-30,Cơ khí – kim loại – ô tô,keyword,unknown,SRC-OSM,node/13430458080,,1
+C-cum-cn-thanh-van-bac-giang,,Cụm CN Thanh Vân - Bắc Giang,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1467206617,,1
+C-dai-phat,,Công Ty Cổ Phần Đại Phát,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/13614826895,,1
+C-dau-tu-phat-trien-ha-tang-viglacera,,Công ty đầu tư phát triển hạ tầng Viglacera,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1524792862,,1
+C-dau-tu-phat-trien-nha-bac-ninh,,Công ty Cổ phần Đầu tư Phát triển nhà Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1463736773,,1
+C-dau-tu-tm-dv-quoc-bao,,Công ty TNHH Đầu tư TM&DV Quốc Bảo,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14074119725,,1
+C-dau-tu-va-thuong-mai-linda,,Công ty TNHH Đầu tư và Thương mại Linda,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14101235415,,1
+C-deli,,Công ty TNHH Deli Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510449849,,1
+C-dia-oc-sgo,,Công ty Cổ phần Địa ốc SGO,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14275547834,,1
+C-dich-vu-dia-oc-dat-xanh-mien-bac,,Công ty Cổ Phần Dịch Vụ & Địa Ốc Đất Xanh Miền Bắc,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14489085251,,1
+C-dien-co-shihlin-vseec,,Công Ty TNHH Điện Cơ Shihlin Việt Nam (VSEEC),other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1583542553,,1
+C-dien-luc-bac-ninh,,Công ty Điện lực Bắc Ninh,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1469832375,,1
+C-dien-luc-bac-ninh-dien-luc-thanh-pho-bac-ninh,,Công ty Điện lực Bắc Ninh - Điện lực Thành phố Bắc Ninh,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1430445677,,1
+C-dien-luc-que-vo,,Điện lực Quế Võ,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1464136993,,1
+C-dien-luc-thanh-pho-bac-ninh-cu,,Điện lực Thành phố Bắc Ninh (cũ),energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1367718083,,1
+C-dien-luc-thanh-pho-tu-son,,Điện lực Thành phố Từ Sơn,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1423072725,,1
+C-dien-luc-tien-du,,Điện lực Tiên Du,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1447728082,,1
+C-dien-luc-yen-phong,,Điện lực Yên Phong,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1435144893,,1
+C-dien-nissin-nissin-electric,,Công ty TNHH Điện Nissin Việt Nam - Nissin Electric,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1550059349,,1
+C-dien-rac-gcep,,Nhà máy điện rác GCEP,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1462475715,,1
+C-dien-tu-streamax,,CÔNG TY TNHH ĐIỆN TỬ STREAMAX (VIỆT NAM),electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,node/13614826896,,1
+C-dk-uil,,Công ty DK UIL,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1417700117,,1
+C-dong-binh,,Công ty Cổ phần Đông Bình,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1489181619,,1
+C-dreamtech,,DREAMTECH,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1583542550,,1
+C-duong-bo-bac-ninh,,Công ty Cổ phần Đường bộ Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1576936916,,1
+C-duong-tuan,,Công ty TNHH Dương Tuấn,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/4353599245,,1
+C-eastern-intelligent,,CÔNG TY TNHH EASTERN INTELLIGENT VIỆT NAM,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/13949032139,,1
+C-elegant-team-manufacturer,,Công Ty TNHH Elegant Team Manufacturer,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1421284539,,1
+C-esd-korea-vina,,Công ty TNHH ESD Korea Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1416479039,,1
+C-farm-complex,,Farm Complex,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/859436908,,1
+C-foxconn-dong-vang,,Nhà máy Foxconn Đồng Vàng,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/897187648,,1
+C-foxconn-fushan-technology,,Foxconn - Fushan Technology Việt Nam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/1583542548,,1
+C-ga-giong-dabaco,,Công ty TNHH MTV Gà Giống DABACO,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1424624181,,1
+C-gach-nam-son,,Nhà máy gạch Nam Sơn,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,node/13001807937,,1
+C-gach-toan-duyen,,Nhà máy gạch Toàn Duyên,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/13001807938,,1
+C-gach-tuynel-luc-nam,,gạch tuynel lục Nam,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/5690345621,,2
+C-galaxy-logistics,,Công ty Galaxy Logistics VN,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,node/12819975564,,1
+C-gian-technology,,Công ty TNHH Gian Technology Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1540737211,,1
+C-giao-duc-marisstella,,Công ty TNHH Giáo dục Marisstella,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14077978457,,1
+C-giao-nhan-quoc-te-overland-quickly,,CÔNG TY TNHH GIAO NHẬN QUỐC TẾ OVERLAND QUICKLY VIỆT NAM,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12819975571,,1
+C-goldsun,,Công ty cổ phần Goldsun Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1419184007,,1
+C-gom-duc-thinh,,Gốm Đức Thịnh,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/12882572447,,1
+C-gom-hong-khanh,,Gốm Hồng Khánh,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/12882572444,,1
+C-gom-su-long-phuong,,Công ty CP Gốm sứ Long Phương,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1545900007,,1
+C-h-s-tech,,H&S Tech,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/12817338321,,1
+C-ha-do-kinh-bac,,Công Ty Cổ phần Hà Đô Kinh Bắc,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14097203589,,1
+C-haiha-kotobuki,,Công ty TNHH Haiha Kotobuki,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/13620570890,,1
+C-hanaro-tns,,Công ty TNHH HANARO TNS Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510451050,,1
+C-hanaro-tns-logistics-center-i,,Hanaro TNS Logistics Center I,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,way/1550497799,,1
+C-hanwha-vision,,Công ty TNHH Hanwha Vision,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1421284536,,1
+C-hyosung-financial-system-vina,,Công ty TNHH Hyosung Financial System Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1435605455,,1
+C-hzo,,HZO Vietnam Company Limited,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1564298612,,1
+C-in-va-bao-bi-chau-thai-son,,Công Ty TNHH In và Bao Bì Châu Thái Sơn,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1417700123,,1
+C-in-va-bao-bi-goldsun,,Công ty Cổ phần in và bao bì Goldsun,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1496592265,,1
+C-ja-solar,,Công ty TNHH JA Solar Việt Nam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/654611706,,1
+C-khai-thac-cong-trinh-thuy-loi-thanh-pho-bac-ninh,,Xí nghiệp khai thác công trình thủy lợi thành phố Bắc Ninh (cũ),services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13460627437,,1
+C-kho-vttb-dien-luc-bac-ninh,,Kho VTTB Công ty Điện Lực Bắc Ninh,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,node/13760422545,,1
+C-khoa-hoc-ky-thuat-goertek-vina,,Công ty TNHH Khoa học Kỹ thuật Goertek Vina,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/1416479037,,3
+C-khu-vac,,Khu VAC,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1467221102,,1
+C-kim-loai-tam-gsc,,Công Ty TNHH Kim Loại Tấm GSC,mechanical,C24-30,Cơ khí – kim loại – ô tô,keyword,unknown,SRC-OSM,node/12832833403,,1
+C-kinh-doanh-than-bac-lang,,Công ty Cổ phần kinh doanh than Bắc Lạng,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1410516607,,1
+C-kinh-noi,,Công ty TNHH Kính Nổi Việt Nam,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/654611705,,1
+C-kinh-viglacera-dap-cau,,Công Ty Cổ Phần Kính Viglacera Đáp Cầu,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1174779016,,1
+C-kostat-vina,,Công ty TNHH KOSTAT Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1564298613,,1
+C-kuan-can-vina,,Công ty TNHH Kuan Can Vina,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13990353260,,1
+C-kurabe-industrial-bac-ninh,,Công ty TNHH KURABE INDUSTRIAL Bắc Ninh,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1583542551,,1
+C-lien-minh-hop-tac-xa-thanh-pho-bac-ninh,,Liên Minh Hợp tác xã Thành phố Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1467619127,,1
+C-lilama-69-1,,Công ty Cổ phần Lilama 69-1,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1534841591,,1
+C-lock-lock-hn-bac-ninh,,Công ty TNHH Lock&Lock HN - Chi nhánh Bắc Ninh,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1550497798,,1
+C-logistics-npl-ha-noi-kho-nam-son-hap-linh-bac-ni,,Công ty CP Logistics nPL Hà Nội (Kho Nam Sơn Hạp Lĩnh - Bắc Ninh),chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1424915728,,1
+C-logistics-quoc-te-excellent,,Công ty TNHH Logistics Quốc tế Excellent,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,node/14096264851,,1
+C-logisvalley,,LogisValley,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510451049,,1
+C-long-thuan,,Cong ty TNHH Long Thuan,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/5141145928,,1
+C-ls-electric,,LS Electric,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510449842,,1
+C-lyntec-ha-noi,,Công ty TNHH LYNTEC Hà Nội Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1583542552,,1
+C-manulife-van-phong-bac-ninh,,Manulife Việt Nam - Văn phòng Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12875581732,,1
+C-may-dap-cau,,Công ty May Đáp Cầu,textile,C13-15,Dệt may – da giày,keyword,unknown,SRC-OSM,way/962694008,,1
+C-megaelec,,MegaElec,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1583542549,,1
+C-mha-bac-ninh,,Công ty Cổ phần MHA Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13760042439,,1
+C-mirae-eec,,Công Ty TNHH MIRAE EEC,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1421284537,,1
+C-mobifone,,Mobifone,it_services,J,CNTT – viễn thông,keyword,unknown,SRC-OSM,node/13667047331,,1
+C-moi-truong-do-thi-hung-phat,,Công ty TNHH Môi trường Đô thị Hùng Phát,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,node/12854458621,,1
+C-moi-truong-viet-tien,,Công ty Môi Trường Việt Tiến,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1462475864,,1
+C-nhat-minh-group,,Công Ty TNHH NHẬT MINH GROUP,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12819975573,,1
+C-nhiet-dien-son-dong,,Nhà máy Nhiệt điện Sơn Động,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/549956787,,1
+C-niigata,,"NIIGATA VIETNAM CO., LTD",other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510827620,,1
+C-nong-nghiep-cnc-ho-guom-bac-ninh,,Công ty TNHH Nông nghiệp CNC Hồ Gươm Bắc Ninh,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1482615572,,1
+C-nong-nghiep-cong-nghe-cao-dabaco,,Công ty TNHH Nông nghiệp Công nghệ cao Dabaco,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1424624182,,1
+C-nuoc-sach-bac-ninh,,Công ty Cổ phần Nước sạch Bắc Ninh,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1576936919,,1
+C-p-q-tech-vina,,"P&Q Tech Vina Co., Ltd",other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1557505353,,1
+C-peony,,Công ty TNHH Peony,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1583542564,,1
+C-phan-dam-va-hoa-chat-ha-bac,,Công ty Cổ phần Phân đạm và Hóa chất Hà Bắc,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/628676102,,1
+C-phat-trien-bat-dong-san-tien-phong,,Công ty Cổ phần phát triển bất động sản Tiên Phong,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14097397344,,1
+C-phat-trien-cong-nghe-va-thuong-mai-quoc-te-sky-l,,CÔNG TY TNHH PHÁT TRIỂN CÔNG NGHỆ VÀ THƯƠNG MẠI QUỐC TẾ SKY LINE,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12875651423,,1
+C-philoptics,,"Philoptics Viet Nam Co., Ltd",electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,node/12875629084,,1
+C-phuoc-thinh-logistics,,"Phước Thịnh Logistics CO.,LTD",logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,node/12825969513,,1
+C-quan-ly-chuoi-cung-ung-quoc-te-jusda,,Công ty TNHH Quản lý Chuỗi cung ứng Quốc tế JUSDA Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1422809317,,2
+C-quang-cao-nguyen-khang-bac-ninh,,Công ty Quảng Cáo Nguyễn Khang Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13550942646,,1
+C-quy-tin-dung-nhan-dan-dinh-to,,Quỹ tín dụng Nhân dân Đình Tổ,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1540727655,,1
+C-quy-tin-dung-nhan-dan-ho-hoai-thuong,,Quỹ tín dụng Nhân dân Hồ Hoài Thượng,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1533188244,,1
+C-samsung-display,,Samsung Display Vietnam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/482838714,,1
+C-samsung-electronics,,Samsung Electronics Việt Nam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/482838960,,1
+C-samsung-sdi,,Samsung SDI Việt Nam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/654611704,,1
+C-san-giao-dich-bat-dong-san-dabaco,,Sàn giao dịch bất động sản Dabaco,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13479441008,,1
+C-san-lap-mat-bang,,san lấp mặt bằng,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/5690377321,,2
+C-san-xuat-bat-nhua-hiep-quang,,Nhà máy sản xuất bạt nhựa Hiệp Quang,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,node/12466989787,,1
+C-san-xuat-bien-the-hbt,,Công ty Cổ phần sản xuất biến thế HBT Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,node/13614826893,,1
+C-san-xuat-cua-thinh-kiem,,Công ty Sản xuất Cửa Thịnh Kiệm,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1497387909,,1
+C-san-xuat-duoc-pham-bac-ninh-baniphar,,Nhà máy sản xuất Dược phẩm Bắc Ninh - BANIPHAR,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1417700120,,1
+C-san-xuat-thuong-mai-viet-phat,,Công ty Sản xuất & Thương mại Việt Phát,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12819975563,,1
+C-san-xuat-tmdv-quang-huy,,Công ty Cổ phần Sản xuất TMDV Quang Huy,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13898900500,,1
+C-sehyun-tech,,Công ty TNHH SEHYUN TECH Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1417700122,,1
+C-sie-vina,,Công ty TNHH SIE VINA,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510827619,,1
+C-sinh-hoc-duoc-pham-ba-dinh,,Công ty Cổ Phần Sinh Học Dược Phẩm Ba Đình,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1414264340,,1
+C-sinh-hoc-hoan-cau,,Công ty TNHH Sinh học Hoàn Cầu,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1466195328,,1
+C-slp-bac-ninh-logistics,,SLP Bac Ninh Logistics,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,way/1540737209,,1
+C-slp-park-nam-son-hap-linh,,SLP Park Nam Son - Hap Linh,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1434059055,,1
+C-slp-park-yen-phong,,Công ty TNHH SLP Park Yên Phong,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1510552118,,1
+C-son-sakura,,Công ty TNHH Sơn Sakura Việt Nam,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1421284543,,1
+C-son-zhao,,Công ty TNHH Sơn Zhao,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,node/13098434477,,1
+C-spica-elastic,,Công ty TNHH Spica Elastic Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1421284540,,1
+C-sua-dau-nanh-vinasoy-bac-ninh,,Nhà máy Sữa đậu nành Vinasoy Bắc Ninh,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,way/1550059345,,1
+C-sua-vinamilk-tien-son,,Nhà máy sữa Vinamilk Tiên Sơn,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,way/1386019888,,1
+C-suga-international,,Công Ty TNHH Suga International (Việt Nam),other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1422809319,,1
+C-t-d-tech-vina,,T&D Tech Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1421284538,,1
+C-tai-chinh-prudential,,Công ty Tài Chính Prudential,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/6545294800,,1
+C-taiwei-cnc-machinery,,Công ty TNHH Taiwei CNC Machinery Việt Nam,mechanical,C24-30,Cơ khí – kim loại – ô tô,keyword,unknown,SRC-OSM,node/13705950124,,1
+C-tap-doan-bac-a,,Công ty TNHH Tập đoàn Bắc Á,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1419184008,,1
+C-tap-doan-dia-oc-the-ky-tk-group,,Công Ty Cổ Phần Tập Đoàn Địa Ốc Thế Kỷ-TK GROUP,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12819975562,,1
+C-tap-doan-dien-tu-micron,,Tập đoàn Điện tử Micron Việt Nam,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/1498235954,,1
+C-tap-doan-khoa-hoc-ky-thuat-hong-hai-foxconn,,Tập đoàn Khoa Học Kỹ Thuật Hồng Hải - Foxconn,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/654638715,,2
+C-tap-doan-vigory,,Công ty Cổ phần Tập đoàn VIGORY,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14394772210,,1
+C-tech-boss,,Công Ty cổ phần Tech Boss,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12875629083,,1
+C-tenma,,Công Ty TNHH Tenma Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1417700119,,1
+C-tep-star,,Công Ty TNHH Tep Star,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/5309636322,,1
+C-tham-may-bac-ninh,,Công ty TNHH Thảm may Bắc Ninh,textile,C13-15,Dệt may – da giày,keyword,unknown,SRC-OSM,way/1467619141,,1
+C-thang-may-bao-minh,,Công ty Thang máy Bảo Minh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13923162189,,1
+C-thanh-long-ha-bac,,Công ty TNHH Thanh Long Hà Bắc,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13685857098,,1
+C-the-wing-fat-printing,,Công ty TNHH The Wing Fat Printing (VIỆT NAM),chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1422809318,,1
+C-thhh-gia-cong-guong-kinh-so-1,,Công Ty THHH Gia công Gương kính số 1,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1324400473,,1
+C-thiet-bi-may-moc-bao-bi-bao-bao,,Công ty TNHH Thiết bị máy móc bao bì Bảo Bảo,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,node/5229537345,,1
+C-thoat-nuoc-va-xu-ly-nuoc-thai-bac-ninh,,Công ty Cổ phần Thoát nước và Xử lý nước thải Bắc Ninh,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/964422489,,1
+C-thuc-an-chan-nuoi-va-nong-nghiep-eh,,Nhà máy Thức ăn chăn nuôi và Nông nghiệp EH Việt Nam,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,way/1550059350,,1
+C-thuc-pham-huu-nghi-huu-nghi-food,,Công ty Cổ phần thực phẩm Hữu Nghị - Hữu Nghị Food,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,way/1510552094,,1
+C-thuc-pham-orion-vina,,Công ty TNHH Thực phẩm Orion Vina,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,way/1550494815,,1
+C-thuoc-la-bac-son,,Công ty Thuốc lá Bắc Sơn,chemical,C20-22,Hóa chất – nhựa – bao bì,keyword,unknown,SRC-OSM,way/1416025499,,1
+C-thuong-mai-dich-vu-logistic-am,,Công ty TNHH Thương mại & Dịch vụ Logistic AM,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,node/12819975566,,1
+C-thuong-mai-va-dich-vu-anh-phu,,Công ty TNHH Thương mại và Dịch vụ Anh Phú,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14156574265,,1
+C-thuong-mai-va-dich-vu-logistics-sieu-viet,,Công ty TNHH Thương mại và Dịch vụ Logistics Siêu Việt,logistics,H49-52,Vận tải – kho bãi,keyword,unknown,SRC-OSM,node/14389374301,,1
+C-thuong-mai-va-dich-vu-tien-hai,,Công ty TNHH Thương mại và Dịch vụ Tiến Hải Việt Nam,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14101235421,,1
+C-thuong-mai-va-du-lich-bac-ninh,,Công ty Cổ phần Thương mại và Du lịch Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13967351541,,1
+C-thuong-mai-xuat-nhap-khau-century,,CÔNG TY TNHH THƯƠNG MẠI XUẤT NHẬP KHẨU CENTURY,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12819975572,,1
+C-tien-thanh-lca,,Công ty TNHH Tiến Thành LCA,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12819975570,,1
+C-tong-bao-hiem-bidv-bic,,Tổng Công ty Bảo hiểm BIDV - BIC,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13923162196,,1
+C-tong-may-dap-cau-may-kinh-bac,,Tổng Công ty May Đáp Cấu - Xí nghiệp may Kinh Bắc,textile,C13-15,Dệt may – da giày,keyword,unknown,SRC-OSM,way/1423914780,,1
+C-tong-phat-trien-do-thi-kinh-bac,,Tổng Công Ty Phát Triển Đô Thị Kinh Bắc,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1417700136,,1
+C-trai-ga-de-trung-thuong-pham-dabaco,,Trại Gà Đẻ Trứng Thương Phẩm DABACO,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1424624183,,1
+C-tram-bien-ap-chieu-sang-ho-dieu-hoa-630kva-35-22,,Trạm biến áp chiếu sáng hồ điều hòa 630kVA - 35(22)/0.4kV,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,way/1569900809,,1
+C-tri-tue-nhan-tao-haizhichen,,Công ty TNHH Trí tuệ nhân tạo HAIZHICHEN Việt Nam,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13661988015,,1
+C-trung-tam-dang-kiem-pt-gtvt-bac-ninh-9902s,,Trung tâm đăng kiểm PT GTVT Bắc Ninh - 9902S,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1176147247,,1
+C-trung-tam-thi-nghiem-dien-bac-ninh,,Trung Tâm Thí Nghiệm Điện Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13760422544,,1
+C-trung-tam-vien-thong-viet-yen,,Trung Tâm Viễn Thông Việt Yên,it_services,J,CNTT – viễn thông,keyword,unknown,SRC-OSM,node/11409418626,,1
+C-tu-dong-hoa-hung-thinh,,Công ty Cổ phần Tự Động Hóa Hưng Thịnh,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1382050112,,1
+C-tu-van-dau-tu-xay-dung-bac-ninh,,Công ty Cổ phần Tư vấn Đầu tư Xây dựng Bắc Ninh,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/13714059905,,1
+C-tu-van-dich-vu-ky-thuat-tai-nguyen-moi-truong-ba,,Công ty Cổ phần tư vấn dịch vụ kỹ thuật Tài nguyên Môi trường Bắc Ninh,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,node/13999463181,,1
+C-tu-van-xay-dung-nong-nghiep-va-phat-trien-nong-t,,Công ty CP tư vấn xây dựng Nông nghiệp và Phát triển nông thôn Bắc Ninh,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/13460627438,,1
+C-va-dau-tu-tv-vina,,CÔNG TY TNHH VÀ ĐẦU TƯ TV VINA,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12819975569,,1
+C-van-phong-giao-dich-bat-dong-san-26-land,,Văn phòng giao dịch bất động sản 26 Land,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14389374305,,1
+C-van-phong-tong-dai-ly-prudential-bac-ninh-1,,Văn phòng Tổng Đại lý Prudential Bắc Ninh 1,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14379529799,,1
+C-van-tai-quoc-te-hh-one,,Công ty TNHH Vận tại Quốc tế HH One Việt Nam,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/14101235416,,1
+C-vat-lieu-chiu-lua-kiem-tinh,,Nhà máy vật liệu chịu lửa kiềm tính Việt Nam,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1492232019,,1
+C-viet-nadia-clothing,,"Viet Nadia Clothing Co.,Ltd.",services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1451507164,,1
+C-viettel-telecom-hk-mobile,,Viettel Telecom - HK Mobile,it_services,J,CNTT – viễn thông,keyword,unknown,SRC-OSM,node/13898374126,,1
+C-viettel-telecom-ho-diep,,Viettel Telecom - Hồ Điệp,it_services,J,CNTT – viễn thông,keyword,unknown,SRC-OSM,node/13898374128,,1
+C-viglacera-yen-phong,,Nhà máy Viglacera Yên Phong,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1558160787,,1
+C-vina-cell-vina-solar,,Vina Cell / Vina Solar,electronics,C26-27,Điện tử – linh kiện,keyword,unknown,SRC-OSM,way/1324296230,,1
+C-vinaphone,,Vinaphone,it_services,J,CNTT – viễn thông,keyword,unknown,SRC-OSM,node/13514503262,,1
+C-vinaphone-hk-mobile,,Vinaphone - HK Mobile,it_services,J,CNTT – viễn thông,keyword,unknown,SRC-OSM,node/13898374127,,1
+C-vinatech-vina,,Công ty TNHH Vinatech Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1468129841,,1
+C-vinh-thang-nha-phan-phoi-san-pham-sua-vinamilk,,Công ty TNHH Vinh Thắng - Nhà phân phối sản phẩm sữa Vinamilk,food,C10-11,Thực phẩm – đồ uống,keyword,unknown,SRC-OSM,node/13955720708,,1
+C-vnpt-bac-ninh,,VNPT Bắc Ninh,it_services,J,CNTT – viễn thông,keyword,unknown,SRC-OSM,way/1557764848,,1
+C-woojeon-vina,,Công Ty TNHH Woojeon Vina,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1417700118,,1
+C-xang-dau-bac-ninh,,Công ty TNHH MTV Xăng dầu Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,way/1524890661,,1
+C-xay-dung-cong-trinh-bao-giai,,Công ty Cổ phần Xây dựng Công trình Bảo Giai,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,node/13990353257,,1
+C-xay-dung-thuy-loi-i,,Công ty Cổ phần xây dựng Thủy lợi I,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/1465630290,,1
+C-xe-khach-bac-ninh,,Công ty Cổ phần xe khách Bắc Ninh,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13718870189,,1
+C-xi-mang-hoang-thach,,Nhà máy xi măng Hoàng Thạch,construction,F/C23,Xây dựng – vật liệu XD,keyword,unknown,SRC-OSM,way/969290135,,1
+C-xnk-cong-nghiep-van-tap,,Công ty TNHH XNK công nghiệp Vân Tập (Việt Nam),services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/12875629086,,1
+C-xu-ly-chat-thai-ran-thuan-thanh,,Nhà máy xử lý chất thải rắn Thuận Thành,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1467189331,,1
+C-xu-ly-moi-truong-sao-sang-bac-ninh,,Công ty TNHH Xử lý môi trường Sao Sáng Bắc Ninh,energy,D,Điện – năng lượng – cấp nước,keyword,unknown,SRC-OSM,node/12842182825,,1
+C-xuat-nhap-khau-va-thuong-mai-shenengpai,,Công ty TNHH Xuất nhập khẩu và Thương mại Shenengpai,services,M-N,Dịch vụ doanh nghiệp – văn phòng,tag,unknown,SRC-OSM,node/13990353259,,1
+C-xuong-do-go-noi-that-hd,,Xưởng Đồ Gỗ Nội Thất HD,wood,C16/C31,Gỗ – nội thất,keyword,unknown,SRC-OSM,node/8735860799,,1
+C-y-duoc-dong-nguyen,,Công ty Cổ phần Y dược Đồng Nguyên,mechanical,C24-30,Cơ khí – kim loại – ô tô,keyword,unknown,SRC-OSM,way/1424958551,,1
+C-yamato-industries,,Công Ty TNHH Yamato Industries Việt Nam,other,,Sản xuất – khác (chưa phân ngành),default,unknown,SRC-OSM,way/1421284541,,1

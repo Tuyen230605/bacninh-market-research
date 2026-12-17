@@ -1,0 +1,15 @@
+{
+  "wards_matched": 99,
+  "expected": 99,
+  "rejects": [],
+  "osm_label_type_differs_from_2026_type": [],
+  "all_valid": true,
+  "province_area_km2_geom": 4711.89,
+  "union_area_km2": 4711.89,
+  "overlap_km2": 0.0025,
+  "gap_km2": 0.0,
+  "outside_km2": 0.0,
+  "gap_ratio": 0.0,
+  "overlap_ratio": 1e-06,
+  "pass": true
+}

@@ -1,0 +1,17 @@
+Kiểm tra tái lập (NFR-07) – chạy lại scripts/build_release.sh trên cùng data/raw
+Thời điểm: 2026-12-17T18:32:20+00:00
+
+companies.csv: KHỚP f5f3d7ec3d5a7cf8
+company_sites.geojson: KHỚP 3ee4dcedd8a28781
+industrial_zones.geojson: KHỚP fb1937825bd985b9
+mapping_wards.csv: KHỚP b2467bd456b6bd5e
+pois.geojson: KHỚP b355561d13be2a31
+population.csv: KHỚP 780c6e59281625f1
+province.geojson: KHỚP 04812d07611885d4
+road_ward_lengths.csv: KHỚP d43a65c1a2387ec9
+roads.geojson: KHỚP 195cd71ead21a6c1
+roads_manifest.json: KHỚP 8439bba9d95e4f12
+sources.csv: KHỚP f744f85e0786b7b6
+wards.geojson: KHỚP e5bdc9d57071717b
+
+Kết quả: 12/12 file khớp checksum SHA-256

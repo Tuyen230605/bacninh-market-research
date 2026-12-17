@@ -1,0 +1,16 @@
+import { defineConfig } from '@playwright/test'
+
+// E2E runs against the demo bundle served by FastAPI (README › Chạy demo). Uses the system Chrome if present.
+export default defineConfig({
+  testDir: './e2e',
+  timeout: 60_000,
+  use: {
+    baseURL: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:8000',
+    viewport: { width: 1366, height: 768 },
+    launchOptions: {
+      executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
+      args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
+    },
+  },
+  reporter: [['list']],
+})

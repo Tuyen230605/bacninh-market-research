@@ -1,0 +1,126 @@
+import { useState } from 'react'
+import { api, isAbort } from '../../api/client'
+import type { Overview } from '../../api/types'
+import Chart, { AXIS } from '../../components/Chart'
+import Kpi from '../../components/Kpi'
+import { fmt, unitName } from '../../lib/format'
+import { POI_COLOR, POI_LABEL, SECTOR_COLOR } from '../../lib/labels'
+import { useAbortable } from '../../lib/useAbortable'
+import { useApp } from '../../store/app'
+import { useData } from '../../store/data'
+
+type TopKey = 'population' | 'density' | 'site_count'
+
+export default function OverviewTab() {
+  const app = useApp()
+  const { meta, wards } = useData()
+  const [ov, setOv] = useState<Overview | null>(null)
+  const [err, setErr] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [top, setTop] = useState<TopKey>('density')
+  const [nonce, setNonce] = useState(0)
+
+  useAbortable(async (signal) => {
+    if (!meta) return
+    setLoading(true)
+    try {
+      const r = await api.get<Overview>('/stats/overview', { release_id: meta.release_id, ward_codes: app.selectedWardCodes, categories: app.categories, sectors: app.sectors, target: app.target }, signal)
+      setOv(r); setErr(null)
+    } catch (e) { if (!isAbort(e)) setErr((e as Error).message) } finally { if (!signal.aborted) setLoading(false) }
+  }, [meta, app.selectedWardCodes.join(), app.categories.join(), app.sectors.join(), app.target, nonce], 120)
+
+  if (err) return <div className="error-box">Không tải được thống kê: {err} <button className="btn small" onClick={() => setNonce((n) => n + 1)}>Thử lại</button></div>
+  if (!ov || !meta) return <div className="skeleton">Đang tải thống kê…</div>
+  const m = ov.metrics
+  const scope = app.selectedWardCodes.length
+    ? app.selectedWardCodes.length === 1 ? unitName(wards[app.selectedWardCodes[0]]?.ward_type ?? 'ward', wards[app.selectedWardCodes[0]]?.name ?? '') : `${app.selectedWardCodes.length} xã/phường đã chọn`
+    : 'Toàn thành phố Bắc Ninh'
+  const topRows = ov.top_wards[top]
+  const ur = ov.urban_rural
+  const focus = app.selectedWardCodes.length === 1 ? wards[app.selectedWardCodes[0]] : null
+
+  return (
+    <div className={`tab-body ${loading ? 'is-loading' : ''}`}>
+      <div className="scope-line"><b>{scope}</b> <span className="muted">· {m.wards_selected} đơn vị · số liệu tính từ release {meta.release_id}</span></div>
+      <div className="kpis">
+        <Kpi label="Dân số có dữ liệu" value={fmt(m.sum_pop_known)} unit="người" note={`Quy mô 2025 · ${m.population_covered_wards}/${m.population_expected_wards} đơn vị có số liệu`} tone="blue" />
+        <Kpi label="Mật độ dân số" value={fmt(m.density)} unit="ng/km²" note="Σ dân / Σ diện tích công bố" tone="blue" />
+        <Kpi label="POI thu thập" value={fmt(m.poi_count)} note={app.categories.length ? `Nhóm: ${app.categories.map((c) => POI_LABEL[c]).join(', ')}` : 'Mọi nhóm · OSM'} tone="orange" />
+        <Kpi label={app.target === 'convenience' ? 'Tiện lợi/siêu thị /10k dân' : 'Cửa hàng mua sắm /10k dân'} value={fmt(m.target_per_10k, 2)} note="Chỉ báo cạnh tranh – POI thu thập" tone="orange" />
+        <Kpi label="Cơ sở DN thu thập" value={fmt(m.site_count)} note={`${fmt(m.company_count_distinct)} pháp nhân khác nhau · mẫu OSM`} tone="purple" />
+        <Kpi label="Đường (km)" value={fmt(m.road_km)} unit="km" note={`Mật độ ${fmt(m.road_density, 2)} km/km²`} tone="gray" />
+      </div>
+
+      {focus && (
+        <div className="card focus-card">
+          <div className="card-title">{unitName(focus.ward_type, focus.name)} <span className="pp-code">{focus.ward_code}</span>
+            <button className="link" onClick={() => app.set({ activeTab: 'compare', compareWardCodes: Array.from(new Set([...app.compareWardCodes, focus.ward_code])).slice(-5) })}>+ So sánh</button>
+            <button className="link" onClick={() => app.set({ selectedWardCodes: [], focusWard: null })}>Xóa chọn</button>
+          </div>
+          <div className="muted small">{focus.in_cohort ? 'Nằm trong tập vùng đủ dữ liệu để chấm điểm cơ hội.' : 'Ngoài tập chấm điểm (độ phủ POI OSM thấp) – xem số liệu nhưng không xếp hạng.'}
+            {focus.converted_by_nq388 ? ' Chuyển từ xã lên phường ngày 20/09/2026 (NQ 388/NQ-UBTVQH16).' : ''}</div>
+        </div>
+      )}
+
+      {ur.ward && ur.commune && !app.selectedWardCodes.length && (
+        <div className="card">
+          <div className="card-title">Đô thị vs nông thôn <span className="muted small">(45 phường / 54 xã)</span></div>
+          <table className="tbl compact">
+            <thead><tr><th></th><th>Phường</th><th>Xã</th></tr></thead>
+            <tbody>
+              <tr><td>Dân số</td><td>{fmt(ur.ward.sum_pop_known)}</td><td>{fmt(ur.commune.sum_pop_known)}</td></tr>
+              <tr><td>Mật độ (ng/km²)</td><td>{fmt(ur.ward.density)}</td><td>{fmt(ur.commune.density)}</td></tr>
+              <tr><td>{app.target === 'convenience' ? 'Tiện lợi/siêu thị /10k dân' : 'Cửa hàng /10k dân'}</td><td>{fmt(ur.ward.target_per_10k, 2)}</td><td>{fmt(ur.commune.target_per_10k, 2)}</td></tr>
+              <tr><td>Mật độ đường (km/km²)</td><td>{fmt(ur.ward.road_density, 2)}</td><td>{fmt(ur.commune.road_density, 2)}</td></tr>
+              <tr><td>Cơ sở DN thu thập</td><td>{fmt(ur.ward.site_count)}</td><td>{fmt(ur.commune.site_count)}</td></tr>
+            </tbody>
+          </table>
+          <div className="insight">💡 Phường chiếm {fmt(((ur.ward.sum_pop_known ?? 0) / (m.sum_pop_known || 1)) * 100)}% dân số trên {fmt(((ur.ward.area_km2 ?? 0) / (m.area_km2 || 1)) * 100)}% diện tích – nhu cầu bán lẻ tập trung, nhưng mức cạnh tranh cũng cao hơn ({fmt(ur.ward.target_per_10k, 1)} so với {fmt(ur.commune.target_per_10k, 1)} cửa hàng/10k dân).</div>
+        </div>
+      )}
+
+      <div className="card">
+        <div className="card-title">Top xã/phường theo
+          <select className="inline" value={top} onChange={(e) => setTop(e.target.value as TopKey)}>
+            <option value="density">mật độ dân số</option>
+            <option value="population">số dân</option>
+            <option value="site_count">số cơ sở DN thu thập</option>
+          </select>
+        </div>
+        {topRows.length ? (
+          <Chart height={Math.max(160, topRows.length * 24 + 30)} onClick={(p) => { const r = topRows[topRows.length - 1 - p.dataIndex]; if (r) { app.set({ focusWard: r.ward_code, selectedWardCodes: [r.ward_code] }); const b = wards[r.ward_code]?.bbox; if (b) app.fly({ bbox: b }) } }}
+            option={{
+              grid: { left: 110, right: 48, top: 6, bottom: 20 },
+              xAxis: { type: 'value', ...AXIS },
+              yAxis: { type: 'category', data: [...topRows].reverse().map((r) => r.name), ...AXIS },
+              tooltip: { trigger: 'axis', valueFormatter: (v: number) => fmt(v) },
+              series: [{ type: 'bar', data: [...topRows].reverse().map((r) => r.value), itemStyle: { color: top === 'site_count' ? '#364fc7' : '#1f5c99', borderRadius: [0, 3, 3, 0] }, label: { show: true, position: 'right', fontSize: 10, formatter: (p: { value: number }) => fmt(p.value) } }],
+            }} />
+        ) : <div className="empty">Không có dữ liệu cho phạm vi lọc</div>}
+        <div className="chart-note">{top === 'site_count' ? 'Cơ sở DN thu thập (mẫu OSM, không phải tổng số DN)' : 'Quy mô dân số 2025 – CV 2896/BNV-CQĐP'} · bấm thanh để xem trên bản đồ</div>
+      </div>
+
+      <div className="grid2">
+        <div className="card">
+          <div className="card-title">Cơ cấu POI</div>
+          <Chart height={210} option={{
+            tooltip: { trigger: 'item' },
+            series: [{ type: 'pie', radius: ['42%', '72%'], avoidLabelOverlap: true, label: { fontSize: 10, formatter: '{b}\n{c}' },
+              data: ov.categories.map((c) => ({ name: POI_LABEL[c.key] ?? c.key, value: c.count, itemStyle: { color: POI_COLOR[c.key] } })) }],
+          }} />
+        </div>
+        <div className="card">
+          <div className="card-title">Cơ cấu ngành (cơ sở)</div>
+          <Chart height={210} option={{
+            grid: { left: 8, right: 30, top: 4, bottom: 4, containLabel: true },
+            xAxis: { type: 'value', show: false },
+            yAxis: { type: 'category', data: [...ov.sectors].reverse().map((s) => s.label), ...AXIS, axisLabel: { fontSize: 9, width: 110, overflow: 'truncate' } },
+            tooltip: { trigger: 'axis' },
+            series: [{ type: 'bar', data: [...ov.sectors].reverse().map((s) => ({ value: s.count, itemStyle: { color: SECTOR_COLOR[s.key] } })), label: { show: true, position: 'right', fontSize: 9 } }],
+          }} />
+        </div>
+      </div>
+      <div className="foot-note">Số đếm POI/DN là <b>số thu thập</b> từ OSM snapshot 16/12/2026, không phải tổng điều tra. Thiếu số liệu hiển thị N/A, không coi là 0.</div>
+    </div>
+  )
+}

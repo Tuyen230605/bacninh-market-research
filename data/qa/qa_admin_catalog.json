@@ -1,0 +1,14 @@
+{
+  "units": 99,
+  "communes": 54,
+  "wards": 45,
+  "unique_codes": true,
+  "rejects": 0,
+  "converted_by_nq388": 12,
+  "mapping_rows": 314,
+  "population_rows": 99,
+  "population_known": 99,
+  "population_sum_known": 3941342,
+  "area_official_sum_km2": 4778.27,
+  "pass": true
+}

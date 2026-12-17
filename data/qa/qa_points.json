@@ -1,0 +1,43 @@
+{
+  "poi_total": 4069,
+  "poi_duplicates_flagged": 93,
+  "poi_by_category": {
+    "transport": 168,
+    "retail": 826,
+    "finance": 171,
+    "public": 1376,
+    "food": 554,
+    "education": 619,
+    "health": 262
+  },
+  "poi_named_share": 0.889,
+  "poi_boundary_ambiguous": 0,
+  "company_candidates": 253,
+  "company_sites": 250,
+  "site_merges": 3,
+  "companies_distinct": 242,
+  "sites_by_sector": {
+    "electronics": 19,
+    "chemical": 16,
+    "construction": 21,
+    "other": 71,
+    "textile": 3,
+    "logistics": 13,
+    "energy": 13,
+    "services": 71,
+    "mechanical": 7,
+    "food": 8,
+    "it_services": 7,
+    "wood": 1
+  },
+  "sites_by_precision": {
+    "area": 4,
+    "parcel": 146,
+    "street": 100
+  },
+  "sites_sector_inferred_share": 0.716,
+  "industrial_zones": 38,
+  "rejects": {
+    "outside_city": 22368
+  }
+}

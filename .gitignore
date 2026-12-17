@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+.env
+frontend/.env
+# dữ liệu thô/trung gian: tải lại hoặc tái tạo bằng scripts/build_release.sh
+data/raw/osm/*.pbf
+data/staging/
+# > 100 MB: committed as roads.geojson.gz (gunzip -k to restore); API runs on api_roads.pkl
+data/processed/*/roads.geojson
+.pytest_cache/
+*.log

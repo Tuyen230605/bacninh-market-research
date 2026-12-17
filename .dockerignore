@@ -1,0 +1,8 @@
+**/node_modules
+**/.venv
+frontend/dist
+data/raw
+data/staging
+data/rejects
+**/__pycache__
+docs

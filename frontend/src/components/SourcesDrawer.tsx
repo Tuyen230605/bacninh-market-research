@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react'
+import { api } from '../api/client'
+import type { Source } from '../api/types'
+import { fmt } from '../lib/format'
+import { useApp } from '../store/app'
+import { useData } from '../store/data'
+
+export default function SourcesDrawer() {
+  const open = useApp((s) => s.sourcesOpen)
+  const set = useApp((s) => s.set)
+  const meta = useData((s) => s.meta)
+  const provider = useData((s) => s.mapProvider)
+  const [src, setSrc] = useState<Source[] | null>(null)
+  useEffect(() => {
+    if (open && meta && !src) api.get<{ items: Source[] }>('/sources', { release_id: meta.release_id }).then((r) => setSrc(r.items)).catch(() => setSrc([]))
+  }, [open, meta, src])
+  if (!open || !meta) return null
+  const rc = meta.row_counts
+  return (
+    <div className="drawer-back" onClick={() => set({ sourcesOpen: false })}>
+      <aside className="drawer" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Nguồn và phương pháp">
+        <div className="drawer-h"><h2>Nguồn, phương pháp & chất lượng</h2><button className="btn ghost" onClick={() => set({ sourcesOpen: false })}>✕</button></div>
+        <section>
+          <h3>Phạm vi & mốc</h3>
+          <ul>
+            <li><b>Thành phố Bắc Ninh</b> trực thuộc Trung ương (NQ 39/2026/QH16), mã cấp tỉnh <b>24</b>, mốc ĐVHC <b>20/09/2026</b>: {meta.units.total} đơn vị = {meta.units.ward} phường + {meta.units.commune} xã (12 xã lên phường theo NQ 388/NQ-UBTVQH16).</li>
+            <li>Ánh xạ đơn vị cũ → mới theo NQ 1658/NQ-UBTVQH15 (314 dòng), dùng làm alias tìm kiếm; không thay mã hiện hành.</li>
+            <li>Release <code>{meta.release_id}</code> · schema {String((meta as unknown as { schema_version?: string }).schema_version ?? '')} · tạo {meta.created_at}</li>
+            <li>Bản đồ nền: {provider === 'wemap' ? 'WeMap GL JS (wemap-gl-js, FIMO) – style và tile từ hạ tầng WeMap' : 'dự phòng CARTO/OSM (WeMap GL JS đã tích hợp, cần VITE_WEMAP_ACCESS_TOKEN)'} · dữ liệu 6 lớp do nhóm xử lý và phục vụ qua API nội bộ.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Dữ liệu trong release</h3>
+          <table className="tbl compact">
+            <tbody>
+              <tr><td>Xã/phường (polygon OSM + mã chính thức)</td><td>{fmt(rc.wards)}</td></tr>
+              <tr><td>Dân số có số liệu</td><td>{fmt(rc.population_known)}/{fmt(rc.population_rows)} – quy mô 2025, CV 2896/BNV-CQĐP</td></tr>
+              <tr><td>Đường (đoạn / km)</td><td>{fmt(rc.roads)} / {fmt(rc.road_km)} km</td></tr>
+              <tr><td>POI (trùng lặp gắn cờ)</td><td>{fmt(rc.pois)} ({fmt(rc.pois_duplicate_flagged)})</td></tr>
+              <tr><td>Cơ sở DN / pháp nhân</td><td>{fmt(rc.company_sites)} / {fmt(rc.companies)} – mẫu thu thập</td></tr>
+              <tr><td>Khu/cụm công nghiệp</td><td>{fmt(rc.industrial_zones)}</td></tr>
+              <tr><td>Tập chấm điểm (cohort)</td><td>{meta.cohort.ward_codes.length} vùng · loại {meta.cohort.excluded_count}</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>Phương pháp chỉ số</h3>
+          <ul className="small">
+            <li>Mật độ dân = dân số / diện tích công bố (km²); tổng hợp nhiều vùng = Σ tử / Σ mẫu.</li>
+            <li>Cạnh tranh = POI mua sắm (hoặc tiện lợi/siêu thị/tạp hóa) × 10.000 / dân số.</li>
+            <li>Mật độ đường = Σ km đoạn đường giao từng xã / km² (đoạn trùng ranh tính 1 lần, mã nhỏ hơn).</li>
+            <li>Mật độ cơ sở DN = cơ sở có độ chính xác ≥ street / km² (không phải số pháp nhân).</li>
+            <li>Điểm cơ hội = 100 × Σ wᵢ·Nᵢ, min–max trên cohort cố định; cạnh tranh đảo chiều; thiếu → loại, không coi là 0.</li>
+            <li>Cohort: dân số xác minh, có diện tích, có đường, ≥ 10 POI và ≥ 2 POI thương mại/10k dân (độ phủ OSM đủ để đo cạnh tranh).</li>
+            <li>Bán kính: geodesic WGS84, đường chim bay; ước tính dân trong vòng theo tỷ lệ diện tích (gắn nhãn ƯỚC TÍNH).</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Nguồn ({src?.length ?? '…'})</h3>
+          <div className="sources">
+            {(src ?? []).map((s) => (
+              <div key={s.source_id} className="src">
+                <div><code>{s.source_id}</code> <b>{s.title}</b></div>
+                <div className="small muted">{s.organization} · dữ liệu {s.data_as_of} · truy cập {s.access_date} · {s.license}</div>
+                <div className="small">{s.locator}{s.notes ? ` – ${s.notes}` : ''}</div>
+                {s.url && <a className="small" href={s.url} target="_blank" rel="noreferrer">{s.url}</a>}
+              </div>
+            ))}
+          </div>
+        </section>
+        <section>
+          <h3>Hạn chế</h3>
+          <ul className="small">
+            <li>POI/DN là <b>mẫu thu thập</b> từ OSM – độ phủ cao ở đô thị lõi, thấp ở nông thôn/phía Bắc Giang cũ; không đại diện toàn bộ.</li>
+            <li>Dân số là quy mô dự kiến 2025 (nguồn thứ cấp), cần đối chiếu niên giám/văn bản gốc; không diễn giải là dân số hiện tại.</li>
+            <li>Ngành DN suy luận từ tên/tag; chưa đối chiếu mã số thuế với Cổng ĐKDN quốc gia.</li>
+            <li>Điểm cơ hội là <b>công cụ sàng lọc khảo sát</b>, không dự báo doanh thu, không cam kết lợi nhuận.</li>
+          </ul>
+          <div className="small muted">© OpenStreetMap contributors (ODbL 1.0) · Wikipedia (CC BY-SA 4.0) · văn bản QPPL công khai.</div>
+        </section>
+      </aside>
+    </div>
+  )
+}

@@ -1,0 +1,42 @@
+{
+  "feature_count": 195283,
+  "total_km": 29554.1,
+  "by_group": {
+    "alley": {
+      "features": 89731,
+      "km": 5228.7
+    },
+    "arterial": {
+      "features": 1895,
+      "km": 1084.0
+    },
+    "expressway": {
+      "features": 425,
+      "km": 223.4
+    },
+    "local": {
+      "features": 78394,
+      "km": 17428.5
+    },
+    "path": {
+      "features": 20696,
+      "km": 2680.3
+    },
+    "secondary": {
+      "features": 1690,
+      "km": 937.3
+    },
+    "tertiary": {
+      "features": 2452,
+      "km": 1971.9
+    }
+  },
+  "named_share": 0.032,
+  "rejected": {
+    "construction_or_proposed": 43,
+    "outside_city": 247245
+  },
+  "ward_length_km": 29554.1,
+  "ward_length_vs_total_ratio": 1.0,
+  "crossed_boundary_clipped": 297
+}

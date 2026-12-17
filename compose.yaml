@@ -1,0 +1,13 @@
+# docker compose up --build  → http://localhost:8000
+# Chưa chạy thử trên máy phát triển (không có Docker); đường chạy chính là scripts/run_demo.sh.
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_WEMAP_ACCESS_TOKEN: ${VITE_WEMAP_ACCESS_TOKEN:-}
+        VITE_WEMAP_STYLE: ${VITE_WEMAP_STYLE:-}
+    ports: ["8000:8000"]
+    environment:
+      RELEASE_ID: ${RELEASE_ID:-bn-2026-12-18}
+    restart: unless-stopped

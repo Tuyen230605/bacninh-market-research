@@ -1,0 +1,790 @@
+{
+  "release_id": "bn-2026-12-18",
+  "status": "published",
+  "created_at": "2026-12-17T18:32:20+00:00",
+  "admin_version": "2026-09-20",
+  "schema_version": "1.2.0",
+  "crs": "EPSG:4326",
+  "bounds": [
+    105.880575,
+    20.969332,
+    107.033577,
+    21.626273
+  ],
+  "default_pop_date": "2025-05-27",
+  "default_pop_type": "admin_scale",
+  "units": {
+    "total": 99,
+    "commune": 54,
+    "ward": 45
+  },
+  "row_counts": {
+    "wards": 99,
+    "pois": 4069,
+    "pois_duplicate_flagged": 93,
+    "company_sites": 250,
+    "companies": 242,
+    "industrial_zones": 38,
+    "roads": 195283,
+    "road_km": 29554.1,
+    "population_rows": 99,
+    "population_known": 99
+  },
+  "gates": {
+    "wards_99": true,
+    "communes_54": true,
+    "urban_wards_45": true,
+    "admin_version": true,
+    "population_fk": true,
+    "poi_ids_unique": true,
+    "site_ids_unique": true,
+    "all_have_source": true,
+    "poi_ward_fk": true,
+    "site_ward_fk": true
+  },
+  "cohort": {
+    "rule": {
+      "population": "verified > 0",
+      "area": "area_km2_official > 0",
+      "roads": "road_km > 0",
+      "poi_coverage_min": 10,
+      "commercial_poi_per_10k_min": 2.0,
+      "confidence_high_per_10k": 10.0
+    },
+    "confidence": {
+      "07615": {
+        "level": "medium",
+        "commercial_poi_per_10k": 2.46
+      },
+      "07654": {
+        "level": "medium",
+        "commercial_poi_per_10k": 7.2
+      },
+      "07777": {
+        "level": "medium",
+        "commercial_poi_per_10k": 2.86
+      },
+      "09169": {
+        "level": "high",
+        "commercial_poi_per_10k": 10.58
+      },
+      "09187": {
+        "level": "high",
+        "commercial_poi_per_10k": 76.19
+      },
+      "09190": {
+        "level": "high",
+        "commercial_poi_per_10k": 36.18
+      },
+      "09247": {
+        "level": "high",
+        "commercial_poi_per_10k": 12.94
+      },
+      "09265": {
+        "level": "high",
+        "commercial_poi_per_10k": 13.51
+      },
+      "09292": {
+        "level": "high",
+        "commercial_poi_per_10k": 24.13
+      },
+      "09367": {
+        "level": "high",
+        "commercial_poi_per_10k": 17.77
+      },
+      "09379": {
+        "level": "medium",
+        "commercial_poi_per_10k": 2.35
+      },
+      "09454": {
+        "level": "medium",
+        "commercial_poi_per_10k": 2.06
+      },
+      "09496": {
+        "level": "medium",
+        "commercial_poi_per_10k": 2.12
+      }
+    },
+    "categories": [
+      "retail",
+      "convenience"
+    ],
+    "ward_codes": [
+      "07615",
+      "07654",
+      "07777",
+      "09169",
+      "09187",
+      "09190",
+      "09247",
+      "09265",
+      "09292",
+      "09367",
+      "09379",
+      "09454",
+      "09496"
+    ],
+    "excluded": [
+      {
+        "ward_code": "07210",
+        "name": "Bắc Giang",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.45/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07228",
+        "name": "Đa Mai",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.19/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07246",
+        "name": "Xuân Lương",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07264",
+        "name": "Tam Tiến",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07282",
+        "name": "Đồng Kỳ",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07288",
+        "name": "Yên Thế",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07294",
+        "name": "Bố Hạ",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07306",
+        "name": "Nhã Nam",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07330",
+        "name": "Phúc Hòa",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07333",
+        "name": "Quang Trung",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07339",
+        "name": "Tân Yên",
+        "reasons": [
+          "Độ phủ POI OSM thấp (4 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07351",
+        "name": "Ngọc Thiện",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07375",
+        "name": "Lạng Giang",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07381",
+        "name": "Tiên Lục",
+        "reasons": [
+          "Độ phủ POI OSM thấp (3 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07399",
+        "name": "Kép",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.23/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07420",
+        "name": "Mỹ Thái",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07432",
+        "name": "Tân Dĩnh",
+        "reasons": [
+          "Độ phủ POI OSM thấp (3 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07444",
+        "name": "Lục Nam",
+        "reasons": [
+          "Độ phủ POI OSM thấp (5 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07450",
+        "name": "Đông Phú",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07462",
+        "name": "Bảo Đài",
+        "reasons": [
+          "Độ phủ POI OSM thấp (4 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07486",
+        "name": "Nghĩa Phương",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07489",
+        "name": "Trường Sơn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07492",
+        "name": "Lục Sơn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (7 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07498",
+        "name": "Bắc Lũng",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07519",
+        "name": "Cẩm Lý",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07525",
+        "name": "Chũ",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07531",
+        "name": "Tân Sơn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07534",
+        "name": "Sa Lý",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07537",
+        "name": "Biên Sơn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07543",
+        "name": "Sơn Hải",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07552",
+        "name": "Kiên Lao",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07573",
+        "name": "Biển Động",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07582",
+        "name": "Lục Ngạn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07594",
+        "name": "Đèo Gia",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07603",
+        "name": "Nam Dương",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07612",
+        "name": "Phượng Sơn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07616",
+        "name": "Tây Yên Tử",
+        "reasons": [
+          "Độ phủ POI OSM thấp (8 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07621",
+        "name": "Vân Sơn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07627",
+        "name": "Đại Sơn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07642",
+        "name": "Yên Định",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07663",
+        "name": "Tuấn Đạo",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07672",
+        "name": "Dương Hưu",
+        "reasons": [
+          "Độ phủ POI OSM thấp (5 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07681",
+        "name": "Yên Dũng",
+        "reasons": [
+          "Độ phủ POI OSM thấp (3 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07682",
+        "name": "Tân An",
+        "reasons": [
+          "Độ phủ POI OSM thấp (2 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07696",
+        "name": "Tiền Phong",
+        "reasons": [
+          "Độ phủ POI OSM thấp (3 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07699",
+        "name": "Tân Tiến",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.46/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07735",
+        "name": "Đồng Việt",
+        "reasons": [
+          "Độ phủ POI OSM thấp (3 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07738",
+        "name": "Cảnh Thụy",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07774",
+        "name": "Tự Lạn",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07795",
+        "name": "Nếnh",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.16/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07798",
+        "name": "Vân Hà",
+        "reasons": [
+          "Độ phủ POI OSM thấp (4 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07822",
+        "name": "Hoàng Vân",
+        "reasons": [
+          "Độ phủ POI OSM thấp (0 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07840",
+        "name": "Hiệp Hòa",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07864",
+        "name": "Hợp Thịnh",
+        "reasons": [
+          "Độ phủ POI OSM thấp (1 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "07870",
+        "name": "Xuân Cẩm",
+        "reasons": [
+          "Độ phủ POI OSM thấp (8 < 10) – rủi ro thiếu dữ liệu cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09193",
+        "name": "Yên Phong",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (2.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09202",
+        "name": "Tam Giang",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.17/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09205",
+        "name": "Yên Trung",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.93/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09208",
+        "name": "Tam Đa",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.54/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09238",
+        "name": "Văn Môn",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.34/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09253",
+        "name": "Nhân Hòa",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.62/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09286",
+        "name": "Nam Sơn",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.15/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09295",
+        "name": "Bồng Lai",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.79/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09301",
+        "name": "Đào Viên",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.29/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09313",
+        "name": "Chi Lăng",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09319",
+        "name": "Tiên Du",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.94/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09325",
+        "name": "Hạp Lĩnh",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.77/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09334",
+        "name": "Liên Bão",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.17/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09340",
+        "name": "Đại Đồng",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.24/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09343",
+        "name": "Tân Chi",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.72/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09349",
+        "name": "Phật Tích",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09370",
+        "name": "Tam Sơn",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.68/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09385",
+        "name": "Đồng Nguyên",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.69/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09400",
+        "name": "Thuận Thành",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (1.34/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09409",
+        "name": "Mão Điền",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.47/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09427",
+        "name": "Trí Quả",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.58/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09430",
+        "name": "Trạm Lộ",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.95/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09433",
+        "name": "Song Liễu",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.31/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09445",
+        "name": "Ninh Xá",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09466",
+        "name": "Cao Đức",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09469",
+        "name": "Đại Lai",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09475",
+        "name": "Nhân Thắng",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.74/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09487",
+        "name": "Đông Cứu",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09499",
+        "name": "Trung Kênh",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09523",
+        "name": "Trung Chính",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      },
+      {
+        "ward_code": "09529",
+        "name": "Lâm Thao",
+        "reasons": [
+          "Độ phủ POI thương mại thấp (0.00/10k dân < 2.0) – số cửa hàng có thể bị thiếu, chưa đủ tin cậy để đo cạnh tranh"
+        ]
+      }
+    ]
+  },
+  "files": {
+    "companies.csv": {
+      "sha256": "f5f3d7ec3d5a7cf861e6836de1781dd3cc2e65d962cc576860f398be6969b5d9",
+      "bytes": 38783
+    },
+    "company_sites.geojson": {
+      "sha256": "3ee4dcedd8a287815ef56b4f4a44b9a86ee962ff54c044c15270e4407dc90745",
+      "bytes": 173181
+    },
+    "industrial_zones.geojson": {
+      "sha256": "fb1937825bd985b9f88d29af106a4c5120f7eb3224e985ada05fe9bb3c64f582",
+      "bytes": 49548
+    },
+    "mapping_wards.csv": {
+      "sha256": "b2467bd456b6bd5e930b3da89184c2720afb00869f4a60d78e6ff36dbd9ec42a",
+      "bytes": 33265
+    },
+    "pois.geojson": {
+      "sha256": "b355561d13be2a3176a09c480591b542e024c753893aed62c626b8cc3e40e081",
+      "bytes": 2070202
+    },
+    "population.csv": {
+      "sha256": "780c6e59281625f1e6f366fc875c0140aa5370a72b7d862eb2b330f9a925d536",
+      "bytes": 26019
+    },
+    "province.geojson": {
+      "sha256": "04812d07611885d48e4307f8d7bb1ab1aba1f82ca5bc9367fd63b749cc958d06",
+      "bytes": 181210
+    },
+    "road_ward_lengths.csv": {
+      "sha256": "d43a65c1a2387ec9083eb6971685dfa49505a707310c3bc58f9ef0c50a2c435f",
+      "bytes": 4658305
+    },
+    "roads.geojson": {
+      "sha256": "195cd71ead21a6c10ab4c4f142bd858f5f0192f3d784d1cd32859559c8569208",
+      "bytes": 115593136
+    },
+    "roads_manifest.json": {
+      "sha256": "8439bba9d95e4f12a115acd6f18ee04cc39f2ebd485f075ce6ac772b7ba0677a",
+      "bytes": 751
+    },
+    "sources.csv": {
+      "sha256": "f744f85e0786b7b66f7cffddb08de1e0bbb993b020ec5538bee043d8ef4d0ffd",
+      "bytes": 2719
+    },
+    "wards.geojson": {
+      "sha256": "e5bdc9d57071717b065702ae0e4b470fba54a90000da59a91c78d36103794d1b",
+      "bytes": 1150784
+    }
+  },
+  "sources": [
+    "SRC-NQ39",
+    "SRC-NQ388",
+    "SRC-NQ1658",
+    "SRC-ADM-CODES",
+    "SRC-POP-2896",
+    "SRC-OSM"
+  ]
+}
