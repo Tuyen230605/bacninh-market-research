@@ -179,6 +179,10 @@ def meta():
         "coverage": {
             "population_wards": f'{m["row_counts"]["population_known"]}/{m["units"]["total"]}',
             "company_sites": m["row_counts"]["company_sites"],
+            "company_sites_used": sum(sum(group.values()) for group in STORE.site_counts.values()),
+            "company_wards": sum(bool(group) for group in STORE.site_counts.values()),
+            "poi_wards": sum(bool(group) for group in STORE.poi_counts.values()),
+            "population_sum": sum(STORE.people(code, *DEFAULT_POP)[0] or 0 for code in STORE.ward_codes),
             "company_note": "Mẫu thu thập từ OSM (cơ sở có tên, tọa độ); không đại diện toàn bộ doanh nghiệp.",
             "poi_note": "POI OSM snapshot 2026-12-16; độ phủ không đồng đều giữa đô thị và nông thôn.",
         },
@@ -321,7 +325,7 @@ def site_detail(site_id: str, store: Store):
     if i is None:
         raise ApiError(404, "NOT_FOUND", "Không tìm thấy cơ sở")
     f = _point_feature(store.sites, i)
-    f["properties"]["company"] = store.companies.get(f["properties"]["company_id"])
+    f["properties"] = {**f["properties"], "company": store.companies.get(f["properties"]["company_id"])}
     return f
 
 

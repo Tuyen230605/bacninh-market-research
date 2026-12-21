@@ -238,3 +238,25 @@ def test_score_quadrant_strategy_consistent_with_medians():
                                  (False, True): "demand_low_comp_low", (False, False): "demand_low_comp_high"}[(hi, lo)]
         assert all(s["position"] >= 0.5 for s in x["strengths"]) and all(w["position"] < 0.5 for w in x["weaknesses"])
         assert x["data_confidence"]["level"] in ("high", "medium")
+
+
+def test_meta_coverage_describes_filtered_points_not_source_size():
+    coverage = c.get("/api/v1/meta").json()["coverage"]
+    assert coverage["company_sites"] == 250
+    assert coverage["company_sites_used"] == 246
+    assert coverage["company_wards"] == 33 and coverage["poi_wards"] == 80
+    assert coverage["population_sum"] == 3941342
+
+
+def test_aggregate_missing_area_omits_that_wards_population_from_density_only():
+    base = dict(target_count=0, poi_count=0, site_count=0, road_km=1)
+    agg = A.aggregate([dict(base, population=1000, area_km2=None), dict(base, population=300, area_km2=3)])
+    assert agg["density"] == 100 and agg["sum_pop_known"] == 1300
+
+
+def test_reading_site_details_does_not_mutate_store():
+    site = STORE.sites.ids[0]
+    before = dict(STORE.sites.props[0])
+    data = get("/api/v1/companies/sites/" + site).json()
+    assert data["properties"]["company"]["company_id"] == before["company_id"]
+    assert STORE.sites.props[0] == before

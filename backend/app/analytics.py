@@ -78,13 +78,14 @@ def aggregate(records: list[dict]) -> dict:
     """Σ numerator / Σ denominator over records that have both terms."""
     with_pop = [x for x in records if x["population"] is not None]
     pop_known = sum(x["population"] for x in with_pop)
-    area_pop = sum(x["area_km2"] for x in with_pop if x["area_km2"])
+    paired = [x for x in with_pop if x["area_km2"] and x["area_km2"] > 0]
+    area_pop = sum(x["area_km2"] for x in paired)
     area_all = sum(x["area_km2"] for x in records if x["area_km2"])
     target = sum(x["target_count"] for x in with_pop)
     return {
         "sum_pop_known": pop_known if with_pop else None,
         "population_covered_wards": len(with_pop),
-        "density": r(pop_known / area_pop, 1) if area_pop else None,
+        "density": r(sum(x["population"] for x in paired) / area_pop, 1) if area_pop else None,
         "poi_count": sum(x["poi_count"] for x in records),
         "site_count": sum(x["site_count"] for x in records),
         "company_count_distinct": None,  # filled by caller (needs set union)
@@ -306,10 +307,10 @@ def score(store: ReleaseStore, pop_date, pop_type, target: str, weights: dict[st
         hi_demand = x["density"] >= stats["density"]["median"]
         lo_comp = x["target_per_10k"] <= stats["competition"]["median"]
         quadrant, strategy = {
-            (True, True): ("demand_high_comp_low", "Ưu tiên mở mới: nhu cầu cao, cạnh tranh dưới trung vị – vào sớm để chiếm vị trí."),
-            (True, False): ("demand_high_comp_high", "Thị trường đã được kiểm chứng nhưng đông đối thủ – cần khác biệt hóa (24/7, gần KCN/trường, dịch vụ bổ sung)."),
-            (False, True): ("demand_low_comp_low", "Thị trường mỏng – mô hình nhỏ, chi phí thấp; theo dõi tăng trưởng dân cư/KCN."),
-            (False, False): ("demand_low_comp_high", "Nhu cầu thấp nhưng đã nhiều cửa hàng – không ưu tiên."),
+            (True, True): ("demand_high_comp_low", "Ưu tiên khảo sát mở mới. Mật độ dân cao và số điểm bán trên đầu người không vượt trung vị. Kiểm tra các đối thủ chưa được ghi nhận."),
+            (True, False): ("demand_high_comp_high", "Mật độ dân và điểm bán đều cao. Khảo sát nhu cầu theo ca, giờ mở cửa và dịch vụ khác biệt."),
+            (False, True): ("demand_low_comp_low", "Mật độ dân thấp. Kiểm tra chi phí mặt bằng và khả năng phục vụ bằng mô hình nhỏ."),
+            (False, False): ("demand_low_comp_high", "Mật độ dân thấp và tỷ lệ điểm bán cao. Xếp sau các vùng khác trong lịch khảo sát."),
         }[(hi_demand, lo_comp)]
         ranked.append({
             "rank": rank[c], "ward_code": c, "name": x["name"], "ward_type": x["ward_type"],
@@ -323,7 +324,7 @@ def score(store: ReleaseStore, pop_date, pop_type, target: str, weights: dict[st
             "weaknesses": [{"key": k, "label": COMPONENT_LABEL[k], "position": round(pos[k], 2)} for k in weaknesses],
             "quadrant": quadrant, "strategy": strategy,
             "market_gap": {"expected_at_median": r(expected, 1), "actual": x["target_count"], "gap": gap,
-                           "note": "Chênh lệch so với mức cửa hàng/10k dân trung vị của cohort: dương = còn dư địa, âm = bão hòa hơn trung vị. Chỉ báo định hướng, không phải nhu cầu thực."},
+                           "note": "Chênh lệch chỉ đo số điểm bán so với trung vị của nhóm. Sức mua và lưu lượng khách cần khảo sát riêng."},
             "robustness_top5": round(top5_hits[c] / sensitivity_runs, 3),
             "data_confidence": store.cohort_confidence.get(c, {"level": "medium"}),
         })
