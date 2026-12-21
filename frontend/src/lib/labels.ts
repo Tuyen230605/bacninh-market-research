@@ -16,8 +16,8 @@ export const ROAD_GROUP_LABEL: Record<string, string> = {
   local: 'Đường dân sinh', alley: 'Ngõ/ngách/dịch vụ', path: 'Đường mòn/đi bộ',
 }
 export const LAYER_LABEL: Record<string, string> = {
-  province: 'Địa giới thành phố', wards: 'Xã/phường (99)', roads: 'Đường/ngõ/ngách', pois: 'Điểm quan tâm (POI)',
-  population: 'Dân số (choropleth)', company_sites: 'Cơ sở doanh nghiệp', industrial_zones: 'Khu/cụm công nghiệp',
+  province: 'Địa giới TP', wards: 'Xã/phường (99)', roads: 'Đường, ngõ, ngách', pois: 'Điểm quan tâm',
+  population: 'Dân số', company_sites: 'Doanh nghiệp', industrial_zones: 'Khu, cụm CN',
 }
 export const METRIC_INFO: Record<string, { label: string; unit: string; note?: string }> = {
   population: { label: 'Số dân', unit: 'người' },
@@ -25,7 +25,7 @@ export const METRIC_INFO: Record<string, { label: string; unit: string; note?: s
   target_per_10k: { label: 'Cửa hàng cạnh tranh /10.000 dân', unit: 'cửa hàng/10k dân', note: 'POI thu thập' },
   site_density: { label: 'Mật độ cơ sở DN thu thập', unit: 'cơ sở/km²', note: 'mẫu OSM' },
   road_density: { label: 'Mật độ đường', unit: 'km/km²' },
-  score: { label: 'Điểm cơ hội (cohort)', unit: 'điểm /100', note: 'sàng lọc khảo sát' },
+  score: { label: 'Điểm cơ hội', unit: 'điểm /100', note: 'sàng lọc khảo sát' },
 }
 export const COMPONENT_LABEL = {
   density: 'Nhu cầu – mật độ dân',

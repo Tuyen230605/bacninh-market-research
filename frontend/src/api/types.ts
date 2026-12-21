@@ -31,6 +31,7 @@ export interface WardRecord {
   ward_type: 'ward' | 'commune'
   area_km2: number | null
   area_basis: string
+  area_km2_geom: number | null
   population: number | null
   population_quality: string
   density: number | null

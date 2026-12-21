@@ -8,6 +8,7 @@ interface DataState {
   metaError: string | null
   wards: Record<string, WardRecord>
   wardOrder: string[]
+  radiusShapes: Record<'A' | 'B', GeoJSON.Polygon | null>
   score: ScoreResult | null
   scoreLoading: boolean
   layerStatus: Partial<Record<LayerKey, LayerStatus>>
@@ -24,6 +25,7 @@ export const useData = create<DataState>((set) => ({
   metaError: null,
   wards: {},
   wardOrder: [],
+  radiusShapes: { A: null, B: null },
   score: null,
   scoreLoading: false,
   layerStatus: {},

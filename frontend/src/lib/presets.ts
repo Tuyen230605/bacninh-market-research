@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Target, Weights } from '../api/types'
+import type { BBox, Target, Weights } from '../api/types'
 
 export interface DemoPresets {
   release_id: string
@@ -9,6 +9,15 @@ export interface DemoPresets {
   radius: { A: [number, number]; B: [number, number]; radius_m: number; categories: string[] }
   weights_alt: Weights
   camera: { bbox: [number, number, number, number] }
+}
+
+// Camera framing only. The API computes the actual geodesic search polygons.
+export function surveyView(A: [number, number], B: [number, number], radiusM: number) {
+  const dy = radiusM / 110500
+  const dx = dy / Math.cos((A[1] + B[1]) * Math.PI / 360)
+  const bbox: BBox = [Math.min(A[0], B[0]) - dx, Math.min(A[1], B[1]) - dy,
+    Math.max(A[0], B[0]) + dx, Math.max(A[1], B[1]) + dy]
+  return { bbox, zoom: 11.6, padding: 74 }
 }
 
 let cache: DemoPresets | null = null

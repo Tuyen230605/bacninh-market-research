@@ -1,11 +1,12 @@
 const nf0 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 })
 const nf1 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 })
+const nf3 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 })
 const nf2 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
 
 /** Missing stays "N/A" – never rendered as 0 (SRS FR-13). */
 export function fmt(v: number | null | undefined, digits = 0): string {
   if (v === null || v === undefined || Number.isNaN(v)) return 'N/A'
-  return (digits === 0 ? nf0 : digits === 1 ? nf1 : nf2).format(v)
+  return (digits === 0 ? nf0 : digits === 1 ? nf1 : digits === 2 ? nf2 : nf3).format(v)
 }
 export function fmtKm(m: number | null | undefined) {
   if (m === null || m === undefined) return 'N/A'
