@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRankMotion } from '../../lib/useRankMotion'
+import { previewWard } from '../../store/motion'
+import { useEffect, useMemo, useState } from 'react'
 import { api, isAbort } from '../../api/client'
 import type { QuadrantResult, RankedWard, ScoreResult, Target, Weights } from '../../api/types'
 import Chart from '../../components/Chart'
@@ -10,10 +12,10 @@ import { useData } from '../../store/data'
 
 const KEYS = ['density', 'competition', 'road', 'business'] as const
 const SCENARIOS: { id: string; label: string; desc: string; w: Weights }[] = [
-  { id: 'base', label: 'Cân bằng (mặc định)', desc: 'Trọng số đề xuất trong đặc tả', w: DEFAULT_WEIGHTS },
+  { id: 'base', label: 'Cân bằng', desc: 'Trọng số mặc định', w: DEFAULT_WEIGHTS },
   { id: 'demand', label: 'Ưu tiên nhu cầu', desc: 'Chuỗi lớn, cần lưu lượng khách', w: { density: 0.6, competition: 0.2, road: 0.1, business: 0.1 } },
   { id: 'blue', label: 'Tránh cạnh tranh', desc: 'Nhà đầu tư nhỏ, tìm “khoảng trống”', w: { density: 0.25, competition: 0.5, road: 0.15, business: 0.1 } },
-  { id: 'worker', label: 'Gần KCN/công nhân', desc: 'Phục vụ khách công nhân, văn phòng', w: { density: 0.3, competition: 0.2, road: 0.15, business: 0.35 } },
+  { id: 'worker', label: 'Ưu tiên doanh nghiệp', desc: 'Theo mật độ cơ sở đã ghi nhận', w: { density: 0.3, competition: 0.2, road: 0.15, business: 0.35 } },
 ]
 
 /** Keep weights ≥0 and Σ=1: changing one weight rescales the others proportionally. */
@@ -38,27 +40,16 @@ export default function OpportunityTab() {
   const [showExcluded, setShowExcluded] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
   const [baseline, setBaseline] = useState<ScoreResult | null>(null)
-  const prevMetric = useRef(app.metric)
-
-  // Focus mode: score choropleth + context layers only; restore metric & layers when leaving (TECH §14)
-  const prevLayers = useRef(app.visibleLayers)
-  useEffect(() => {
-    const st = useApp.getState()
-    prevMetric.current = st.metric
-    prevLayers.current = st.visibleLayers
-    st.set({ metric: 'score', visibleLayers: st.visibleLayers.filter((l) => l !== 'pois' && l !== 'company_sites').concat(st.visibleLayers.includes('population') ? [] : ['population']) })
-    return () => {
-      useApp.getState().set({ metric: prevMetric.current === 'score' ? 'density' : prevMetric.current, visibleLayers: prevLayers.current })
-    }
-  }, [])
   // zoom to the current top 5 whenever it changes
   const top5key = score?.top5.join() ?? ''
+  const rows = useRankMotion(top5key)
+  useEffect(() => () => previewWard(null), [top5key])
   useEffect(() => {
     const d = useData.getState()
     const boxes = (score?.top5 ?? []).map((c) => d.wards[c]?.bbox).filter(Boolean) as [number, number, number, number][]
     if (boxes.length) useApp.getState().fly({ bbox: [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))], zoom: 12.5 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [top5key])
+  }, [top5key, Object.keys(wards).length])
 
   useEffect(() => {
     if (!meta) return
@@ -67,10 +58,10 @@ export default function OpportunityTab() {
     const t = setTimeout(() => {
       api.post<ScoreResult>('/analysis/score', { release_id: meta.release_id, target_category: app.target, weights: app.scoreWeights }, ac.signal)
         .then((r) => { setData({ score: r, scoreLoading: false }); setErr(null) })
-        .catch((e) => { if (!isAbort(e)) { setErr((e as Error).message); setData({ scoreLoading: false }) } })
+        .catch((e) => { if (!isAbort(e)) { setErr((e as Error).message); setData({ score: null, scoreLoading: false }) } })
     }, 250)
-    return () => { clearTimeout(t); ac.abort() }
-  }, [meta, app.target, app.scoreWeights])
+    return () => { clearTimeout(t); ac.abort(); setData({ scoreLoading: false }) }
+  }, [meta, app.target, app.scoreWeights, setData])
 
   // baseline ranking (default weights) to show rank movement when weights change
   useEffect(() => {
@@ -87,6 +78,7 @@ export default function OpportunityTab() {
   const scenario = SCENARIOS.find((s) => KEYS.every((k) => Math.abs(s.w[k] - app.scoreWeights[k]) < 1e-6))
 
   const focus = (r: RankedWard) => {
+    previewWard(null)
     setSelected(r.ward_code)
     app.set({ focusWard: r.ward_code })
     const b = wards[r.ward_code]?.bbox
@@ -97,7 +89,7 @@ export default function OpportunityTab() {
     <div className="tab-body">
       <div className="opp-head">
         <div className="badge info">Sàng lọc khảo sát – không phải dự báo doanh thu</div>
-        <div className="small muted">Câu hỏi: <b>nên khảo sát mở cửa hàng tiện lợi ở đâu?</b> Xếp hạng {fmt(score?.scored_count)} xã/phường đủ dữ liệu (cohort cố định của release).</div>
+        <div className="small muted">Câu hỏi: <b>nên khảo sát mở cửa hàng tiện lợi ở đâu?</b> Chấm {meta?.cohort.ward_codes.length}/{meta?.units.total} vùng đủ dữ liệu. Xếp hạng toàn địa bàn, độc lập với bộ lọc bên trái.</div>
       </div>
 
       <div className="card">
@@ -136,12 +128,15 @@ export default function OpportunityTab() {
           <div className="card-title">Top {top.length} vùng nên khảo sát</div>
           <table className="tbl top5">
             <thead><tr><th>#</th><th>Xã/phường</th><th>Điểm</th><th>Thành phần điểm</th><th title="Góc ma trận nhu cầu × cạnh tranh">Chiến lược</th><th title="Tỷ lệ lọt top 5 khi trọng số dao động quanh bộ đang chọn">Độ bền</th></tr></thead>
-            <tbody>
+            <tbody ref={rows}>
               {top.map((r) => {
                 const br = baseRank.get(r.ward_code)
                 const mv = br ? br - r.rank : 0
                 return (
-                  <tr key={r.ward_code} className={sel?.ward_code === r.ward_code ? 'sel' : ''} onClick={() => focus(r)}>
+                  <tr key={r.ward_code} data-ward={r.ward_code}
+                    onPointerEnter={() => previewWard(r.ward_code)} onPointerLeave={() => previewWard(null)}
+                    onFocus={() => previewWard(r.ward_code)} onBlur={() => previewWard(null)}
+                    tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') focus(r) }} className={sel?.ward_code === r.ward_code ? 'sel' : ''} onClick={() => focus(r)}>
                     <td className="rk">{r.rank}{scenario?.id !== 'base' && br && mv !== 0 && <span className={`mv ${mv > 0 ? 'up' : 'down'}`}>{mv > 0 ? `▲${mv}` : `▼${-mv}`}</span>}</td>
                     <td className="nm"><b>{r.name}</b><div className="muted small"><ConfBadge c={r.data_confidence} /> {fmt(r.raw.population / 1000, 0)}k dân</div></td>
                     <td className="sc">{r.score.toFixed(1)}</td>
@@ -199,7 +194,7 @@ function Explain({ r, score }: { r: RankedWard; score: ScoreResult }) {
   ]
   const g = r.market_gap
   return (
-    <div className="card explain">
+    <div className="card explain" key={r.ward_code}>
       <div className="card-title">Vì sao #{r.rank} {unitName(r.ward_type, r.name)}? <span className="sc-big">{r.score.toFixed(1)}</span></div>
       <div className={`strategy q-${r.quadrant}`}><b>Chiến lược gợi ý:</b> {r.strategy}</div>
       <div className="sw-grid">
@@ -226,13 +221,13 @@ function Explain({ r, score }: { r: RankedWard; score: ScoreResult }) {
         <div className="gap-num">{g.gap === null ? 'N/A' : g.gap > 0 ? `+${fmt(g.gap, 1)}` : fmt(g.gap, 1)}</div>
         <div className="small">
           <b>Dư địa so với trung vị</b>: với {fmt(r.raw.population)} dân, nếu đạt mức trung vị cohort ({fmt(st.competition.median, 2)} cửa hàng/10k dân) vùng sẽ có ≈ {fmt(g.expected_at_median, 1)} cửa hàng; dữ liệu thu thập ghi nhận {fmt(g.actual)}.
-          {g.gap !== null && (g.gap > 0 ? ' → Còn dư địa cho cửa hàng mới.' : g.gap < 0 ? ' → Bão hòa hơn trung vị: nhu cầu cao đã thu hút đối thủ, cần lợi thế khác biệt.' : ' → Ngang trung vị.')}
+          {g.gap !== null && (g.gap > 0 ? ' → Cần kiểm tra số đối thủ thực tế.' : g.gap < 0 ? ' → Mật độ điểm cao hơn trung vị, cần kiểm tra mức cạnh tranh.' : ' → Ngang trung vị.')}
           {r.raw.people_per_target ? ` Hiện ≈ ${fmt(r.raw.people_per_target)} dân/1 cửa hàng.` : ''}
         </div>
       </div>
       <div className="insight">💡 {narrative(r)}</div>
       {r.data_confidence.level === 'medium' && <div className="warn-line">⚠ Độ tin cậy dữ liệu cạnh tranh: <b>trung bình</b> ({fmt(r.data_confidence.commercial_poi_per_10k, 2)} POI thương mại/10k dân trên bản đồ OSM). Số cửa hàng thực tế có thể cao hơn – ưu tiên đếm đối thủ tại thực địa.</div>}
-      <div className="muted small">{g.note} Robustness {pct(r.robustness_top5)}.</div>
+      <div className="muted small">{g.note} Tỷ lệ lọt top 5 là {pct(r.robustness_top5)}.</div>
     </div>
   )
 }
@@ -250,7 +245,7 @@ function narrative(r: RankedWard): string {
   const rob = r.robustness_top5 >= 0.8 ? 'ổn định với thay đổi trọng số' : r.robustness_top5 >= 0.5 ? 'khá nhạy với trọng số' : 'phụ thuộc mạnh vào trọng số đang chọn'
   const a = s0 ? `nổi bật nhờ ${COMPONENT_LABEL[s0.key].toLowerCase()}` : 'có các thành phần ở mức trung bình'
   const b = w0 ? `, hạn chế chính là ${COMPONENT_LABEL[w0.key].toLowerCase()}` : ', không có điểm yếu rõ rệt'
-  return `${r.name} ${a}${b}; thứ hạng ${rob}. Bước tiếp theo: khảo sát thực địa mặt bằng gần trục đường chính và khu dân cư tập trung của ${r.name} (mặt tiền, lưu lượng, giá thuê, đối thủ thực tế).`
+  return `${r.name} ${a}${b}; khả năng lọt top 5 ${rob}. Bước tiếp theo: khảo sát thực địa mặt bằng gần trục đường chính và khu dân cư tập trung của ${r.name} (mặt tiền, lưu lượng, giá thuê, đối thủ thực tế).`
 }
 
 function QuadrantChart({ quad, top5, onPick }: { quad: QuadrantResult; top5: string[]; onPick: (code: string) => void }) {

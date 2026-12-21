@@ -20,7 +20,7 @@ const ROWS: Row[] = [
   { key: 'road_density', label: 'Mật độ đường', unit: 'km/km²', digits: 2, better: 'high', group: 'Kết nối' },
   { key: 'site_count', label: 'Cơ sở DN thu thập', unit: 'cơ sở', digits: 0, better: 'high', group: 'Kinh tế' },
   { key: 'site_density', label: 'Mật độ cơ sở DN', unit: '/km²', digits: 3, better: 'high', group: 'Kinh tế' },
-  { key: 'area_km2', label: 'Diện tích công bố', unit: 'km²', digits: 2, better: null, group: 'Nền' },
+  { key: 'area_km2', label: 'Diện tích bảng 2025', unit: 'km²', digits: 2, better: null, group: 'Nền' },
 ]
 const CHARTS: Row[] = ROWS.filter((r) => ['density', 'target_per_10k', 'people_per_target', 'road_density', 'site_density', 'population'].includes(r.key as string))
 
@@ -116,11 +116,11 @@ function buildInsights(recs: WardRecord[]): string[] {
     return v.reduce((a, b) => ((dir === 'max' ? (b[k] as number) > (a[k] as number) : (b[k] as number) < (a[k] as number)) ? b : a))
   }
   const d = pick('density', 'max'); const c = pick('target_per_10k', 'min'); const r = pick('road_density', 'max'); const s = pick('site_density', 'max')
-  if (d) out.push(`<b>Nhu cầu</b> lớn nhất: <b>${d.name}</b> – ${fmt(d.density)} người/km².`)
-  if (c) out.push(`<b>Cạnh tranh</b> thấp nhất: <b>${c.name}</b> – ${fmt(c.target_per_10k, 2)} cửa hàng/10k dân${c.people_per_target ? ` (≈ ${fmt(c.people_per_target)} dân/cửa hàng)` : ''}.`)
-  if (r) out.push(`<b>Kết nối</b> tốt nhất: <b>${r.name}</b> – ${fmt(r.road_density, 2)} km đường/km².`)
+  if (d) out.push(`<b>Mật độ dân</b> cao nhất: <b>${d.name}</b> – ${fmt(d.density)} người/km².`)
+  if (c) out.push(`<b>Tỷ lệ cửa hàng ghi nhận</b> thấp nhất: <b>${c.name}</b> – ${fmt(c.target_per_10k, 2)} cửa hàng/10k dân${c.people_per_target ? ` (≈ ${fmt(c.people_per_target)} dân/cửa hàng)` : ''}.`)
+  if (r) out.push(`<b>Mật độ đường</b> cao nhất: <b>${r.name}</b> – ${fmt(r.road_density, 2)} km đường/km².`)
   if (s && (s.site_count ?? 0) > 0) out.push(`<b>Hoạt động DN</b> (mẫu) dày nhất: <b>${s.name}</b> – ${fmt(s.site_count)} cơ sở thu thập.`)
-  if (d && c && d.ward_code === c.ward_code) out.push(`⭐ <b>${d.name}</b> vừa có nhu cầu cao nhất vừa ít cạnh tranh nhất → ứng viên khảo sát ưu tiên.`)
+  if (d && c && d.ward_code === c.ward_code) out.push(`⭐ <b>${d.name}</b> có mật độ dân cao nhất và ít cửa hàng ghi nhận trên đầu người nhất → ứng viên khảo sát ưu tiên.`)
   else if (d && c) out.push(`⚖️ Đánh đổi: <b>${d.name}</b> đông dân nhưng ${fmt(d.target_per_10k, 1)} cửa hàng/10k; <b>${c.name}</b> ít cạnh tranh hơn nhưng mật độ chỉ ${fmt(c.density)} ng/km².`)
   return out
 }
