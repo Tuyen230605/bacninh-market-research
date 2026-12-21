@@ -38,9 +38,12 @@ export interface MapAdapter {
   setHighlighted(ids: string[], labels?: Record<string, string>): void
   onFeatureClick(fn: (t: ClickTarget) => void): () => void
   onMapClick(fn: (lngLat: [number, number]) => void): () => void
+  project(ll: [number, number]): { x: number; y: number }
+  transitionLayers(): void
   onMoveEnd(fn: (bbox: BBox, zoom: number) => void): () => void
   showRadius(slot: 'A' | 'B', center: [number, number] | null, geometry?: GeoJSON.Polygon | null): void
   showPopup(lngLat: [number, number], html: string): void
+  closePopup(): void
   setCursor(cursor: string): void
   getView(): { bbox: BBox; zoom: number }
   exportPng(): string | null
