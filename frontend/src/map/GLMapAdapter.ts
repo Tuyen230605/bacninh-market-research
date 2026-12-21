@@ -82,6 +82,9 @@ export class GLMapAdapter implements MapAdapter {
     }
     this.addSourcesAndLayers()
     this.bindEvents()
+    // the constructor's `bounds` can be applied before the container has its final size – frame the city again
+    this.map.resize()
+    this.map.fitBounds(config.bbox as [number, number, number, number], { padding: 24, duration: 0 })
   }
 
   private createMap(container: HTMLElement, engine: MapConfig['provider']) {
