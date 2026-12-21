@@ -30,13 +30,13 @@ Sinh tự động bởi `etl/qa_report.py` từ log QA (`data/qa/*.json`) và `m
 | Khe hở (gap) / diện tích TP | 0,0000% (0.0 km²) | ≤ 0,1% | ✅ Đạt |
 | Chồng lấn / diện tích TP | 0,0001% (0.0025 km²) | ≤ 0,1% | ✅ Đạt |
 | Diện tích hình học TP | 4.711,89 km² | công bố 4.718,60 km² | lệch 0,1% |
-| Σ diện tích công bố 99 đơn vị | 4.778,27 km² | – | (CV 2896 – dự kiến) |
+| Σ diện tích bảng dự kiến của 99 đơn vị | 4.778,27 km² | – | (CV 2896 – dự kiến) |
 
 ## 3. POP – dân số
 
 - Có số liệu: **99/99** đơn vị; Σ = 3.941.342 người (quy mô 2025, `admin_scale`).
 - Loại số liệu thống nhất một kỳ/một loại; null giữ là null (không có trường hợp nào trong release này).
-- Lưu ý: tổng quy mô (3,94 triệu) cao hơn dân số trung bình công bố trên OSM tag (3,62 triệu) do khác định nghĩa (quy mô gồm cả tạm trú) – không trộn hai loại.
+- Lưu ý: tổng bảng dự kiến cấp xã (3.941.342) cao hơn quy mô trong [NQ 202/2025/QH15](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-202-2025-qh15-ve-sap-xep-don-vi-hanh-chinh-cap-tinh-119250612174148722.htm) (3.619.433) tới 321.909 người. Chưa xác định nguyên nhân. Xem docs/01-AUDIT.md trước khi diễn giải.
 
 ## 4. ROADS
 
@@ -58,7 +58,7 @@ Sinh tự động bởi `etl/qa_report.py` từ log QA (`data/qa/*.json`) và `m
 
 - POI: 4.069 điểm, gắn cờ trùng 93 (cùng tên chuẩn hóa + nhóm, ≤ 30 m – không xóa, loại khỏi đếm); có tên 88,9%; sát ranh mơ hồ 0.
 - Theo nhóm: {'transport': 168, 'retail': 826, 'finance': 171, 'public': 1376, 'food': 554, 'education': 619, 'health': 262}
-- Cơ sở DN: 250 site / 242 pháp nhân (gộp 3 node+polygon cùng tên ≤ 300 m). Mục tiêu sprint 150–300 site: ✅ Đạt.
+- Cơ sở DN: 250 site / 242 mã DN nội bộ (gộp 3 node+polygon cùng tên ≤ 300 m). Mục tiêu sprint 150–300 site: ✅ Đạt.
 - Độ chính xác vị trí: {'area': 4, 'parcel': 146, 'street': 100} – `area` bị loại khỏi phân tích bán kính.
 - Ngành suy luận được (≠ other): 71,6%; phân bố {'electronics': 19, 'chemical': 16, 'construction': 21, 'other': 71, 'textile': 3, 'logistics': 13, 'energy': 13, 'services': 71, 'mechanical': 7, 'food': 8, 'it_services': 7, 'wood': 1}.
 - KCN/CCN (polygon OSM có tên): 38.

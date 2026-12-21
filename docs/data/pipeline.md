@@ -18,5 +18,5 @@ Nguyên tắc: `data/raw` chỉ đọc; mỗi bước ghi `data/qa/etl_log.jsonl
 - **Gán xã**: `covers` (điểm trên ranh thuộc cả hai) → chọn mã nhỏ nhất + `boundary_ambiguous`.
 - **Đường**: clip theo ranh TP; cắt theo xã tuần tự theo mã (`difference` phần đã gán) → không đếm đôi.
 - **Trùng POI**: cùng tên chuẩn hóa + cùng nhóm trong 30 m → giữ bản dạng vùng (polygon) trước, bản còn lại `duplicate` + `duplicate_of`.
-- **Doanh nghiệp**: chỉ đối tượng có tên dạng pháp nhân/nhà máy; ngành từ từ khóa tên (gắn `sector_method`); gộp node+polygon cùng pháp nhân trong 300 m; polygon > 50 ha → precision `area`.
-- **Cohort chấm điểm** (cố định theo release): dân số verified, diện tích > 0, có đường, ≥ 10 POI và ≥ 2 POI thương mại (retail+food+finance)/10.000 dân – loại vùng *thiếu dữ liệu bản đồ* để “ít đối thủ” không bị hiểu nhầm là “ít cạnh tranh”. Kết quả 13/99 đơn vị; 86 còn lại vẫn hiển thị đủ trên bản đồ/dashboard với nhãn “ngoài phạm vi chấm điểm” + lý do.
+- **Doanh nghiệp**: chỉ đối tượng có tên dạng pháp nhân/nhà máy; ngành từ từ khóa tên (gắn `sector_method`); gộp node+polygon cùng tên chuẩn hóa trong 300 m; polygon > 50 ha → precision `area`.
+- **Cohort chấm điểm** (cố định theo release): dân số có số liệu trong bảng thứ cấp, diện tích > 0, có đường, ≥ 10 POI và ≥ 2 POI thương mại (retail+food+finance)/10.000 dân – loại vùng *thiếu dữ liệu bản đồ* để “ít đối thủ” không bị hiểu nhầm là “ít cạnh tranh”. Kết quả 13/99 đơn vị; 86 còn lại vẫn hiển thị đủ trên bản đồ/dashboard với nhãn “ngoài phạm vi chấm điểm” + lý do.

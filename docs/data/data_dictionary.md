@@ -13,7 +13,7 @@ Quy ước **missing ≠ 0**: giá trị không biết là rỗng/`null`, kèm `
 | type_2025 | str | phân loại trước NQ 388 |
 | converted_by_nq388 | bool | 12 đơn vị xã → phường |
 | admin_version | date | `2026-09-20` |
-| area_km2_official | float | diện tích theo văn bản (dùng làm mẫu số) |
+| area_km2_official | float | tên trường kế thừa, thực tế lấy từ bảng dự kiến 2025 qua Wikipedia, cần đối chiếu bản gốc |
 | area_km2_geom | float | diện tích hình học OSM (đối chiếu, chênh trung vị < 1%) |
 | source_id / code_source_id | str | SRC-OSM / SRC-ADM-CODES |
 
@@ -22,7 +22,7 @@ Quy ước **missing ≠ 0**: giá trị không biết là rỗng/`null`, kèm `
 |---|---|---|---|---|---|---|---|---|---|
 | FK wards | 2026-09-20 | 2025-05-27 | `admin_scale` | int ≥ 0 hoặc rỗng | verified/estimated/missing/disputed | SRC-POP-2896 | dòng trong bảng nguồn | direct | |
 
-`admin_scale` = quy mô dân số trong hồ sơ sắp xếp ĐVHC – **không** phải dân số trung bình thống kê; UI luôn hiện loại + mốc.
+`admin_scale` = quy mô dân số dự kiến trong bảng cấp xã. Nhãn `verified` trong bản này chỉ cho biết đọc được giá trị từ bảng. [Xem chênh lệch nguồn](../01-AUDIT.md).
 
 ## roads.geojson · road_ward_lengths.csv
 | Trường | Mô tả |
@@ -30,7 +30,7 @@ Quy ước **missing ≠ 0**: giá trị không biết là rỗng/`null`, kèm `
 | road_id | `w<osm_id>` |
 | name, ref | tên/số hiệu (ĐT.295B…) – null nếu OSM không có |
 | highway | thẻ OSM gốc |
-| road_group | expressway · arterial · secondary · tertiary · local · alley (ngõ/ngách = service/living_street/track) · path |
+| road_group | expressway · arterial · secondary · tertiary · local · alley (service, pedestrian, đường local có tên bắt đầu bằng ngõ/ngách/hẻm/kiệt) · path (gồm track) |
 | is_main | arterial hoặc secondary → “đường chính” cho bài toán bán kính |
 | length_m | geodesic, sau khi clip theo TP |
 | ward_code | xã chứa phần dài nhất |
@@ -49,8 +49,8 @@ Quy ước **missing ≠ 0**: giá trị không biết là rỗng/`null`, kèm `
 | observed_at | ngày snapshot OSM 2026-12-16 |
 
 ## companies.csv · company_sites.geojson
-`companies` = pháp nhân (company_id từ tên chuẩn hóa; `tax_code` rỗng – chưa đối soát ĐKKD), `sector_code`/`sector_label` 12 ngành, `sector_method` keyword/default, `vsic_hint`.
-`company_sites` = địa điểm: site_type (factory/office/warehouse…), `coord_precision` **parcel** (tâm thửa/nhà xưởng) · **street** · **area** (polygon > 50 ha, tâm khu) – `area` không dùng trong bán kính, chỉ đếm cấp xã có ghi chú; `footprint_ha`; `merged_osm` khi gộp node+polygon cùng pháp nhân trong 300 m.
+`companies` = nhóm theo mã nội bộ (company_id từ tên chuẩn hóa; `tax_code` rỗng – chưa đối soát ĐKKD), `sector_code`/`sector_label` 12 ngành, `sector_method` keyword/default, `vsic_hint`.
+`company_sites` = địa điểm: site_type (factory/office/warehouse…), `coord_precision` **parcel** (tâm thửa/nhà xưởng) · **street** · **area** (polygon > 50 ha, tâm khu) – `area` không dùng trong bán kính, loại khỏi KPI và CSV mặc định, tra cứu được theo tên; `footprint_ha`; `merged_osm` khi gộp node+polygon cùng tên chuẩn hóa trong 300 m.
 
 ## industrial_zones.geojson (38)
 zone_id, name, zone_kind (industrial_park/industrial_cluster), status `osm_mapped`, area_ha, ward_codes[], osm[].
