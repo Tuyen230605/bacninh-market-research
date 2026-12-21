@@ -3,16 +3,22 @@
 Hệ thống Market Research cho **Thành phố Bắc Ninh** (trực thuộc Trung ương, mốc ĐVHC **20/09/2026**: 99 đơn vị = 45 phường + 54 xã).
 Sáu lớp dữ liệu (địa giới, xã/phường, đường/ngõ/ngách, POI, dân số, doanh nghiệp) + khu/cụm công nghiệp, dashboard kinh tế và ba bài toán phân tích: **so sánh vùng**, **khảo sát bán kính**, **xếp hạng cơ hội mở cửa hàng tiện lợi**.
 
-Thực hiện theo `BN-MR-SRS-01 v1.2` (đặc tả yêu cầu & dữ liệu) và `BN-MR-TECH-02 v1.2` (đặc tả kỹ thuật).
+**Đọc theo thứ tự** [Kế hoạch trước audit](docs/00-KE-HOACH.md) → [Kết quả đối chiếu đề và nguồn dữ liệu](docs/01-AUDIT.md) → [Kịch bản bảo vệ](docs/demo/kich_ban_demo.md).
+
+[Xem video thao tác trên Chrome](docs/testing/evidence/motion/bac-ninh.mp4) · **Trình chiếu → Tự chạy** để xem nhanh ngay trong ứng dụng.
+
+![Bản đồ Bắc Ninh và bảng phân tích](docs/testing/evidence/audit/desktop.png)
+
+**Tình trạng nghiệm thu ngày 21/12/2026.** Có đủ sáu lớp dữ liệu. Cần khóa thật để xác nhận WeMap GL JS. Tổng bảng dân số dự kiến 2025 cao hơn quy mô trong Nghị quyết 202/2025/QH15 là 321.909 người. Xem [đối chiếu chi tiết](docs/01-AUDIT.md) trước khi trích dẫn.
 
 ---
 
 ## 1. Chạy demo (1 lệnh)
 
-Yêu cầu: Python ≥ 3.11 + [uv](https://docs.astral.sh/uv/), Node ≥ 20. Release dữ liệu đã có sẵn trong `data/processed/bn-2026-12-18/`.
+Yêu cầu: Python ≥ 3.11 + [uv](https://docs.astral.sh/uv/), Node 22.16+ và npm. Release dữ liệu đã có sẵn trong `data/processed/bn-2026-12-18/`.
 
 ```bash
-scripts/run_demo.sh            # cài deps, build frontend nếu chưa có, chạy API + UI
+scripts/run_demo.sh            # cài deps, build frontend khi thiếu hoặc có thay đổi, chạy API + UI
 # mở http://127.0.0.1:8000      (API docs: http://127.0.0.1:8000/api/docs)
 ```
 
@@ -30,15 +36,19 @@ Docker (tùy chọn, xem `compose.yaml`): `docker compose up --build` → http:/
 Bản đồ dùng **WeMap GL JS** (gói npm `wemap-gl-js` của FIMO – ĐH Công nghệ, ĐHQGHN), cần access token:
 
 ```bash
-cd frontend && cp .env.example .env      # điền VITE_WEMAP_ACCESS_TOKEN=<token giảng viên/FIMO cấp>
+cd frontend && cp -n .env.example .env      # điền VITE_WEMAP_ACCESS_TOKEN=<token giảng viên/FIMO cấp>
 npm run build && cd .. && scripts/run_demo.sh
 ```
 
-Nhãn trên bản đồ cho biết engine đang chạy: **“Bản đồ: WeMap GL JS”**; hoặc **“Nền dự phòng (chưa có token WeMap)”** / **“(WeMap lỗi token/mạng)”** – khi đó app tự chuyển sang MapLibre + CARTO, 6 lớp dữ liệu vẫn đầy đủ. Xin token: giảng viên hoặc contact@fimo.vn. Chi tiết: [`docs/sdk/sdk-spike.md`](docs/sdk/sdk-spike.md).
+Nhãn trên bản đồ cho biết engine đang chạy: **“WeMap GL JS”** hoặc nhãn **“Dự phòng”** – khi đó app tự chuyển sang MapLibre + CARTO, 6 lớp dữ liệu vẫn đầy đủ. Xin token: giảng viên hoặc contact@fimo.vn. Chi tiết: [`docs/sdk/sdk-spike.md`](docs/sdk/sdk-spike.md).
 
 ### Kịch bản demo 5–6 phút
 
-Bấm **▶ Kịch bản demo** trên header: 7 bước tự đặt trạng thái (lớp, tab, vùng so sánh, điểm A/B, trọng số) theo `frontend/public/demo-presets.json` – preset chỉ chứa tham số, mọi con số lấy live từ API. Lời thoại + câu hỏi phản biện: [`docs/demo/kich_ban_demo.md`](docs/demo/kich_ban_demo.md). Phím ← → chuyển bước.
+Mở **Dân cư** để xem ranh và dân số. Chọn **Giao thông → Ngõ 215 Thiên Đức** để kiểm tra ngõ, **Kinh doanh** để xem cụm POI và doanh nghiệp, **Tất cả** để bật đồng thời bảy lớp. Nhấn `/` để tìm nhanh. Chọn **Nguồn & PP** để xem căn cứ và giới hạn.
+
+Bấm **Trình chiếu** trên thanh đầu trang để chạy 7 bước tự đặt trạng thái (lớp, tab, vùng so sánh, điểm A/B, trọng số) theo `frontend/public/demo-presets.json` – preset chỉ chứa tham số, mọi con số lấy live từ API. Lời thoại + câu hỏi phản biện: [`docs/demo/kich_ban_demo.md`](docs/demo/kich_ban_demo.md). Phím ← → chuyển bước.
+
+Chọn **Tự chạy** để thu gọn lời dẫn và chuyển bước sau mỗi 9 giây. Dùng **Tạm dừng** để phân tích lâu hơn. Rê chuột lên bảng xếp hạng để định vị xã/phường. Biểu tượng sóng cạnh **Reset** bật tắt chuyển động và ghi nhớ lựa chọn trên trình duyệt. Ứng dụng ưu tiên cài đặt giảm chuyển động của thiết bị.
 
 ---
 
@@ -60,7 +70,7 @@ frontend  React + TypeScript + Vite · MapAdapter (WeMap/GL) · ECharts · Zusta
 ```
 
 - **Một release bất biến**, API chỉ phục vụ release đã publish; sai `release_id` → 409.
-- **Tính toán ở server** (không đếm marker trên client); KPI, bản đồ, biểu đồ, danh sách dùng chung một bộ lọc.
+- **Tính toán ở server** (không đếm marker trên client); Tổng quan dùng xã/phường và bộ lọc nhóm. So sánh dùng các vùng được chọn riêng. Bán kính dùng hình tròn với bộ lọc nhóm. Điểm cơ hội dùng 13 vùng cố định.
 - **Missing ≠ 0**: thiếu số liệu trả `null`, UI hiện `N/A` / màu xám “Chưa có dữ liệu”.
 - Quyết định dùng engine không gian trong bộ nhớ thay cho PostGIS ở bản demo: [`docs/architecture/ADR-001-compute-engine.md`](docs/architecture/ADR-001-compute-engine.md); DDL PostGIS theo TECH §4: [`db/schema.sql`](db/schema.sql).
 
@@ -70,9 +80,9 @@ frontend  React + TypeScript + Vite · MapAdapter (WeMap/GL) · ECharts · Zusta
 |---|---|---|
 | Địa giới TP + 99 xã/phường | OSM relation 1902690 + admin_level 6; mã 5 ký tự (danh mục 24); loại theo NQ 388 | 99/99 khớp, gap 0%, overlap 0,0001% |
 | Đường/ngõ/ngách | Geofabrik Vietnam 16/12/2026 | 195.283 đoạn · 29.554 km · 7 nhóm |
-| POI | OSM, 7 nhóm theo SRS §6 | 4.069 (93 gắn cờ trùng) |
-| Dân số | CV 2896/BNV-CQĐP (quy mô 2025) | 99/99 đơn vị · 3.941.342 người |
-| Doanh nghiệp | OSM (works/office/industrial/craft có tên) | 250 site · 242 pháp nhân · 12 ngành |
+| POI | OSM, 7 nhóm theo SRS §6 | 3.976 điểm dùng tại 80 đơn vị, loại 93 nghi trùng |
+| Dân số | Bảng dự kiến 2025 qua Wikipedia, dẫn CV 2896 | 99/99 đơn vị · tổng bảng 3.941.342 người |
+| Doanh nghiệp | OSM (works/office/industrial/craft có tên) | 250 điểm, 242 mã nội bộ · dùng 246 điểm tại 33 đơn vị |
 | KCN/CCN | OSM landuse=industrial có tên | 38 |
 
 Lớp đường trong repo là `roads.geojson.gz` (file gốc 111 MB vượt giới hạn GitHub; giải nén: `gunzip -k data/processed/bn-2026-12-18/roads.geojson.gz`). API không cần file này – dùng `api_roads.pkl`. File OSM gốc (321 MB) không đưa lên repo: tải lại từ Geofabrik.
@@ -89,8 +99,10 @@ scripts/build_release.sh bn-2026-12-18
 ## 4. Kiểm thử
 
 ```bash
-cd backend && uv run pytest -q                 # 28 test unit + tích hợp (công thức, null, radius brute-force, score…)
-scripts/run_demo.sh & cd frontend && npx playwright test   # 7 test E2E (TC01–TC11)
+(cd backend && uv run --frozen pytest -q)    # 36 test, bao gồm kiểm tra release
+(cd frontend && npm ci && npm run lint && npm run build && npm run e2e -- --workers=1)
+# 17 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
+# Đặt CHROME_PATH nếu Chrome không ở /usr/bin/google-chrome.
 backend/.venv/bin/python scripts/perf.py       # NFR-02: 100 request × 5 luồng/kịch bản
 ```
 

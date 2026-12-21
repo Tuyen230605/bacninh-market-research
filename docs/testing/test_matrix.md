@@ -1,7 +1,25 @@
 # Ma trận kiểm thử (TECH §10 – TC01…TC12)
 
-Tự động: `backend/tests/test_api.py` (28 pytest, unit + tích hợp) · `frontend/e2e/demo.spec.ts` (7 Playwright E2E, Chrome thật) · `scripts/perf.py`. Ảnh: `docs/testing/evidence/`.
-Lần chạy gần nhất: 18/12/2026 – **28/28 pytest đạt, 7/7 E2E đạt, 10/10 kịch bản hiệu năng đạt**.
+## Kiểm tra ngày 21/12/2026
+
+- **36/36 pytest** trong `backend/tests` trên Python 3.12.3, gồm kiểm tra cấu trúc, tính toàn vẹn, phạm vi tọa độ, dữ liệu điểm và các phép tính.
+- **17/17 Playwright** trong `frontend/e2e` trên Chrome, 1 worker, Node 22.16.0. Đã thử khởi động bằng `scripts/run_demo.sh`. Lệnh `npm run build` và `npm run lint` hoàn tất. JavaScript chính giảm từ 2.554 kB xuống 1.475 kB trước nén nhờ tách biểu đồ, chưa đo lại thời gian khởi động.
+- Ảnh mới trong [evidence/audit](evidence/audit). Ảnh ở thư mục cha và các phép đo hiệu năng cũ thuộc phiên bản 18/12/2026. Chưa chạy lại ETL từ PBF, Docker hoặc WeMap thật trong đợt này.
+
+| Nhóm kiểm tra bổ sung | Bằng chứng |
+|---|---|
+| Bố cục co giãn, chuyển lớp, phóng đến ngõ | [Toàn cảnh](evidence/audit/desktop.png) · [7 lớp](evidence/audit/all-layers.png) · [Ngõ](evidence/audit/alley.png) |
+| Vị trí gốc, độ chính xác cấp khu vực, liên kết OSM, reset | [Samsung Display Vietnam](evidence/audit/company.png) |
+| Đổi chỉ số trực tiếp, tính điểm và khôi phục lớp | [Top 5](evidence/audit/score.png) |
+| Điện thoại 390 × 844, bàn phím, giảm chuyển động, chú giải và ghi công | [Di động](evidence/audit/mobile.png) |
+| Mất kết nối CARTO lúc khởi tạo | [Nền cục bộ](evidence/audit/local.png) |
+| Chuyển thẳng bước trình chiếu, bán kính và số liệu nguồn | [A/B](evidence/audit/radius.png) · [Nguồn](evidence/audit/sources.png) |
+| Đổi lớp, liên kết bảng với bản đồ, lưu thiết lập chuyển động | [Bản ghi Chrome](evidence/motion/bac-ninh.mp4) và phép kiểm tra thay đổi vị trí nét sáng trong `workspace.spec.ts` |
+| Tự chạy, tạm dừng, chuyển bước và đổi bán kính | Kiểm tra thanh tiến độ, bước hiện hành, hai vùng quét và bảng số liệu |
+| Thu màn hình xuống 375 × 812, đổi bán kính từ 1 km lên 2 km | [Hai điểm A/B trên điện thoại](evidence/audit/mobile-radius.png) và kiểm tra hình bao hai vùng quét trong `workspace.spec.ts` |
+| Cảnh báo Vân Sơn và xuất PNG | `workspace.spec.ts` kiểm tra chênh lệch, tên và dung lượng tệp tải xuống |
+
+## Ma trận gốc ngày 18/12/2026
 
 | TC | Nội dung | Cách kiểm | Bằng chứng | Kết quả |
 |---|---|---|---|:-:|
@@ -21,7 +39,7 @@ Lần chạy gần nhất: 18/12/2026 – **28/28 pytest đạt, 7/7 E2E đạt,
 ## Kiểm thử công thức (SRS §8, phụ lục B)
 | Chỉ số | Kiểm thử | Ghi chú |
 |---|---|---|
-| Mật độ dân số = Σdân / Σdiện tích chính thức | `test_aggregate_density_is_ratio_of_sums_not_mean_of_ratios` | không lấy trung bình của tỉ lệ |
+| Mật độ dân số = Σdân / Σdiện tích bảng 2025 | `test_aggregate_density_is_ratio_of_sums_not_mean_of_ratios` | không lấy trung bình của tỉ lệ |
 | POI/10.000 dân | `test_aggregate_missing_population_is_none_not_zero` | mẫu số thiếu → null |
 | Mật độ đường km/km² | `test_road_ward_lengths_no_double_count` | đoạn trên ranh gán 1 xã, không đếm đôi |
 | Min-max khi max = min | `test_norm_equal_values_returns_half` | trả 0,5 cho mọi đơn vị, ghi chú |
