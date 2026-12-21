@@ -1,10 +1,12 @@
 import { useMotion } from '../store/motion'
-import { BookOpen, Menu, Play, RotateCcw } from 'lucide-react'
+import { ChartNoAxesCombined, Map, BookOpen, Menu, Play, RotateCcw } from 'lucide-react'
 import { useApp } from '../store/app'
 import { useData } from '../store/data'
 import SearchBox from './SearchBox'
 
 interface Props {
+  dashboard: boolean
+  onDashboard: () => void
   onDemo: () => void
   onLayers: () => void
   onReset: () => void
@@ -12,7 +14,7 @@ interface Props {
   resetKey: number
 }
 
-export default function Header({ onDemo, onLayers, onReset, expanded, resetKey }: Props) {
+export default function Header({ dashboard, onDashboard, onDemo, onLayers, onReset, expanded, resetKey }: Props) {
   const { active, reduced, toggle } = useMotion()
   const meta = useData((s) => s.meta)
   const set = useApp((s) => s.set)
@@ -28,12 +30,16 @@ export default function Header({ onDemo, onLayers, onReset, expanded, resetKey }
         </svg>
         <div><div className="title">Bắc Ninh</div><div className="subtitle">Market Research</div></div>
       </div>
-      <SearchBox key={resetKey} />
+      <SearchBox key={resetKey} onChoose={dashboard ? onDashboard : undefined} />
       {meta && <div className="chips">
         <span className="chip strong">ĐVHC {meta.admin_version.split('-').reverse().join('/')}</span>
         <span className="chip">{meta.units.total} đơn vị · {meta.units.ward} phường · {meta.units.commune} xã</span>
       </div>}
       <div className="hdr-actions">
+        <button className="btn dashboard-toggle" disabled={!meta} onClick={onDashboard}
+          aria-label={dashboard ? 'Về bản đồ' : 'Dashboard'} title={dashboard ? 'Về bản đồ' : 'Dashboard'}>
+          {dashboard ? <Map /> : <ChartNoAxesCombined />}<span>{dashboard ? 'Về bản đồ' : 'Dashboard'}</span>
+        </button>
         <button className="btn motion-toggle" aria-label="Hiệu ứng chuyển động" disabled={reduced} aria-pressed={active} onClick={toggle}
           title={reduced ? 'Thiết bị đang bật giảm chuyển động' : active ? 'Tắt hiệu ứng chuyển động' : 'Bật hiệu ứng chuyển động'}>
           <span aria-hidden="true"><i /><i /><i /><i /><i /></span>

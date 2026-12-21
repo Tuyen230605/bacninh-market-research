@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChartBar, Info, MapPin } from 'lucide-react'
+import { PanelsTopLeft, ArrowUpRight, ChartBar, Info, MapPin } from 'lucide-react'
 import { previewWard } from '../../store/motion'
 import { useEffect, useState } from 'react'
 import { api, isAbort } from '../../api/client'
@@ -6,7 +6,7 @@ import type { Overview } from '../../api/types'
 import Chart from '../../components/Chart'
 import { AXIS } from '../../lib/chart'
 import Kpi from '../../components/Kpi'
-import { fmt, unitName } from '../../lib/format'
+import { fmt, pct, unitName } from '../../lib/format'
 import { POI_COLOR, POI_LABEL, SECTOR_COLOR } from '../../lib/labels'
 import { useAbortable } from '../../lib/useAbortable'
 import { useApp } from '../../store/app'
@@ -14,7 +14,7 @@ import { useData } from '../../store/data'
 
 type TopKey = 'population' | 'density' | 'site_count'
 
-export default function OverviewTab() {
+export default function OverviewTab({ onDashboard }: { onDashboard: () => void }) {
   const app = useApp()
   const { meta, wards } = useData()
   const [ov, setOv] = useState<Overview | null>(null)
@@ -42,6 +42,8 @@ export default function OverviewTab() {
     : 'Thành phố Bắc Ninh'
   const topRows = ov.top_wards[top]
   const ur = ov.urban_rural
+  const siteShare = ur.ward && m.site_count ? ur.ward.site_count / m.site_count : null
+  const popShare = ur.ward?.sum_pop_known != null && m.sum_pop_known ? ur.ward.sum_pop_known / m.sum_pop_known : null
   const focus = app.selectedWardCodes.length === 1 ? wards[app.selectedWardCodes[0]] : null
 
   return (
@@ -62,6 +64,13 @@ export default function OverviewTab() {
       </div>
       {focus && focus.area_km2 && focus.area_km2_geom && Math.abs(focus.area_km2 / focus.area_km2_geom - 1) > 0.1 &&
         <div className="warn-line">Cần kiểm tra diện tích. Mật độ dùng {fmt(focus.area_km2, 2)} km² từ bảng 2025. Đo theo ranh OSM được {fmt(focus.area_km2_geom, 2)} km².</div>}
+      <button className="dash-open" onClick={onDashboard}>
+        <span><PanelsTopLeft size={16} />Khám phá dashboard<ArrowUpRight size={16} /></span>
+        {siteShare != null && popShare != null && ur.commune && !app.selectedWardCodes.length && <>
+          <small>Phường chiếm <b>{pct(popShare, 1)}</b> dân số và <b>{pct(siteShare, 1)}</b> cơ sở DN trong mẫu.</small>
+          <span className="share-lines" aria-hidden="true"><i style={{ width: popShare * 100 + '%' }} /><i style={{ width: siteShare * 100 + '%' }} /></span>
+        </>}
+      </button>
       <div className="kpis">
         <Kpi label="POI thu thập" value={fmt(m.poi_count)} note={app.categories.length ? app.categories.map((c) => POI_LABEL[c]).join(', ') : 'Đã lọc điểm trùng'} tone="orange" />
         <Kpi label="Cơ sở doanh nghiệp" value={fmt(m.site_count)} note={`${fmt(m.company_count_distinct)} mã DN trong mẫu`} tone="purple" />
@@ -109,7 +118,7 @@ export default function OverviewTab() {
 
       {ur.ward && ur.commune && !app.selectedWardCodes.length && (
         <div className="card">
-          <div className="card-title">Phường và xã <span className="muted small">(45 phường / 54 xã)</span></div>
+          <div className="card-title">Phường và xã <span className="muted small">({ur.ward.n} phường / {ur.commune.n} xã)</span></div>
           <table className="tbl compact">
             <thead><tr><th></th><th>Phường</th><th>Xã</th></tr></thead>
             <tbody>
@@ -120,7 +129,7 @@ export default function OverviewTab() {
               <tr><td>Cơ sở DN trong mẫu</td><td>{fmt(ur.ward.site_count)}</td><td>{fmt(ur.commune.site_count)}</td></tr>
             </tbody>
           </table>
-          <div className="insight">Các phường chiếm {fmt(((ur.ward.sum_pop_known ?? 0) / (m.sum_pop_known || 1)) * 100)}% dân số trên {fmt(((ur.ward.area_km2 ?? 0) / (m.area_km2 || 1)) * 100)}% diện tích với mật độ cửa hàng đã ghi nhận cao hơn ({fmt(ur.ward.target_per_10k, 1)} so với {fmt(ur.commune.target_per_10k, 1)} cửa hàng/10k dân).</div>
+          <div className="insight">Các phường chiếm {fmt(((ur.ward.sum_pop_known ?? 0) / (m.sum_pop_known || 1)) * 100)}% dân số trên {fmt(((ur.ward.area_km2 ?? 0) / (m.area_km2 || 1)) * 100)}% diện tích với {fmt(ur.ward.target_per_10k, 2)} điểm bán ghi nhận trên 10.000 dân, so với {fmt(ur.commune.target_per_10k, 2)} ở xã.</div>
         </div>
       )}
 

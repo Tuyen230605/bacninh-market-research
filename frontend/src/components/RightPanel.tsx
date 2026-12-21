@@ -17,7 +17,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'opportunity', label: 'Cơ hội' },
 ]
 
-export default function RightPanel() {
+export default function RightPanel({ onDashboard }: { onDashboard: () => void }) {
   const app = useApp()
   const index = TABS.findIndex((t) => t.id === app.activeTab)
   const group = useIndicator<HTMLElement>(index)
@@ -53,7 +53,7 @@ export default function RightPanel() {
         )})}
       </nav>
       <div className="panel-scroll" role="tabpanel" id="analysis-content" aria-labelledby={app.activeTab} key={app.activeTab}>
-        {app.activeTab === 'overview' && <OverviewTab />}
+        {app.activeTab === 'overview' && <OverviewTab onDashboard={onDashboard} />}
         {app.activeTab === 'compare' && <CompareTab />}
         {app.activeTab === 'radius' && <RadiusTab />}
         {app.activeTab === 'opportunity' && <OpportunityTab />}

@@ -5,7 +5,7 @@ import type { SearchItem } from '../api/types'
 import { useApp } from '../store/app'
 import { useData } from '../store/data'
 
-export default function SearchBox() {
+export default function SearchBox({ onChoose }: { onChoose?: () => void }) {
   const [q, setQ] = useState('')
   const [items, setItems] = useState<SearchItem[] | null>(null)
   const [open, setOpen] = useState(false)
@@ -50,6 +50,7 @@ export default function SearchBox() {
     }
     setOpen(false)
     setItems(null); setQ(it.label)
+    onChoose?.()
   }
 
   return (
