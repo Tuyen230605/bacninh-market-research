@@ -7,7 +7,9 @@ Sáu lớp dữ liệu (địa giới, xã/phường, đường/ngõ/ngách, POI
 
 [Xem video thao tác trên Chrome](docs/testing/evidence/motion/bac-ninh.mp4) · **Trình chiếu → Tự chạy** để xem nhanh ngay trong ứng dụng.
 
-![Bản đồ Bắc Ninh và bảng phân tích](docs/testing/evidence/audit/desktop.png)
+[Video dashboard · 28 giây](docs/testing/evidence/dashboard/dashboard.mp4) · [Toàn cảnh](docs/testing/evidence/dashboard/dashboard.png) · [Cơ cấu ngành](docs/testing/evidence/dashboard/mix.png) · [Điện thoại](docs/testing/evidence/dashboard/mobile-charts.png)
+
+![Bản đồ Bắc Ninh và bảng phân tích](docs/testing/evidence/dashboard/home.png)
 
 **Tình trạng nghiệm thu ngày 21/12/2026.** Có đủ sáu lớp dữ liệu. Cần khóa thật để xác nhận WeMap GL JS. Tổng bảng dân số dự kiến 2025 cao hơn quy mô trong Nghị quyết 202/2025/QH15 là 321.909 người. Xem [đối chiếu chi tiết](docs/01-AUDIT.md) trước khi trích dẫn.
 
@@ -41,6 +43,14 @@ npm run build && cd .. && scripts/run_demo.sh
 ```
 
 Nhãn trên bản đồ cho biết engine đang chạy: **“WeMap GL JS”** hoặc nhãn **“Dự phòng”** – khi đó app tự chuyển sang MapLibre + CARTO, 6 lớp dữ liệu vẫn đầy đủ. Xin token: giảng viên hoặc contact@fimo.vn. Chi tiết: [`docs/sdk/sdk-spike.md`](docs/sdk/sdk-spike.md).
+
+### Khám phá dashboard
+
+Chọn **Dashboard** trên thanh đầu trang hoặc **Khám phá dashboard** ở tab Tổng quan. Bốn thẻ chỉ số điều khiển biểu đồ vòng, xếp hạng và lưới địa bàn. Dải cột nhỏ trên mỗi thẻ biểu diễn giá trị của tối đa 10 địa bàn đứng đầu, xếp từ cao xuống thấp.
+
+- Với **Cơ sở doanh nghiệp**, 45 phường có 205/246 cơ sở trong mẫu (83,3%) và 59,5% dân số dự kiến. Bốn phường Kinh Bắc, Võ Cường, Phương Liễu và Nam Sơn cộng lại có 123 cơ sở. Chỉ 33/99 địa bàn có cơ sở đủ điều kiện trong mẫu. Cần kiểm chứng thực địa trước khi suy luận mức độ cạnh tranh.
+- Rê chuột qua từng cột để xem số liệu và vị trí trên lưới. Dùng Tab và phím mũi tên để chọn ô. Nhấn Enter hoặc bấm một địa bàn để mở bản đồ. **So sánh 3 vùng đầu** chuyển ba mã địa bàn và bộ lọc sang tab So sánh.
+- Chọn nhóm POI hoặc ngành trên biểu đồ để lọc. Chọn lại để bỏ lọc. Khi chỉ xem một địa bàn, hai biểu đồ xếp hạng và phân bố giữ phạm vi toàn thành phố để đối chiếu. Dùng **Về bản đồ** hoặc Esc để đóng dashboard.
 
 ### Kịch bản demo 5–6 phút
 
@@ -101,7 +111,8 @@ scripts/build_release.sh bn-2026-12-18
 ```bash
 (cd backend && uv run --frozen pytest -q)    # 36 test, bao gồm kiểm tra release
 (cd frontend && npm ci && npm run lint && npm run build && npm run e2e -- --workers=1)
-# 17 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
+(cd frontend && npm exec -- vitest run tests/dashboard.test.ts)
+# 21 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
 # Đặt CHROME_PATH nếu Chrome không ở /usr/bin/google-chrome.
 backend/.venv/bin/python scripts/perf.py       # NFR-02: 100 request × 5 luồng/kịch bản
 ```

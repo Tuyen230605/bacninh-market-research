@@ -8,6 +8,14 @@ Chạy `scripts/run_demo.sh`, mở [ứng dụng](http://127.0.0.1:8000) và ch�
 
 Để giới thiệu liên kết giữa biểu đồ và bản đồ, rê chuột qua hai hàng đầu bảng xếp hạng hoặc dùng phím Tab. Chọn **Bước 4**, đổi bán kính từ 1 km lên 2 km và đối chiếu số POI. Hai vệt quét chỉ minh họa vùng khảo sát được API tính từ tọa độ A/B. Dữ liệu OSM có ngày chụp cố định. PNG xuất từ lớp bản đồ gốc, không kèm hiệu ứng trang trí.
 
+### Minh họa dashboard trong 30 giây
+
+Trước khi bắt đầu trình chiếu, mở **Dashboard**, chọn **Cơ sở doanh nghiệp**. Nêu câu hỏi “Mẫu doanh nghiệp tập trung ở đâu, và liệu có thể kết luận các xã còn lại ít cạnh tranh?”
+
+1. Đọc vòng xanh 83,3% và vòng vàng 59,5%. Các phường có tỷ trọng cơ sở trong mẫu cao hơn tỷ trọng dân số 23,8 điểm phần trăm.
+2. Rê đến cột thứ tư. Đường lũy kế chạm 50% với 123 trên 246 cơ sở. Chỉ vào 66 địa bàn chưa ghi nhận cơ sở đủ điều kiện. Cần kiểm tra độ phủ dữ liệu trước khi kết luận.
+3. Bấm **So sánh 3 vùng đầu** để đối chiếu Kinh Bắc, Võ Cường và Phương Liễu. Dùng **Trình chiếu** để bắt đầu kịch bản chính. [Video thao tác](../testing/evidence/dashboard/dashboard.mp4).
+
 ## 1. Phạm vi và sáu lớp · 40 giây
 
 **Lời mở.** “Một chuỗi cửa hàng tiện lợi có hai buổi khảo sát ở Bắc Ninh. Từ dữ liệu mở, nhóm sẽ ưu tiên địa điểm nào và cần xác minh điều gì tại chỗ?”

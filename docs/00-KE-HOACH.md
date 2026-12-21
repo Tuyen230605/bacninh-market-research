@@ -14,6 +14,7 @@ Mục tiêu của buổi bảo vệ là cho giảng viên tự kiểm tra đư�
 
 - Tải lại trang và chờ số đếm dừng. Đối chiếu dân số với bảng số liệu, thử đổi nhóm POI trong lúc bộ đếm đang chạy.
 - Đổi nhanh **Dân cư → Kinh doanh → Giao thông**. Kiểm tra lớp cuối cùng khớp công tắc, không còn ảnh chồng khi kéo bản đồ. Thử rê chuột và dùng phím Tab trên bảng xếp hạng.
+- Mở **Dashboard** rồi đổi giữa dân số, POI, cơ sở doanh nghiệp và đường. Đối chiếu tỷ trọng với tổng của thành phố, kiểm tra đường lũy kế vẫn có cùng mẫu số khi chuyển Top 10 sang Top 5. Thử chọn ô địa bàn và **So sánh 3 vùng đầu**.
 - Vào **Khảo sát vị trí → Ứng viên mẫu**, thử 1 km và 2 km. Kiểm tra vòng quét đúng tâm, không tràn khỏi vùng phân tích. Đổi kịch bản chấm điểm để theo dõi vị trí từng hàng.
 - Thử **Trình chiếu → Tự chạy**, tạm dừng và chuyển bước bằng phím. Tắt chuyển động từ thanh đầu trang rồi thử lại các chức năng và xuất PNG.
 

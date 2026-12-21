@@ -3,11 +3,14 @@
 ## Kiểm tra ngày 21/12/2026
 
 - **36/36 pytest** trong `backend/tests` trên Python 3.12.3, gồm kiểm tra cấu trúc, tính toàn vẹn, phạm vi tọa độ, dữ liệu điểm và các phép tính.
-- **17/17 Playwright** trong `frontend/e2e` trên Chrome, 1 worker, Node 22.16.0. Đã thử khởi động bằng `scripts/run_demo.sh`. Lệnh `npm run build` và `npm run lint` hoàn tất. JavaScript chính giảm từ 2.554 kB xuống 1.475 kB trước nén nhờ tách biểu đồ, chưa đo lại thời gian khởi động.
+- **21/21 Playwright** trong `frontend/e2e` trên Chrome, 1 worker, Node 22.16.0. Đã thử khởi động bằng `scripts/run_demo.sh`. Lệnh `npm run build` và `npm run lint` hoàn tất. JavaScript chính giảm từ 2.554 kB xuống 1.495 kB trước nén nhờ tách biểu đồ, chưa đo lại thời gian khởi động.
+- **3/3 Vitest** trong `frontend/tests/dashboard.test.ts` kiểm tra mẫu số và chênh lệch điểm phần trăm, thứ tự xếp hạng, tỷ lệ lũy kế, dữ liệu thiếu và giá trị 0.
 - Ảnh mới trong [evidence/audit](evidence/audit). Ảnh ở thư mục cha và các phép đo hiệu năng cũ thuộc phiên bản 18/12/2026. Chưa chạy lại ETL từ PBF, Docker hoặc WeMap thật trong đợt này.
 
 | Nhóm kiểm tra bổ sung | Bằng chứng |
 |---|---|
+| Dashboard, tỷ trọng, Top 5/10 và liên kết lưới địa bàn | [Video](evidence/dashboard/dashboard.mp4) · [Laptop](evidence/dashboard/laptop.png) · [Lưới trên điện thoại](evidence/dashboard/mobile-charts.png) |
+| Lọc trực tiếp và chuyển ba vùng đứng đầu sang so sánh | [Cơ cấu](evidence/dashboard/mix.png) · [Lọc mua sắm](evidence/dashboard/retail.png) và `dashboard.spec.ts` |
 | Bố cục co giãn, chuyển lớp, phóng đến ngõ | [Toàn cảnh](evidence/audit/desktop.png) · [7 lớp](evidence/audit/all-layers.png) · [Ngõ](evidence/audit/alley.png) |
 | Vị trí gốc, độ chính xác cấp khu vực, liên kết OSM, reset | [Samsung Display Vietnam](evidence/audit/company.png) |
 | Đổi chỉ số trực tiếp, tính điểm và khôi phục lớp | [Top 5](evidence/audit/score.png) |

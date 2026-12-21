@@ -4,7 +4,7 @@
 
 **Kết luận.** Bản phát hành `bn-2026-12-18` có đủ sáu loại dữ liệu. Ba lớp cần thuyết minh kỹ là dân số, POI và doanh nghiệp. Hệ thống đã có nhánh tích hợp WeMap. Chưa nghiệm thu được yêu cầu chạy bằng WeMap thật khi thiếu khóa. Đề trong ảnh không có trọng số nên báo cáo chỉ đánh giá theo bằng chứng.
 
-![Giao diện tổng quan trên Chrome](testing/evidence/audit/desktop.png)
+![Giao diện tổng quan trên Chrome](testing/evidence/dashboard/home.png)
 
 ## 1. Đối chiếu đề bài
 
@@ -64,6 +64,7 @@ Hai điểm ứng viên 1 km minh họa đánh đổi. Điểm B tại Phương 
 - Bản đồ ưu tiên mật độ, bốn nút chuyên đề, công tắc bảy lớp, thu gọn cột, mở rộng phân tích, toàn cảnh, tìm nhanh bằng phím `/`, tab điều hướng bằng phím mũi tên. Chuyển cảnh giữ nguyên bản đồ. Chế độ giảm chuyển động áp dụng cho CSS, ECharts và camera.
 - Chọn doanh nghiệp hoặc POI để xem tọa độ gốc và liên kết OSM. Số đếm tách rõ điểm thu thập và điểm dùng trong thống kê. Bảng xếp hạng có thể chọn trực tiếp, vòng A/B chỉ hiện trong tab khảo sát. Mở nguồn bằng nút thông tin và đóng bằng Esc.
 - Chỉnh phép gộp mật độ khi thiếu diện tích, tránh sửa dữ liệu trong bộ nhớ khi xem chi tiết công ty. Giảm JavaScript đầu vào bằng cách chỉ nạp các biểu đồ cần dùng. Duy trì React, Zustand, FastAPI và MapAdapter.
+- [Dashboard](testing/evidence/dashboard/dashboard.mp4) cho thấy 4 phường đầu có 123/246 cơ sở trong mẫu. Đường lũy kế chia cho tổng của phạm vi biểu đồ. Các ô xếp theo tên từ A đến Z. Màu được chia thành 5 mức theo căn bậc hai của tỷ lệ so với giá trị lớn nhất, ô xám biểu thị 0 và ô gạch chéo dành cho dữ liệu thiếu. Vùng chưa ghi nhận cơ sở vẫn cần khảo sát.
 - [Video chuyển động trên Chrome](testing/evidence/motion/bac-ninh.mp4) ghi lại đổi bản đồ chuyên đề, mở rộng không gian bản đồ, khảo sát A/B và chấm điểm. Ranh chạy sáng và vùng quét được chiếu theo tọa độ địa lý của dữ liệu. Nút hình sóng cạnh **Reset** tắt chuyển động. Cần thử lại phần chiếu tọa độ và đổi lớp với khóa WeMap.
 - [Ảnh các lớp](testing/evidence/audit/all-layers.png) · [Tọa độ DN](testing/evidence/audit/company.png) · [Bán kính](testing/evidence/audit/radius.png) · [Xếp hạng](testing/evidence/audit/score.png) · [Điện thoại](testing/evidence/audit/mobile.png) · [Nền cục bộ](testing/evidence/audit/local.png).
 

@@ -121,7 +121,7 @@ Pipeline gồm 5 bước, mỗi bước có log và reject, xem `docs/data/pipel
 |---|---|
 | Bản đồ | Bật/tắt 6 lớp + KCN; choropleth (mật độ, dân số, cửa hàng/10k dân, mật độ đường, điểm cơ hội); popup; highlight; chú giải; xuất PNG |
 | Tìm kiếm & lọc | Tìm không dấu theo tên mới/cũ, POI, doanh nghiệp; lọc loại đơn vị, nhóm POI, ngành, xã |
-| Dashboard | KPI (dân, mật độ, POI, cơ sở DN, km đường); top xã; so sánh phường/xã; cơ cấu ngành |
+| Dashboard | Vòng tỷ trọng, biểu đồ Pareto, lưới 99 địa bàn, cơ cấu POI, ngành và so sánh phường/xã. Chọn cột để định vị hoặc so sánh ba vùng dẫn đầu. |
 | So sánh 2–5 vùng | Small multiples; ô tốt nhất theo hướng chỉ số; nhận định tự động |
 | Bán kính | 0,5–5 km, 2 vị trí A/B; đối thủ, POI, DN, đường chính gần nhất, cờ vượt ranh, dân ước tính (gắn nhãn) |
 | Cơ hội | Top 5, đóng góp từng thành phần, 4 kịch bản trọng số, ▲▼ đổi hạng, độ bền, dư địa so với trung vị, ma trận chiến lược, độ tin cậy dữ liệu |
@@ -228,7 +228,7 @@ Có 86 vùng chưa đủ điều kiện. Khi OSM thiếu điểm bán, việc x�
 |---|---|
 | Gate G2 (99/54/45, khóa ngoại, id duy nhất, có nguồn) | 10/10 đạt |
 | Kiểm thử backend (pytest) | **36/36 đạt** ngày 21/12/2026: công thức, null, nhất quán KPI–bản đồ, radius khớp brute-force geodesic, chấm điểm, alias, phân trang, CSV injection |
-| Kiểm thử E2E (Playwright, Chrome thật) | **17/17 đạt** ngày 21/12/2026, gồm cả chuyển cảnh, trình chiếu tự động, hai cỡ màn hình điện thoại, nền cục bộ và xuất PNG |
+| Kiểm thử E2E (Playwright, Chrome thật) | **21/21 đạt** ngày 21/12/2026, gồm cả dashboard, chuyển cảnh, trình chiếu tự động, hai cỡ màn hình điện thoại, nền cục bộ và xuất PNG |
 | Hiệu năng ghi ngày 18/12 trước khi đổi UI (i7-11800H, 16 luồng, localhost, 100 request × 5 luồng) | p95: tổng quan 10 ms; thống kê xã 28 ms; lớp xã 65 ms; POI 107 ms; đường z13 189 ms; bán kính 1 km 36 ms; 5 km kèm dân số 58 ms; chấm điểm 33 ms; tìm kiếm 147 ms. Tất cả < ngưỡng 500 ms. Bản đồ sẵn sàng khoảng 4,5 s |
 | Tái lập | Ngày 21/12 kiểm tra lại 12/12 checksum của manifest. Nhật ký 18/12 ghi ETL khoảng 2,5 phút |
 | Thiết bị, phiên bản | Linux, Python 3.12.3, Node 22.16, Chrome, FastAPI, shapely 2, React 19, MapLibre GL 6, ECharts 6 |
@@ -272,6 +272,7 @@ Phương Liễu là ứng viên khảo sát đầu tiên trong tập 13 vùng. �
 
 - [Đối chiếu từng yêu cầu, mức đáp ứng và việc còn lại](../01-AUDIT.md)
 - [Ma trận kiểm thử](../testing/test_matrix.md)
+- [Dashboard tương tác trên Chrome](../testing/evidence/dashboard/dashboard.mp4)
 - [Video thao tác trực tiếp trên Chrome](../testing/evidence/motion/bac-ninh.mp4)
 - [Ảnh giao diện và kết quả ngày 21/12/2026](../testing/evidence/audit/)
 - [Kịch bản thuyết trình và phản biện](../demo/kich_ban_demo.md)
