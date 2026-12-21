@@ -3,10 +3,9 @@ import { api, isAbort } from '../../api/client'
 import type { RadiusResult } from '../../api/types'
 import Chart from '../../components/Chart'
 import { AXIS } from '../../lib/chart'
-import { radiusDraw } from '../../components/MapView'
 import { fmt, fmtKm } from '../../lib/format'
 import { POI_LABEL } from '../../lib/labels'
-import { usePresets } from '../../lib/presets'
+import { surveyView, usePresets } from '../../lib/presets'
 import { useApp } from '../../store/app'
 import { useData, wardName } from '../../store/data'
 
@@ -56,11 +55,12 @@ export default function RadiusTab() {
     rows.push({ label: 'Dân ước tính / 1 cửa hàng tiện lợi', a: fmt(mA?.perStore), b: fmt(mB?.perStore) })
   }
   const cats = Array.from(new Set([...(res.A?.by_category ?? []), ...(res.B?.by_category ?? [])].map((x) => x.key)))
-  const list = res[listSlot]
+  const list = res[listSlot] ?? res.A ?? res.B
 
   return (
     <div className="tab-body">
-      <div className="hint-box">Khảo sát vị trí theo <b>bán kính đường chim bay</b> (không phải vùng phục vụ theo mạng đường). So sánh 2 ứng viên A/B với cùng bộ lọc.</div>
+      <div className="hint-box">Khảo sát vị trí theo <b>bán kính đường chim bay</b> (không phải vùng phục vụ theo mạng đường). Áp dụng nhóm POI và ngành cho cả hai vòng, kể cả khi vòng đi qua nhiều xã.</div>
+      {app.categories.length > 0 && !app.categories.includes('retail') && <div className="warn-line">Bộ lọc đang loại nhóm mua sắm. Số đối thủ trong bảng chỉ tính các nhóm đã chọn. <button className="link" onClick={() => app.set({ categories: [] })}>Xem mọi nhóm</button></div>}
       <div className="slot-row">
         {(['A', 'B'] as const).map((s) => (
           <div key={s} className="slot" style={{ borderColor: SLOT_COLOR[s] }}>
@@ -76,8 +76,16 @@ export default function RadiusTab() {
       </div>
       <div className="radius-ctl">
         <span>Bán kính:</span>
-        {RADII.map((r) => <button key={r} className={`seg ${app.radiusM === r ? 'on' : ''}`} onClick={() => app.set({ radiusM: r })}>{r >= 1000 ? `${r / 1000} km` : `${r} m`}</button>)}
-        {presets && <button className="btn small" onClick={() => app.set({ radiusCenters: { A: presets.radius.A, B: presets.radius.B } })}>Ứng viên mẫu</button>}
+        {RADII.map((r) => <button key={r} className={`seg ${app.radiusM === r ? 'on' : ''}`} onClick={() => {
+          app.set({ radiusM: r })
+          const { A, B } = app.radiusCenters
+          if (A && B) app.fly(surveyView(A, B, r))
+        }}>{r >= 1000 ? `${r / 1000} km` : `${r} m`}</button>)}
+        {presets && <button className="btn small" onClick={() => {
+          app.set({ radiusCenters: { A: presets.radius.A, B: presets.radius.B }, pickSlot: null })
+          const { A, B } = presets.radius
+          app.fly(surveyView(A, B, app.radiusM))
+        }}>Ứng viên mẫu</button>}
       </div>
       <label className="check"><input type="checkbox" checked={app.includePopEstimate} onChange={(e) => app.set({ includePopEstimate: e.target.checked })} /> Ước tính dân trong bán kính <span className="badge warn">ƯỚC TÍNH</span></label>
 
@@ -111,16 +119,16 @@ export default function RadiusTab() {
       {list && (
         <div className="card">
           <div className="card-title">Danh sách gần nhất
-            <span className="seg-group">{(['A', 'B'] as const).filter((s) => res[s]).map((s) => <button key={s} className={`seg ${listSlot === s ? 'on' : ''}`} onClick={() => setListSlot(s)}>{s}</button>)}</span>
-            <span className="muted small">{fmt(list.items.length)}/{fmt(list.items_total)}</span>
+            <span className="seg-group">{(['A', 'B'] as const).filter((s) => res[s]).map((s) => <button key={s} className={`seg ${list === res[s] ? 'on' : ''}`} onClick={() => setListSlot(s)}>{s}</button>)}</span>
+            <span className="muted small">{fmt(Math.min(60, list.items.length))}/{fmt(list.items_total)}</span>
           </div>
           <div className="list">
             {list.items.slice(0, 60).map((it) => (
-              <div key={it.kind + it.id} className="list-row">
+              <button key={it.kind + it.id} className="list-row" onClick={() => app.set({ selectedFeature: { layer: it.kind, id: it.id }, pickSlot: null })}>
                 <span className={`kind k-${it.kind === 'poi' ? 'poi' : 'site'}`}>{it.kind === 'poi' ? POI_LABEL[it.type] ?? it.type : 'DN'}</span>
                 <span className="lbl">{it.name ?? <i className="muted">(chưa có tên)</i>}<span className="muted small"> · {it.subtype}</span></span>
                 <span className="dist">{fmtKm(it.distance_m)}</span>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -135,11 +143,15 @@ function useRadiusSlot(slot: 'A' | 'B', onResult: (slot: 'A' | 'B', r: RadiusRes
   const center = useApp((s) => s.radiusCenters[slot])
   const { radiusM, categories, sectors, includePopEstimate } = useApp()
   useEffect(() => {
-    if (!meta || !center) { onResult(slot, null); radiusDraw.current?.(slot, null); return }
+    const draw = (polygon: GeoJSON.Polygon | null) => useData.getState().set({
+      radiusShapes: { ...useData.getState().radiusShapes, [slot]: polygon },
+    })
+    draw(null)
+    onResult(slot, null)
+    if (!meta || !center) return
     const ac = new AbortController()
-    radiusDraw.current?.(slot, center, null)
     api.post<RadiusResult>('/analysis/radius', { release_id: meta.release_id, center, radius_m: radiusM, categories, sectors, include_pop_estimate: includePopEstimate }, ac.signal)
-      .then((r) => { onResult(slot, r); radiusDraw.current?.(slot, center, r.query_geometry) })
+      .then((r) => { if (!ac.signal.aborted) { onResult(slot, r); draw(r.query_geometry) } })
       .catch((e) => { if (!isAbort(e)) onResult(slot, null, (e as Error).message) })
     return () => ac.abort()
     // eslint-disable-next-line react-hooks/exhaustive-deps
