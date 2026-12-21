@@ -25,12 +25,12 @@ export default function Summary({ city, rows, scoped, measure, onChange }: {
                 strokeDashoffset={100 * (1 - value)} r={68 - i * 17} cx="80" cy="80" />}
             </g>
           ))}
-          <text x="80" y="86" textAnchor="middle">{pct(share)}</text>
+          <text x="80" y="86" textAnchor="middle">{pct(share, 1)}</text>
         </svg>
         <div aria-live="polite" className="dash-story" key={measure}>
           <div className="dash-eyebrow">Tỷ trọng trong toàn thành phố</div>
-          <h2>{share == null ? 'Chưa có số liệu để tính tỷ trọng' : <>{label} chiếm <em>{pct(share)}</em> {title}{measure === 'site_count' || measure === 'poi_count' ? ' trong mẫu' : ''}</>}</h2>
-          <div className="dash-legend"><i />{fmt(count, digits)} / {fmt(sum, digits)} {unit} <i />{pct(reference)} {baseline}</div>
+          <h2>{share == null ? 'Chưa có số liệu để tính tỷ trọng' : <>{label} chiếm <em>{pct(share, 1)}</em> {title}{measure === 'site_count' || measure === 'poi_count' ? ' trong mẫu' : ''}</>}</h2>
+          <div className="dash-legend"><i />{fmt(count, digits)} / {fmt(sum, digits)} {unit} <i />{pct(reference, 1)} {baseline}</div>
           {difference != null && <p>{difference === 0 ? 'Tương đương' : (difference > 0 ? 'Cao hơn ' : 'Thấp hơn ') + fmt(Math.abs(difference), 1) + ' điểm % so với'} tỷ trọng {baseline}.</p>}
         </div>
       </div>
@@ -44,7 +44,7 @@ export default function Summary({ city, rows, scoped, measure, onChange }: {
               <span className="measure-label"><Icon size={16} />{label}{measure === key && <Check className="measure-check" size={15} />}</span>
               <strong><Counter value={fmt(sum, digits)} />{key === 'road_km' && <small> km</small>}</strong>
               <span className="measure-note">{covered}/{rows.length} địa bàn ghi nhận</span>
-              <span className="micro-bars" aria-hidden="true">
+              <span className="micro-bars" title="Giá trị của 10 địa bàn dẫn đầu, từ cao xuống thấp" aria-hidden="true">
                 {ranked.slice(0, 10).map(({ row, n }, i) => <i key={row.ward_code}
                   style={{ height: (ranked[0].n ? n / ranked[0].n * 100 : 0) + '%', animationDelay: i * 45 + 'ms' }} />)}
               </span>

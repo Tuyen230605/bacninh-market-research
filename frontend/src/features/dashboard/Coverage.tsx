@@ -30,8 +30,8 @@ export default function Coverage({ rows, measure, locate, hover, onHover }: {
           return <button key={row.ward_code} data-level={level} aria-label={name}
             tabIndex={i === Math.min(cursor, order.length - 1) ? 0 : -1}
             className={row.ward_code === current?.ward_code ? 'picked' : ''} style={{ animationDelay: (i % cols) * 32 + Math.floor(i / cols) * 54 + 'ms' }}
-            onPointerEnter={() => onHover(row.ward_code)} onPointerLeave={() => onHover(null)}
-            onFocus={() => { setCursor(i); onHover(row.ward_code) }} onBlur={() => onHover(null)}
+            onPointerEnter={() => onHover(row.ward_code)}
+            onFocus={() => { setCursor(i); onHover(row.ward_code) }}
             onClick={() => locate(row)} onKeyDown={e => {
               const step: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }
               if (!step[e.key]) return
@@ -40,7 +40,7 @@ export default function Coverage({ rows, measure, locate, hover, onHover }: {
             }} />
         })}
       </div>
-      <div className="matrix-caption">Xếp A–Z <span>0</span>{[0, 1, 2, 3, 4, 5].map(n => <i data-level={n} key={n} />)} {fmt(ranked[0]?.n, digits)} {unit}</div>
+      <div className="matrix-caption" title="Màu đậm hơn khi giá trị lớn hơn, theo căn bậc hai của tỷ lệ so với mức cao nhất">Xếp A–Z <span>0</span>{[0, 1, 2, 3, 4, 5].map(n => <i data-level={n} key={n} />)} {fmt(ranked[0]?.n, digits)} {unit}</div>
       {current && <button className="dash-inspect" onClick={() => locate(current)}>
         <b>{unitName(current.ward_type, current.name)}</b><span>{fmt(current[measure], digits)} {unit}</span><ArrowUpRight size={16} />
       </button>}

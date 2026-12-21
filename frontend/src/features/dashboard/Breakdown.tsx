@@ -13,7 +13,7 @@ export function PoiMix({ items, filter }: { items: Overview['categories']; filte
     <section className="dash-card">
       <div className="dash-heading"><ChartPie /><h2>Cơ cấu POI</h2></div>
       {!sum ? <div className="dash-empty">Chưa ghi nhận POI phù hợp.</div> : <>
-        <p className="dash-caption"><b>{POI_LABEL[selected.key]}</b> chiếm {pct(selected.count / sum)} số điểm đã lọc.</p>
+        <p className="dash-caption"><b>{POI_LABEL[selected.key]}</b> chiếm {pct(selected.count / sum, 1)} số điểm đã lọc.</p>
         <div className="poi-mix">
           <svg viewBox="0 0 124 124" className="mix-ring" aria-hidden="true">
             {items.map(({ key, count }, index) => {
@@ -31,7 +31,7 @@ export function PoiMix({ items, filter }: { items: Overview['categories']; filte
             {items.map(({ key, count }) => <button key={key} className={key === selected.key ? 'picked' : ''}
               onPointerEnter={() => setFocus(key)} onPointerLeave={() => setFocus(null)}
               onFocus={() => setFocus(key)} onBlur={() => setFocus(null)} onClick={() => filter(key)}>
-              <i style={{ background: POI_COLOR[key] }} />{POI_LABEL[key] ?? key}<b>{pct(count / sum)}</b>
+              <i style={{ background: POI_COLOR[key] }} />{POI_LABEL[key] ?? key}<b>{pct(count / sum, 1)}</b>
             </button>)}
           </div>
         </div>
@@ -50,9 +50,9 @@ export function SectorMix({ items, filter }: { items: Overview['sectors']; filte
         {items.length > 6 && <button className="link" onClick={() => setExpanded(!expanded)}>{expanded ? 'Thu gọn' : 'Tất cả (' + items.length + ')'}</button>}
       </div>
       {!sum ? <div className="dash-empty">Chưa ghi nhận cơ sở phù hợp.</div> : <>
-        <p className="dash-caption">{items.length > 1 ? <>Hai nhóm đầu chiếm <b>{pct((items[0].count + items[1].count) / sum)}</b> số cơ sở.</> : <>Đang xem {fmt(sum)} cơ sở trong một nhóm.</>}</p>
+        <p className="dash-caption">{items.length > 1 ? <>Hai nhóm đầu chiếm <b>{pct((items[0].count + items[1].count) / sum, 1)}</b> số cơ sở.</> : <>Đang xem {fmt(sum)} cơ sở trong một nhóm.</>}</p>
         <div className="sector-list">
-          {shown.map((item, i) => <button key={item.key} title={item.label + ' · ' + pct(item.count / sum)} onClick={() => filter(item.key)}>
+          {shown.map((item, i) => <button key={item.key} title={item.label + ' · ' + pct(item.count / sum, 1)} onClick={() => filter(item.key)}>
             <span>{item.label}</span>
             <span className="stem"><i style={{ width: (item.count / items[0].count * 100) + '%', animationDelay: i * 65 + 'ms' }} /></span>
             <b>{fmt(item.count)}</b>
@@ -73,7 +73,7 @@ export function UrbanMix({ rows, measure, onChange }: { rows: RecordRow[]; measu
         {keys.map(key => {
           const share = fraction(total(urban, key) ?? (urban.length ? null : 0), total(rows, key))
           return <button key={key} aria-pressed={measure === key} onClick={() => onChange(key)}>
-            <span>{measures[key].label}</span><b>{pct(share)} / {pct(share == null ? null : 1 - share)}</b>
+            <span>{measures[key].label}</span><b>{pct(share, 1)} / {pct(share == null ? null : 1 - share, 1)}</b>
             <span className="split-track">{share != null && <span style={{ width: share * 100 + '%' }} />}</span>
           </button>
         })}
