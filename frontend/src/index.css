@@ -113,7 +113,8 @@ svg { flex: none; }
 
 /* Cartographic controls */
 .center { grid-area: center; position: relative; min-width: 0; isolation: isolate; overflow: hidden; }
-.map-wrap, .map, .map-loading { position: absolute; inset: 0; }
+/* Keep the canvas full-size even when the SDK loads its relative positioning last. */
+.map-wrap, .map, .map.mapboxgl-map, .map.maplibregl-map, .map-loading { position: absolute; inset: 0; }
 .map-loading { display: grid; place-items: center; background: #eef5f3; color: var(--muted); }
 .map-wrap .map { font-family: inherit; }
 .themes, .layout-tools, .legend, .home-map, .map-notice, .map-hint, .provider-badge { position: absolute; background: #fffffff7; border-radius: 11px; box-shadow: var(--shadow); z-index: 2; }

@@ -95,7 +95,10 @@ export class GLMapAdapter implements MapAdapter {
       }
     }
     if (this.destroyed) return
-    this.fitted = { bbox: config.bbox, padding: 36 }
+    // The SDK can apply the initial bounds before its stylesheet and container settle.
+    this.fitted = { bbox: config.bbox, padding: 24 }
+    this.map.resize()
+    this.frameBounds(this.fitted, 0)
     let width = container.clientWidth, height = container.clientHeight
     this.resizeObserver = new ResizeObserver(() => {
       if (this.destroyed || !container.clientWidth || !container.clientHeight) return
@@ -129,7 +132,7 @@ export class GLMapAdapter implements MapAdapter {
     const common = {
       container,
       bounds: cfg.bbox as [number, number, number, number],
-      fitBoundsOptions: { padding: 36 },
+      fitBoundsOptions: { padding: 24 },
       attributionControl: false,
     }
     const options = engine === 'wemap'

@@ -4,7 +4,10 @@ const consoleErrors: string[] = []
 test.beforeEach(async ({ page }) => {
   consoleErrors.length = 0
   page.on('pageerror', (e) => consoleErrors.push(e.message))
-  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()) })
+  // Errors from the third-party basemap (WeMap rejects automated browsers; network) are outside this app's scope:
+  // the adapter falls back and labels it. Anything else is a real app error.
+  const external = (m: { text(): string; location(): { url: string } }) => /apis\.wemap\.asia/.test(m.text() + ' ' + m.location().url)
+  page.on('console', (m) => { if (m.type() === 'error' && !external(m)) consoleErrors.push(m.text()) })
   await page.goto('/')
   await expect(page.locator('.kpi').first()).toBeVisible()
 })
