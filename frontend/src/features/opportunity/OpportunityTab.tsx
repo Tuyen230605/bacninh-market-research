@@ -1,22 +1,28 @@
-import { useRankMotion } from '../../lib/useRankMotion'
-import { previewWard } from '../../store/motion'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { api, isAbort } from '../../api/client'
 import type { QuadrantResult, RankedWard, ScoreResult, Target, Weights } from '../../api/types'
-import Chart from '../../components/Chart'
-import { AXIS } from '../../lib/chart'
-import { fmt, pct, unitName } from '../../lib/format'
-import { COMPONENT_COLOR, COMPONENT_LABEL, TARGET_LABEL } from '../../lib/labels'
+import { late } from '../../lib/late'
+import Counter from '../../components/Counter'
+import Sides from '../../components/Sides'
+import { fmt, fmtFixed, pct } from '../../lib/format'
+import { TARGET_LABEL } from '../../lib/labels'
+import { outlets } from '../../lib/standing'
+import { useRankMotion } from '../../lib/useRankMotion'
+import { boundsOf } from '../../map/camera'
+import { PLANS } from '../../stage/data'
 import { useApp, DEFAULT_WEIGHTS } from '../../store/app'
 import { useData } from '../../store/data'
+import { previewWard } from '../../store/motion'
+import { planOf } from '../chance/weights'
+import { PART, TRAIT } from '../tour/art'
+import Quadrant from './Quadrant'
+import { WAY } from './ways'
 
-const KEYS = ['density', 'competition', 'road', 'business'] as const
-const SCENARIOS: { id: string; label: string; desc: string; w: Weights }[] = [
-  { id: 'base', label: 'Cân bằng', desc: 'Trọng số mặc định', w: DEFAULT_WEIGHTS },
-  { id: 'demand', label: 'Ưu tiên nhu cầu', desc: 'Chuỗi lớn, cần lưu lượng khách', w: { density: 0.6, competition: 0.2, road: 0.1, business: 0.1 } },
-  { id: 'blue', label: 'Tránh cạnh tranh', desc: 'Nhà đầu tư nhỏ, tìm “khoảng trống”', w: { density: 0.25, competition: 0.5, road: 0.15, business: 0.1 } },
-  { id: 'worker', label: 'Ưu tiên doanh nghiệp', desc: 'Theo mật độ cơ sở đã ghi nhận', w: { density: 0.3, competition: 0.2, road: 0.15, business: 0.35 } },
-]
+const KEYS = PART.map((p) => p.key)
+const MEASURE: Record<keyof Weights, { name: string; unit: string; digits: number }> = {
+  density: { name: 'Mật độ dân', unit: 'người/km²', digits: 0 }, competition: { name: 'Điểm bán', unit: 'trên 10.000 dân', digits: 2 },
+  road: { name: 'Đường', unit: 'km/km²', digits: 1 }, business: { name: 'Công ty', unit: 'cơ sở/km²', digits: 2 },
+}
 
 /** Keep weights ≥0 and Σ=1: changing one weight rescales the others proportionally. */
 function rebalance(w: Weights, key: keyof Weights, value: number): Weights {
@@ -37,8 +43,7 @@ export default function OpportunityTab() {
   const { meta, score, scoreLoading, wards, set: setData } = useData()
   const [quad, setQuad] = useState<QuadrantResult | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  const [showExcluded, setShowExcluded] = useState(false)
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selected, setSelected] = useState(app.focusWard)
   const [baseline, setBaseline] = useState<ScoreResult | null>(null)
   // zoom to the current top 5 whenever it changes
   const top5key = score?.top5.join() ?? ''
@@ -46,8 +51,8 @@ export default function OpportunityTab() {
   useEffect(() => () => previewWard(null), [top5key])
   useEffect(() => {
     const d = useData.getState()
-    const boxes = (score?.top5 ?? []).map((c) => d.wards[c]?.bbox).filter(Boolean) as [number, number, number, number][]
-    if (boxes.length) useApp.getState().fly({ bbox: [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))], zoom: 12.5 })
+    const bbox = boundsOf((score?.top5 ?? []).map((c) => d.wards[c]?.bbox))
+    if (bbox) useApp.getState().fly({ bbox, zoom: 12.5 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [top5key, Object.keys(wards).length])
 
@@ -74,8 +79,8 @@ export default function OpportunityTab() {
 
   const baseRank = useMemo(() => new Map((baseline?.ranked ?? []).map((r) => [r.ward_code, r.rank])), [baseline])
   const top = score?.ranked.slice(0, 5) ?? []
-  const sel = score?.ranked.find((r) => r.ward_code === (selected ?? top[0]?.ward_code)) ?? null
-  const scenario = SCENARIOS.find((s) => KEYS.every((k) => Math.abs(s.w[k] - app.scoreWeights[k]) < 1e-6))
+  const sel = score?.ranked.find((r) => r.ward_code === selected) ?? top[0] ?? null
+  const plan = planOf(app.scoreWeights)
 
   const focus = (r: RankedWard) => {
     previewWard(null)
@@ -87,187 +92,122 @@ export default function OpportunityTab() {
 
   return (
     <div className="tab-body">
-      <div className="opp-head">
-        <div className="badge info">Sàng lọc khảo sát – không phải dự báo doanh thu</div>
-        <div className="small muted">Câu hỏi: <b>nên khảo sát mở cửa hàng tiện lợi ở đâu?</b> Chấm {meta?.cohort.ward_codes.length}/{meta?.units.total} vùng đủ dữ liệu. Xếp hạng toàn địa bàn, độc lập với bộ lọc bên trái.</div>
-      </div>
-
-      <div className="card">
-        <div className="row-between">
-          <label className="small">Đối thủ cạnh tranh:&nbsp;
-            <select value={app.target} onChange={(e) => app.set({ target: e.target.value as Target })}>
-              {(Object.keys(TARGET_LABEL) as Target[]).map((t) => <option key={t} value={t}>{TARGET_LABEL[t]}</option>)}
-            </select>
-          </label>
-          {scoreLoading && <span className="muted small">đang tính…</span>}
-        </div>
-        <div className="scenarios">
-          {SCENARIOS.map((s) => (
-            <button key={s.id} className={`scn ${scenario?.id === s.id ? 'on' : ''}`} onClick={() => app.set({ scoreWeights: s.w })} title={s.desc}>
-              <b>{s.label}</b><span>{s.desc}</span>
+      <section className="card weigh">
+        <div className="card-title">Điều gì quan trọng hơn?</div>
+        <div className="plans" role="group" aria-label="Chọn cách tính">
+          {PLANS.map((p) => (
+            <button key={p.id} aria-pressed={p === plan} onClick={() => app.set({ scoreWeights: p.w })}>
+              {p.label}<span className="plan-mix" aria-hidden="true">{PART.map((x) => <i key={x.key} style={{ width: p.w[x.key] * 100 + '%', background: x.color }} />)}</span>
             </button>
           ))}
         </div>
         <div className="weights">
-          {KEYS.map((k) => (
-            <div key={k} className="wrow">
-              <span className="wl"><span className="dot" style={{ background: COMPONENT_COLOR[k] }} />{COMPONENT_LABEL[k]}</span>
-              <input type="range" min={0} max={1} step={0.05} value={app.scoreWeights[k]} aria-label={`Trọng số ${COMPONENT_LABEL[k]}`}
-                onChange={(e) => app.set({ scoreWeights: rebalance(app.scoreWeights, k, Number(e.target.value)) })} />
-              <span className="wv">{app.scoreWeights[k].toFixed(2)}</span>
-            </div>
+          {PART.map((p) => (
+            <label key={p.key} className="wrow" style={{ '--c': p.color, '--v': app.scoreWeights[p.key] * 100 + '%' } as CSSProperties}>
+              <span className="wl">{p.label}</span>
+              <input type="range" min={0} max={1} step={0.05} value={app.scoreWeights[p.key]} aria-label={`Trọng số ${p.label}`} aria-valuetext={pct(app.scoreWeights[p.key])}
+                onChange={(e) => app.set({ scoreWeights: rebalance(app.scoreWeights, p.key, Number(e.target.value)) })} />
+              <span className="wv">{pct(app.scoreWeights[p.key])}</span>
+            </label>
           ))}
-          <div className="muted small">Tổng trọng số = 1 (tự cân bằng). Công thức: {score?.formula}</div>
         </div>
-      </div>
+        <label className="pick-line">Tính là đối thủ
+          <select value={app.target} onChange={(e) => app.set({ target: e.target.value as Target })}>
+            {(Object.keys(TARGET_LABEL) as Target[]).map((t) => <option key={t} value={t}>{TARGET_LABEL[t]}</option>)}
+          </select>
+        </label>
+      </section>
 
-      {err && <div className="error-box">Không tính được điểm: {err}</div>}
+      {err && <div className="error-box" role="alert">Không tính được điểm: {err}</div>}
 
       {score && top.length > 0 && (
-        <div className="card">
-          <div className="card-title">Top {top.length} vùng nên khảo sát</div>
-          <table className="tbl top5">
-            <thead><tr><th>#</th><th>Xã/phường</th><th>Điểm</th><th>Thành phần điểm</th><th title="Góc ma trận nhu cầu × cạnh tranh">Chiến lược</th><th title="Tỷ lệ lọt top 5 khi trọng số dao động quanh bộ đang chọn">Độ bền</th></tr></thead>
-            <tbody ref={rows}>
+        <section className={'card top-card' + (scoreLoading ? ' is-loading' : '')}>
+          <div className="card-title">Nên khảo sát trước<small>{score.scored_count}/{meta?.units.total} địa bàn đủ dữ liệu</small></div>
+          <table className="tbl top5" role="table">
+            <thead className="sr" role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Hạng</th><th role="columnheader" scope="col">Xã, phường</th><th role="columnheader" scope="col">Điểm</th><th role="columnheader" scope="col">Điểm đến từ đâu</th><th role="columnheader" scope="col">Độ bền</th></tr></thead>
+            <tbody ref={rows} role="rowgroup">
               {top.map((r) => {
-                const br = baseRank.get(r.ward_code)
-                const mv = br ? br - r.rank : 0
+                const was = baseRank.get(r.ward_code)
+                const mv = was && plan?.id !== 'base' ? was - r.rank : 0
                 return (
-                  <tr key={r.ward_code} data-ward={r.ward_code}
-                    onPointerEnter={() => previewWard(r.ward_code)} onPointerLeave={() => previewWard(null)}
+                  <tr key={r.ward_code} role="row" data-ward={r.ward_code} className={sel?.ward_code === r.ward_code ? 'sel' : ''} tabIndex={0} aria-selected={sel?.ward_code === r.ward_code}
+                    onPointerEnter={(e) => { if (e.pointerType !== 'touch') previewWard(r.ward_code) }} onPointerLeave={() => previewWard(null)}
                     onFocus={() => previewWard(r.ward_code)} onBlur={() => previewWard(null)}
-                    tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') focus(r) }} className={sel?.ward_code === r.ward_code ? 'sel' : ''} onClick={() => focus(r)}>
-                    <td className="rk">{r.rank}{scenario?.id !== 'base' && br && mv !== 0 && <span className={`mv ${mv > 0 ? 'up' : 'down'}`}>{mv > 0 ? `▲${mv}` : `▼${-mv}`}</span>}</td>
-                    <td className="nm"><b>{r.name}</b><div className="muted small"><ConfBadge c={r.data_confidence} /> {fmt(r.raw.population / 1000, 0)}k dân</div></td>
-                    <td className="sc">{r.score.toFixed(1)}</td>
-                    <td className="stack">
-                      <div className="stackbar">{KEYS.map((k) => <span key={k} style={{ width: `${r.contribution[k]}%`, background: COMPONENT_COLOR[k] }} title={`${COMPONENT_LABEL[k]}: ${r.contribution[k]} điểm`} />)}</div>
-                    </td>
-                    <td><span className={`qtag q-${r.quadrant}`} title={r.strategy}>{QLABEL[r.quadrant]}</span></td>
-                    <td><span className={`rob ${r.robustness_top5 >= 0.8 ? 'hi' : r.robustness_top5 >= 0.5 ? 'mid' : 'lo'}`}>{pct(r.robustness_top5)}</span></td>
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focus(r) } }} onClick={() => focus(r)}>
+                    <td className="rk" role="cell"><b>{r.rank}</b>{mv !== 0 && <span className={`mv ${mv > 0 ? 'up' : 'down'}`} title={`Hạng ${was} khi tính cân bằng`}>{mv > 0 ? `▲${mv}` : `▼${-mv}`}</span>}</td>
+                    <td className="nm" role="cell"><b>{r.name}</b><span className={'way ' + WAY[r.quadrant].tone}>{WAY[r.quadrant].word}</span></td>
+                    <td className="sc" role="cell"><Counter value={fmtFixed(r.score, 1)} /></td>
+                    <td className="stack" role="cell"><span className="stackbar">{PART.map((p) => <i key={p.key} style={{ width: r.contribution[p.key] + '%', background: p.color }} title={`${p.label}: ${fmt(r.contribution[p.key], 1)} điểm`} />)}</span></td>
+                    <td className="rob" role="cell" title={`Vào top 5 ở ${pct(r.robustness_top5, 1)} trong ${fmt(score.sensitivity.runs)} lần thử trọng số`}>bền {pct(r.robustness_top5)}</td>
                   </tr>
                 )
               })}
             </tbody>
           </table>
-          <div className="chart-note">Bấm một hàng để xem lý do và định vị trên bản đồ. Độ bền = % trong {score.sensitivity.runs} kịch bản trọng số ngẫu nhiên quanh bộ đang chọn mà vùng vẫn lọt top 5. {scenario?.id !== 'base' && '▲▼ = thay đổi hạng so với trọng số mặc định.'}</div>
-        </div>
+        </section>
       )}
 
-      {sel && score && <Explain r={sel} score={score} />}
+      {sel && score && <Explain key={sel.ward_code} r={sel} score={score} />}
 
       {quad && (
-        <div className="card">
-          <div className="card-title">Ma trận Nhu cầu × Cạnh tranh <span className="muted small">(cohort {quad.points.length} vùng · bong bóng = dân số)</span></div>
-          <QuadrantChart quad={quad} top5={score?.top5 ?? []} onPick={(code) => { const r = score?.ranked.find((x) => x.ward_code === code); if (r) focus(r) }} />
-          <div className="quad-legend">
-            <span><b className="q q1">●</b> Nhu cầu cao · cạnh tranh thấp → <b>ưu tiên khảo sát</b></span>
-            <span><b className="q q2">●</b> Nhu cầu cao · cạnh tranh cao → cần khác biệt hóa</span>
-            <span><b className="q q3">●</b> Nhu cầu thấp · cạnh tranh thấp → thị trường mỏng</span>
-            <span><b className="q q4">●</b> Nhu cầu thấp · cạnh tranh cao → tránh</span>
-          </div>
-        </div>
+        <section className="card">
+          <div className="card-title">Dân và đối thủ<small>hình tròn lớn là nhiều dân</small></div>
+          <Quadrant quad={quad} top5={top5key} picked={sel?.ward_code ?? null} onPick={(code) => { const r = score?.ranked.find((x) => x.ward_code === code); if (r) focus(r) }} />
+        </section>
       )}
 
-      {score && (
-        <div className="card">
-          <button className="link" onClick={() => setShowExcluded((v) => !v)}>{showExcluded ? '▾' : '▸'} {score.excluded.length} xã/phường ngoài tập chấm điểm – N/A, lý do</button>
-          {showExcluded && (
-            <div className="list excluded">
-              {score.excluded.map((e) => <div key={e.ward_code} className="list-row"><span className="lbl">{e.name} <span className="muted small">{e.ward_code}</span></span><span className="muted small">{e.reasons.join('; ')}</span></div>)}
-            </div>
-          )}
-          <div className="muted small">Chuẩn hóa: {score.normalization.method}. Thiếu chỉ báo → loại (không coi là 0). Hòa điểm: ưu tiên mã nhỏ hơn.</div>
-        </div>
+      {score && score.excluded.length > 0 && (
+        <details className="card excluded">
+          <summary>{score.excluded.length} địa bàn chưa đủ dữ liệu để chấm</summary>
+          <ul className="list">
+            {score.excluded.map((e) => <li key={e.ward_code} title={e.reasons.join('; ')}><b>{e.name}</b><span>{e.reasons.map(short).join(' ')}</span></li>)}
+          </ul>
+        </details>
       )}
+      <p className="foot-note">Điểm giúp chọn nơi khảo sát trước, không dự báo doanh thu. Xếp hạng không phụ thuộc bộ lọc bên trái. Địa bàn thiếu chỉ số thì không chấm, không tính là 0.</p>
     </div>
   )
 }
 
 function Explain({ r, score }: { r: RankedWard; score: ScoreResult }) {
   const st = score.normalization.stats
-  const rows: { k: (typeof KEYS)[number]; label: string; v: number | null; med: number; unit: string; digits: number; better: 'high' | 'low' }[] = [
-    { k: 'density', label: 'Mật độ dân', v: r.raw.density, med: st.density.median, unit: 'ng/km²', digits: 0, better: 'high' },
-    { k: 'competition', label: 'Cửa hàng /10k dân', v: r.raw.competition, med: st.competition.median, unit: '', digits: 2, better: 'low' },
-    { k: 'road', label: 'Mật độ đường', v: r.raw.road, med: st.road.median, unit: 'km/km²', digits: 2, better: 'high' },
-    { k: 'business', label: 'Mật độ cơ sở DN', v: r.raw.business, med: st.business.median, unit: '/km²', digits: 3, better: 'high' },
-  ]
-  const g = r.market_gap
+  const { word, tone } = WAY[r.quadrant]
+  const shelf = outlets(r.market_gap)
+  const said = (side: string) => (shelf?.side === side ? [shelf.text] : [])
   return (
-    <div className="card explain" key={r.ward_code}>
-      <div className="card-title">Vì sao #{r.rank} {unitName(r.ward_type, r.name)}? <span className="sc-big">{r.score.toFixed(1)}</span></div>
-      <div className={`strategy q-${r.quadrant}`}><b>Chiến lược gợi ý:</b> {r.strategy}</div>
-      <div className="sw-grid">
-        <div><div className="sw-h good">Điểm mạnh</div>{r.strengths.length ? r.strengths.map((s) => <div key={s.key} className="sw-item">✔ {COMPONENT_LABEL[s.key]} <span className="muted small">(vị trí {pct(s.position)} trong cohort)</span></div>) : <div className="sw-item muted">Không có thành phần trên trung bình cohort</div>}</div>
-        <div><div className="sw-h bad">Điểm yếu</div>{r.weaknesses.length ? r.weaknesses.map((s) => <div key={s.key} className="sw-item">✖ {COMPONENT_LABEL[s.key]} <span className="muted small">(vị trí {pct(s.position)})</span></div>) : <div className="sw-item muted">Không có điểm yếu rõ rệt (mọi thành phần ≥ trung bình)</div>}</div>
+    <section className="card explain" aria-label={`Vì sao ${r.name}`}>
+      <div className="ex-head"><h3>{r.name}</h3><p><strong><Counter value={fmtFixed(r.score, 1)} /></strong> điểm, hạng {r.rank}/{score.scored_count}</p></div>
+      <p className="strategy"><span className={'way ' + tone}>{word}</span>{r.strategy}</p>
+      <Sides good={[...r.strengths.map((s) => TRAIT[s.key][0]), ...said('up')]} bad={[...r.weaknesses.map((s) => TRAIT[s.key][1]), ...said('down')]} />
+      <div className="spans">
+        {PART.map(({ key }, i) => {
+          const { min, max, median } = st[key]
+          const { name, unit, digits } = MEASURE[key]
+          const at = (n: number) => (max > min ? ((n - min) / (max - min)) * 100 : 50) + '%'
+          const good = key === 'competition' ? r.raw[key] <= median : r.raw[key] >= median
+          return (
+            <div key={key} className={'span ' + (good ? 'good' : 'bad')} style={{ ...late(i, 70), '--at': at(r.raw[key]), '--mid': at(median) } as CSSProperties} title={`Trung vị ${fmt(median, digits)} ${unit}`}>
+              <span>{name}</span><b>{fmt(r.raw[key], digits)} <small>{unit}</small></b><span className="span-track" aria-hidden="true"><u /><i /></span>
+            </div>
+          )
+        })}
+        <p className="spans-key"><u aria-hidden="true" />trung vị của {score.scored_count} địa bàn được chấm</p>
       </div>
-      <table className="tbl compact">
-        <thead><tr><th>Chỉ báo</th><th>Vùng này</th><th>Trung vị cohort</th><th>Đóng góp</th></tr></thead>
-        <tbody>
-          {rows.map((x) => {
-            const good = x.v !== null && (x.better === 'high' ? x.v >= x.med : x.v <= x.med)
-            return (
-              <tr key={x.k}>
-                <td><span className="dot" style={{ background: COMPONENT_COLOR[x.k] }} />{x.label}</td>
-                <td className={good ? 'good' : 'bad'}>{fmt(x.v, x.digits)} {x.unit}</td>
-                <td>{fmt(x.med, x.digits)}</td>
-                <td>{fmt(r.contribution[x.k], 1)} đ</td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-      <div className="gap-box">
-        <div className="gap-num">{g.gap === null ? 'N/A' : g.gap > 0 ? `+${fmt(g.gap, 1)}` : fmt(g.gap, 1)}</div>
-        <div className="small">
-          <b>Dư địa so với trung vị</b>: với {fmt(r.raw.population)} dân, nếu đạt mức trung vị cohort ({fmt(st.competition.median, 2)} cửa hàng/10k dân) vùng sẽ có ≈ {fmt(g.expected_at_median, 1)} cửa hàng; dữ liệu thu thập ghi nhận {fmt(g.actual)}.
-          {g.gap !== null && (g.gap > 0 ? ' → Cần kiểm tra số đối thủ thực tế.' : g.gap < 0 ? ' → Mật độ điểm cao hơn trung vị, cần kiểm tra mức cạnh tranh.' : ' → Ngang trung vị.')}
-          {r.raw.people_per_target ? ` Hiện ≈ ${fmt(r.raw.people_per_target)} dân/1 cửa hàng.` : ''}
-        </div>
-      </div>
-      <div className="insight">💡 {narrative(r)}</div>
-      {r.data_confidence.level === 'medium' && <div className="warn-line">⚠ Độ tin cậy dữ liệu cạnh tranh: <b>trung bình</b> ({fmt(r.data_confidence.commercial_poi_per_10k, 2)} POI thương mại/10k dân trên bản đồ OSM). Số cửa hàng thực tế có thể cao hơn – ưu tiên đếm đối thủ tại thực địa.</div>}
-      <div className="muted small">{g.note} Tỷ lệ lọt top 5 là {pct(r.robustness_top5)}.</div>
-    </div>
+      <p className="gap-line">
+        {!shelf ? `Đã ghi nhận ${fmt(r.market_gap.actual)} điểm bán. ` : shelf.side === 'even' ? shelf.text + '. ' : ''}
+        {r.raw.people_per_target ? `Cứ ${fmt(r.raw.people_per_target)} người có một điểm bán. ` : ''}
+        {`Vào top 5 ở ${pct(r.robustness_top5)} trong ${fmt(score.sensitivity.runs)} lần thử trọng số.`}
+      </p>
+      {r.data_confidence.level === 'medium' && <p className="warn-line">OSM mới ghi {fmt(r.data_confidence.commercial_poi_per_10k, 2)} điểm thương mại trên 10.000 dân ở đây. Cần đếm đối thủ tại chỗ.</p>}
+    </section>
   )
 }
 
-const QLABEL: Record<RankedWard['quadrant'], string> = {
-  demand_high_comp_low: 'Mở mới', demand_high_comp_high: 'Khác biệt', demand_low_comp_low: 'Mô hình nhỏ', demand_low_comp_high: 'Tránh',
-}
-
-function ConfBadge({ c }: { c: RankedWard['data_confidence'] }) {
-  return <span className={`badge ${c.level === 'high' ? 'ok' : 'warn'}`} title={`Độ phủ POI thương mại OSM: ${fmt(c.commercial_poi_per_10k, 2)}/10k dân`}>{c.level === 'high' ? 'tin cậy cao' : 'tin cậy TB'}</span>
-}
-
-function narrative(r: RankedWard): string {
-  const s0 = r.strengths[0], w0 = r.weaknesses[0]
-  const rob = r.robustness_top5 >= 0.8 ? 'ổn định với thay đổi trọng số' : r.robustness_top5 >= 0.5 ? 'khá nhạy với trọng số' : 'phụ thuộc mạnh vào trọng số đang chọn'
-  const a = s0 ? `nổi bật nhờ ${COMPONENT_LABEL[s0.key].toLowerCase()}` : 'có các thành phần ở mức trung bình'
-  const b = w0 ? `, hạn chế chính là ${COMPONENT_LABEL[w0.key].toLowerCase()}` : ', không có điểm yếu rõ rệt'
-  return `${r.name} ${a}${b}; khả năng lọt top 5 ${rob}. Bước tiếp theo: khảo sát thực địa mặt bằng gần trục đường chính và khu dân cư tập trung của ${r.name} (mặt tiền, lưu lượng, giá thuê, đối thủ thực tế).`
-}
-
-function QuadrantChart({ quad, top5, onPick }: { quad: QuadrantResult; top5: string[]; onPick: (code: string) => void }) {
-  const md = quad.median_density, mc = quad.median_competition
-  const color = (p: QuadrantResult['points'][number]) =>
-    p.density >= md ? (p.competition <= mc ? '#2f9e44' : '#f08c00') : (p.competition <= mc ? '#1c7ed6' : '#e03131')
-  const maxPop = Math.max(...quad.points.map((p) => p.population))
-  return (
-    <Chart height={300} onClick={(p) => { const d = p.data as { code?: string }; if (d?.code) onPick(d.code) }} option={{
-      grid: { left: 52, right: 78, top: 16, bottom: 40 },
-      xAxis: { type: 'log', name: 'Mật độ dân (ng/km², log)', nameLocation: 'middle', nameGap: 26, nameTextStyle: { fontSize: 10 }, ...AXIS },
-      yAxis: { type: 'value', name: 'Cửa hàng /10k dân', nameTextStyle: { fontSize: 10 }, ...AXIS },
-      tooltip: { formatter: (p: { data: { name: string; value: number[]; pop: number; n: number } }) => `<b>${p.data.name}</b><br/>Mật độ ${fmt(p.data.value[0])} ng/km²<br/>${fmt(p.data.value[1], 2)} cửa hàng/10k (${p.data.n})<br/>Dân ${fmt(p.data.pop)}` },
-      series: [{
-        type: 'scatter',
-        data: quad.points.map((p) => ({ name: p.name, code: p.ward_code, value: [p.density, p.competition], pop: p.population, n: p.target_count,
-          symbolSize: 6 + 26 * Math.sqrt(p.population / maxPop),
-          itemStyle: { color: color(p), opacity: 0.78, borderColor: top5.includes(p.ward_code) ? '#111' : '#fff', borderWidth: top5.includes(p.ward_code) ? 2.2 : 0.8 },
-          label: { show: top5.includes(p.ward_code), formatter: p.name, position: 'right', fontSize: 10, fontWeight: 'bold' } })),
-        markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: '#868e96' }, label: { fontSize: 9, formatter: (x: { value: number }) => fmt(x.value, 1) },
-          data: [{ xAxis: md }, { yAxis: mc }] },
-      }],
-    }} />
-  )
+/** The two usual reasons in few words. Anything else is shown as the server wrote it. */
+function short(reason: string) {
+  const number = (s: string) => fmt(Number(s), 2)
+  const few = /^Độ phủ POI OSM thấp \((\d+) < (\d+)\)/.exec(reason)
+  if (few) return `${few[1]} điểm quan tâm, cần ${few[2]}.`
+  const thin = /^Độ phủ POI thương mại thấp \(([\d.]+)\/10k dân < ([\d.]+)\)/.exec(reason)
+  return thin ? `${number(thin[1])} điểm thương mại trên 10.000 dân, cần ${number(thin[2])}.` : reason
 }
