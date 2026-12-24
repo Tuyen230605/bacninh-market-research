@@ -11,6 +11,7 @@ import RightPanel from './components/RightPanel'
 import Sidebar from './components/Sidebar'
 import SourcesDrawer from './components/SourcesDrawer'
 import TopBar from './components/TopBar'
+import Chance from './features/chance/Chance'
 import Tour from './features/tour/Tour'
 import { useApp } from './store/app'
 import { useData } from './store/data'
@@ -122,6 +123,7 @@ export default function App() {
       {work && <div className="panel-shell" inert={dashboard || layout === 'map'}>{!dashboard && <RightPanel onDashboard={openDashboard} />}</div>}
       {work && dashboard && meta && <Dashboard meta={meta} close={() => setDashboard(false)} />}
       {screen === 'tour' && (meta ? <Tour meta={meta} /> : <div className="tour-wait" role="status"><i /><i /><i /><span className="sr">Đang tải dữ liệu</span></div>)}
+      {screen === 'chance' && meta && <Chance meta={meta} />}
       <SourcesDrawer />
       {work && demo && <DemoGuide open onClose={() => setDemo(false)} />}
     </div>
