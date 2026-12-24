@@ -4,6 +4,8 @@ import { defineConfig } from '@playwright/test'
 export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,
+  // The first screen waits for all six layers, which takes longer while several browsers share the machine.
+  expect: { timeout: 10_000 },
   webServer: process.env.E2E_BASE_URL ? undefined : {
     command: 'cd ../backend && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --log-level warning',
     url: 'http://127.0.0.1:8000/api/v1/meta',

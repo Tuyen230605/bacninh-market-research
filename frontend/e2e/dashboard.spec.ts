@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 async function open(page: Page) {
-  await page.goto('/')
+  await page.goto('/#/phan-tich')
   await page.getByRole('button', { name: 'Dashboard', exact: true }).click()
   await expect(page.locator('.dash-grid')).toHaveAttribute('aria-busy', 'false')
 }

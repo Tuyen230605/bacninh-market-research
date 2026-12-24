@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 async function openMap(page: Page) {
-  await page.goto('/')
+  await page.goto('/#/phan-tich')
   await expect(page.locator('.themes')).toBeVisible({ timeout: 20000 })
   if (process.env.REQUIRE_WEMAP === '1') await expect(page.locator('.provider-badge')).toHaveText('WeMap GL JS')
   await expect(page.locator('.rank-row')).toHaveCount(5)
@@ -42,7 +42,7 @@ test('Tra cứu tọa độ gốc và cảnh báo cho điểm cấp khu vực', 
   await expect(page.locator('.pp')).toContainText('không tính vào thống kê')
   await expect(page.locator('.pp a')).toHaveAttribute('href', 'https://www.openstreetmap.org/way/482838714')
   await evidence(page, 'company')
-  await page.getByRole('button', { name: 'Reset', exact: true }).click()
+  await page.getByRole('button', { name: 'Đặt lại', exact: true }).click()
   await expect(page.locator('.pp')).toHaveCount(0)
   await expect(page.locator('.search input')).toHaveValue('')
 })
@@ -65,7 +65,8 @@ test('Điện thoại, bàn phím, chế độ giảm chuyển động', async (
   await openMap(page)
   const legend = await page.locator('.legend').boundingBox()
   const attribution = await page.locator('.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib').first().boundingBox()
-  if (legend && attribution) expect(legend.x + legend.width).toBeLessThanOrEqual(attribution.x)
+  // The credits of the map stay readable: beside the legend or below it.
+  expect(legend!.x + legend!.width <= attribution!.x || legend!.y + legend!.height <= attribution!.y).toBe(true)
   await evidence(page, 'mobile')
   await page.locator('.side-toggle').click()
   await page.getByRole('switch', { name: 'Điểm quan tâm' }).click()
@@ -86,7 +87,7 @@ test('Điện thoại, bàn phím, chế độ giảm chuyển động', async (
 test('Mất nền ngoài vẫn có dữ liệu địa phương', async ({ page }) => {
   await page.route('https://basemaps.cartocdn.com/**', (route) => route.abort())
   await openMap(page)
-  await expect(page.locator('.provider-badge')).toContainText(/Nền cục bộ|WeMap GL JS/)
+  await expect(page.locator('.provider-badge')).toContainText(/nền cục bộ|WeMap GL JS/)
   await evidence(page, 'local')
 })
 
@@ -136,7 +137,7 @@ test('Chuyển cảnh, liên kết bảng xếp hạng và công tắc hiệu �
   await expect.poll(() => trail.evaluate((el) => getComputedStyle(el).strokeDashoffset)).not.toBe(offset)
   const row = page.locator('.rank-row').nth(1)
   await row.focus()
-  await expect(page.locator('.ward-caption text')).toHaveText(await row.locator(':scope > span').nth(1).innerText())
+  await expect(page.locator('.ward-caption b')).toHaveText(await row.locator(':scope > span').nth(1).innerText())
   await page.evaluate(() => {
     const el = document.querySelector('.map')!
     el.addEventListener('animationstart', (e) => el.setAttribute('data-effect', (e as AnimationEvent).animationName))

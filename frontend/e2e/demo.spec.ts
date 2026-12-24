@@ -8,22 +8,22 @@ test.beforeEach(async ({ page }) => {
   // the adapter falls back and labels it. Anything else is a real app error.
   const external = (m: { text(): string; location(): { url: string } }) => /apis\.wemap\.asia/.test(m.text() + ' ' + m.location().url)
   page.on('console', (m) => { if (m.type() === 'error' && !external(m)) consoleErrors.push(m.text()) })
-  await page.goto('/')
+  await page.goto('/#/phan-tich')
   await expect(page.locator('.kpi').first()).toBeVisible()
 })
 
 test('TC01/TC02 – app loads, 99 units, 6 layers with counts, no console errors', async ({ page }) => {
-  await expect(page.locator('.chip.strong')).toHaveText('ĐVHC 20/09/2026')
-  await expect(page.locator('text=99 đơn vị · 45 phường · 54 xã')).toBeVisible()
+  await expect(page.locator('.chip.strong')).toHaveText('Mốc hành chính 20/09/2026')
+  await expect(page.locator('text=99 đơn vị: 45 phường, 54 xã')).toBeVisible()
   const rows = page.locator('.layer-row')
   await expect(rows).toHaveCount(7)
-  await expect(page.locator('.layer-row', { hasText: 'Xã/phường (99)' }).locator('.lstat')).toHaveText('99')
+  await expect(page.locator('.layer-row', { hasText: 'Xã, phường' }).locator('.lstat')).toHaveText('99')
   await page.waitForTimeout(1500)
   expect(consoleErrors).toEqual([])
 })
 
 test('TC04/TC07 – POI filter updates KPI and layer count consistently; reset restores', async ({ page }) => {
-  const kpi = page.locator('.kpi', { has: page.locator('.kpi-label', { hasText: /^POI thu thập$/ }) }).locator('.kpi-value')
+  const kpi = page.locator('.kpi', { has: page.locator('.kpi-label', { hasText: /^Điểm quan tâm$/ }) }).locator('.kpi-value')
   const before = await kpi.innerText()
   if (await page.locator('.side-toggle').isVisible()) await page.locator('.side-toggle').click()
   await page.locator('.fchip', { hasText: 'Mua sắm' }).click()
@@ -31,7 +31,7 @@ test('TC04/TC07 – POI filter updates KPI and layer count consistently; reset r
   const after = (await kpi.innerText()).replace(/\./g, '')
   await expect(page.locator('.layer-row', { hasText: 'Điểm quan tâm' }).locator('.lstat')).toHaveText(new RegExp(`^${Number(after).toLocaleString('vi-VN').replace(/\./g, '\\.')}$`))
   if (await page.locator('.side-toggle').isVisible()) await page.locator('.side-toggle').click()
-  await page.locator('.hdr >> text=Reset').click()
+  await page.getByRole('button', { name: 'Đặt lại', exact: true }).click()
   await expect(kpi).toHaveText(before)
 })
 
@@ -58,14 +58,14 @@ test('TC09 – radius A/B returns counts and nearest main road', async ({ page }
   await expect(page.locator('.tbl.ab thead th').first()).toContainText('2 km')
 })
 
-test('TC10 – opportunity top 5, weights rebalance to 1, scenario moves ranks', async ({ page }) => {
+test('TC10 – opportunity top 5, weights rebalance to 100%, scenario moves ranks', async ({ page }) => {
   await page.click('.tabs >> text=Cơ hội')
   await expect(page.locator('.tbl.top5 tbody tr')).toHaveCount(5)
-  const sum = async () => (await page.locator('.wv').allInnerTexts()).reduce((s, x) => s + Number(x), 0)
-  expect(Math.abs((await sum()) - 1)).toBeLessThan(0.011)
+  const sum = async () => (await page.locator('.wv').allInnerTexts()).reduce((s, x) => s + parseInt(x), 0)
+  expect(Math.abs((await sum()) - 100)).toBeLessThanOrEqual(1)
   await page.click('text=Tránh cạnh tranh')
   await expect(page.locator('.mv').first()).toBeVisible()
-  expect(Math.abs((await sum()) - 1)).toBeLessThan(0.011)
+  expect(Math.abs((await sum()) - 100)).toBeLessThanOrEqual(1)
   await page.locator('.tbl.top5 tbody tr').first().click()
   await expect(page.locator('.explain .strategy')).toBeVisible()
 })
