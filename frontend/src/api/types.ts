@@ -18,6 +18,7 @@ export interface Meta {
   sectors: { key: string; label: string }[]
   road_groups: string[]
   row_counts: Record<string, number>
+  road_stats: { segments: Record<string, number>; named: number }
   coverage: Record<string, string | number>
   cohort: { ward_codes: string[]; rule: Record<string, unknown>; excluded_count: number }
   sources_summary: { source_id: string; title: string; data_as_of: string }[]

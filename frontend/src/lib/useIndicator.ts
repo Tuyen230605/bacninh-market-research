@@ -6,7 +6,7 @@ export function useIndicator<T extends HTMLElement>(active: number) {
   useLayoutEffect(() => {
     const el = group.current
     if (!el) return
-    const buttons = el.querySelectorAll('button')
+    const buttons = el.querySelectorAll<HTMLElement>('button, a')
     const button = buttons[active]
     if (!button) return
     const measure = () => {

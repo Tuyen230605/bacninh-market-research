@@ -8,6 +8,9 @@ export function fmt(v: number | null | undefined, digits = 0): string {
   if (v === null || v === undefined || Number.isNaN(v)) return 'N/A'
   return (digits === 0 ? nf0 : digits === 1 ? nf1 : digits === 2 ? nf2 : nf3).format(v)
 }
+/** Always the same number of decimals, for columns of numbers. */
+export const fmtFixed = (v: number | null | undefined, digits: number) =>
+  v === null || v === undefined || Number.isNaN(v) ? 'N/A' : v.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 export function fmtKm(m: number | null | undefined) {
   if (m === null || m === undefined) return 'N/A'
   return m >= 1000 ? `${nf2.format(m / 1000)} km` : `${nf0.format(m)} m`
