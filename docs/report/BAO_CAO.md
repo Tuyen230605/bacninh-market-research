@@ -109,7 +109,7 @@ data/raw ──ETL (Python, pyosmium, shapely/GEOS, pyproj)──► release b�
 | Xã/phường | Nối mã ↔ ranh ↔ dân số ↔ alias; kiểm tra gap/overlap |
 | Đường | Clip theo TP; phân 7 nhóm (cao tốc → lối đi; nhóm alley gồm đường dịch vụ, phố đi bộ và đường dân sinh có tên ngõ, ngách, hẻm hoặc kiệt); cắt theo xã tuần tự theo mã nên **không đếm đôi** (Σ theo xã / tổng = 1,0000); tải theo bbox + zoom, tối đa 25.000 đoạn mỗi khung |
 | POI | 7 nhóm (mua sắm, ăn uống, tài chính, giáo dục, y tế, giao thông, công cộng); tập “tiện lợi & bán lẻ thiết yếu” làm đối thủ; gắn cờ trùng khi cùng tên và nhóm trong 30 m |
-| Dân số | Liên kết bằng mã; choropleth số dân và mật độ; không tạo điểm cư dân giả |
+| Dân số | Liên kết bằng mã; choropleth số dân và mật độ; không tạo điểm cư dân giả trong dữ liệu. Hình người trên giao diện là ký hiệu mật độ, đứng ngẫu nhiên trong địa bàn và không tham gia phép tính |
 | Doanh nghiệp | Nhận diện theo tên và thẻ OSM; suy luận 12 ngành bằng từ khóa (gợi ý VSIC); gộp node và polygon trong 300 m; gắn độ chính xác tọa độ (parcel/street/area). Tọa độ cấp *area* không dùng trong bán kính |
 | KCN/CCN (mở rộng) | Polygon có tên; diện tích ha; danh sách xã giao cắt |
 
@@ -119,14 +119,18 @@ Pipeline gồm 5 bước, mỗi bước có log và reject, xem `docs/data/pipel
 
 | Nhóm | Chức năng |
 |---|---|
+| Hành trình | Sáu lớp tách rời trên màn mở đầu; bảy điểm dừng, mỗi lớp một chuyển động riêng; tuyến di sản; tự khám phá từng xã, phường |
+| Mạnh, yếu | Tỷ trọng của 45 phường, ba nhóm nhận định kèm bản đồ nhỏ, xếp hạng 99 địa bàn, độ tin cậy của sáu lớp |
+| Cơ hội trực quan | Kéo thanh trọng số để đổi thứ hạng 13 địa bàn; so hai điểm khảo sát trong 1 km và 2 km |
 | Bản đồ | Bật/tắt 6 lớp + KCN; choropleth (mật độ, dân số, cửa hàng/10k dân, mật độ đường, điểm cơ hội); popup; highlight; chú giải; xuất PNG |
 | Tìm kiếm & lọc | Tìm không dấu theo tên mới/cũ, POI, doanh nghiệp; lọc loại đơn vị, nhóm POI, ngành, xã |
-| Dashboard | Vòng tỷ trọng, biểu đồ Pareto, lưới 99 địa bàn, cơ cấu POI, ngành và so sánh phường/xã. Chọn cột để định vị hoặc so sánh ba vùng dẫn đầu. |
-| So sánh 2–5 vùng | Small multiples; ô tốt nhất theo hướng chỉ số; nhận định tự động |
+| Dashboard | Thanh tỷ trọng, biểu đồ Pareto, lưới 99 địa bàn, cơ cấu POI, ngành và so sánh phường/xã. Chọn cột để định vị hoặc so sánh ba vùng dẫn đầu. |
+| Thứ hạng từng vùng | Mặt mạnh, mặt yếu và hạng trong 99 địa bàn theo bốn chỉ số; bấm một chỉ số để tô bản đồ |
+| So sánh 2–5 vùng | Số kèm thanh so sánh; ô tốt nhất theo hướng chỉ số; nhận định tự động; bản đồ bay tới các vùng đang so |
 | Bán kính | 0,5–5 km, 2 vị trí A/B; đối thủ, POI, DN, đường chính gần nhất, cờ vượt ranh, dân ước tính (gắn nhãn) |
 | Cơ hội | Top 5, đóng góp từng thành phần, 4 kịch bản trọng số, ▲▼ đổi hạng, độ bền, dư địa so với trung vị, ma trận chiến lược, độ tin cậy dữ liệu |
 | Điều hướng trực quan | Đổi lớp bằng hiệu ứng quét, định vị địa bàn khi rê chuột hoặc dùng phím Tab trên bảng xếp hạng, hai vùng quét theo bán kính A/B và chuyển hàng khi thay trọng số |
-| Minh bạch | Ngăn “Nguồn & PP”; xuất CSV kèm `release_id`, `admin_version`, nguồn; kịch bản demo dẫn dắt 7 bước |
+| Minh bạch | Ngăn “Nguồn và phương pháp”; xuất CSV kèm `release_id`, `admin_version`, nguồn; kịch bản demo dẫn dắt 7 bước |
 
 ## 7. Phân tích thực nghiệm
 
@@ -227,8 +231,8 @@ Có 86 vùng chưa đủ điều kiện. Khi OSM thiếu điểm bán, việc x�
 | Hạng mục | Kết quả |
 |---|---|
 | Gate G2 (99/54/45, khóa ngoại, id duy nhất, có nguồn) | 10/10 đạt |
-| Kiểm thử backend (pytest) | **36/36 đạt** ngày 21/12/2026: công thức, null, nhất quán KPI–bản đồ, radius khớp brute-force geodesic, chấm điểm, alias, phân trang, CSV injection |
-| Kiểm thử E2E (Playwright, Chrome thật) | **21/21 đạt** ngày 21/12/2026, gồm cả dashboard, chuyển cảnh, trình chiếu tự động, hai cỡ màn hình điện thoại, nền cục bộ và xuất PNG |
+| Kiểm thử backend (pytest) | **37/37 đạt** ngày 24/12/2026: công thức, null, nhất quán KPI–bản đồ, radius khớp brute-force geodesic, chấm điểm, alias, phân trang, CSV injection |
+| Kiểm thử E2E (Playwright, Chrome thật) | **41/41 đạt** ngày 24/12/2026, gồm cả ba màn trình bày, dashboard, chuyển cảnh, trình chiếu tự động, bốn cỡ màn hình, nền cục bộ và xuất PNG |
 | Hiệu năng ghi ngày 18/12 trước khi đổi UI (i7-11800H, 16 luồng, localhost, 100 request × 5 luồng) | p95: tổng quan 10 ms; thống kê xã 28 ms; lớp xã 65 ms; POI 107 ms; đường z13 189 ms; bán kính 1 km 36 ms; 5 km kèm dân số 58 ms; chấm điểm 33 ms; tìm kiếm 147 ms. Tất cả < ngưỡng 500 ms. Bản đồ sẵn sàng khoảng 4,5 s |
 | Tái lập | Ngày 21/12 kiểm tra lại 12/12 checksum của manifest. Nhật ký 18/12 ghi ETL khoảng 2,5 phút |
 | Thiết bị, phiên bản | Linux, Python 3.12.3, Node 22.16, Chrome, FastAPI, shapely 2, React 19, MapLibre GL 6, ECharts 6 |
@@ -272,7 +276,10 @@ Phương Liễu là ứng viên khảo sát đầu tiên trong tập 13 vùng. �
 
 - [Đối chiếu từng yêu cầu, mức đáp ứng và việc còn lại](../01-AUDIT.md)
 - [Ma trận kiểm thử](../testing/test_matrix.md)
-- [Dashboard tương tác trên Chrome](../testing/evidence/dashboard/dashboard.mp4)
-- [Video thao tác trực tiếp trên Chrome](../testing/evidence/motion/bac-ninh.mp4)
+- [Video đi qua cả bốn màn hình ngày 24/12/2026](../testing/evidence/hanh-trinh/hanh-trinh.mp4)
+- [Dashboard tương tác, giao diện ngày 21/12/2026](../testing/evidence/dashboard/dashboard.mp4)
+- [Thao tác trên bản đồ, giao diện ngày 21/12/2026](../testing/evidence/motion/bac-ninh.mp4)
 - [Ảnh giao diện và kết quả ngày 21/12/2026](../testing/evidence/audit/)
+- [Ảnh các màn trình bày ngày 24/12/2026](../testing/evidence/hanh-trinh/)
+- [Ảnh màn Phân tích ngày 24/12/2026](../testing/evidence/phan-tich/)
 - [Kịch bản thuyết trình và phản biện](../demo/kich_ban_demo.md)

@@ -19,22 +19,24 @@ Không dùng: tài liệu cũ `wemapgl.WeMap({key})` (repo WeMap-SDK-Documents, 
 - `frontend/src/map/GLMapAdapter.ts`:
   - có `VITE_WEMAP_ACCESS_TOKEN` → `import('wemap-gl-js')` (chunk riêng, chỉ tải khi có token) → `new wemapgl.Map({ accessToken, style })`; 6 lớp nghiệp vụ thêm bằng `addSource/addLayer` GeoJSON, highlight bằng `setFeatureState`, popup `wemapgl.Popup`, control `NavigationControl/ScaleControl/AttributionControl`;
   - khác biệt API đã xử lý: `getClusterExpansionZoom` (callback ở WeMap, Promise ở MapLibre), `preserveDrawingBuffer` (xuất PNG), font nhãn lấy theo style nền (glyph server WeMap);
-  - WeMap trả lỗi token/mạng trong 12 s → tự chuyển MapLibre + CARTO, nhãn “Dự phòng · Lỗi WeMap”, tooltip ghi lý do.
+  - WeMap trả lỗi token/mạng trong 12 s → tự chuyển MapLibre + CARTO, nhãn “Dự phòng: lỗi WeMap”, tooltip ghi lý do.
 - Cấu hình: `frontend/.env` → `VITE_WEMAP_ACCESS_TOKEN`, tùy chọn `VITE_WEMAP_STYLE`; sau đó `npm run build`.
 
-## 3. Kiểm chứng ngày 18 và 21/12/2026
+## 3. Kiểm chứng ngày 18, 21 và 24/12/2026
 | # | Kiểm tra | Kết quả |
 |---|---|---|
 | 1 | Không token → nền dự phòng, nhãn rõ, 7/7 E2E | ✅ |
 | 2 | Token giả → SDK tải, gọi `apis.wemap.asia`, bị từ chối → tự chuyển nền dự phòng, dữ liệu đầy đủ | ✅ |
 | 3 | Chrome thông thường ngày 21/12, theo ghi nhận ở commit `8fd5bc5` | Style `wemap://osm-bright` trả 200, hiển thị nền WeMap và 6 lớp. Cần chụp lại minh chứng trên giao diện mới. |
-| 4 | Hạn token, giới hạn domain (localhost/127.0.0.1), quota, giấy phép gói | Cần xác nhận với FIMO |
+| 4 | Engine `wemap-gl-js` với style trống trả từ máy, ngày 24/12 | Hành trình và Phân tích hiển thị đủ sáu lớp. Sửa màu viền chữ `#3f333395`: MapLibre đọc được nhưng WeMap báo lỗi và bỏ cả lớp số đếm trên cụm. |
+| 5 | Hạn token, giới hạn domain (localhost/127.0.0.1), quota, giấy phép gói | Cần xác nhận với FIMO |
 
 Lưu ý: `package.json` của gói ghi “SEE LICENSE IN LICENSE.txt” nhưng gói không kèm file này; bundle mang ghi chú bản quyền Mapbox GL JS. Dùng cho mục đích học tập – xác nhận điều khoản với FIMO khi xin token.
 
 ## 4. Ghi chú vận hành
 
 - Ngày 21/12, Cloudflare trả HTTP 403 trên Chrome chạy bằng Playwright, kể cả khi kiểm tra đường dẫn style không kèm khóa. Ứng dụng chuyển sang nền dự phòng. Bài kiểm tra console trong `demo.spec.ts` lọc lỗi của `apis.wemap.asia`. Muốn kiểm tra riêng nền WeMap, dùng `REQUIRE_WEMAP=1` như bên dưới.
+- WeMap không đọc màu hex 8 chữ số trong paint. Dùng `rgba()` khi cần độ trong suốt.
 - CSS của SDK tải sau CSS ứng dụng. Các quy tắc `.map.mapboxgl-map` và `.map.maplibregl-map` giữ bản đồ phủ kín khung. Sau khi tải nền, ứng dụng cập nhật kích thước rồi căn lại địa giới Bắc Ninh.
 
 ## 5. Kiểm tra khi có khóa

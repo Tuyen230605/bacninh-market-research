@@ -5,11 +5,15 @@ Sáu lớp dữ liệu (địa giới, xã/phường, đường/ngõ/ngách, POI
 
 **Đọc theo thứ tự** [Kế hoạch trước audit](docs/00-KE-HOACH.md) → [Kết quả đối chiếu đề và nguồn dữ liệu](docs/01-AUDIT.md) → [Kịch bản bảo vệ](docs/demo/kich_ban_demo.md).
 
-[Xem video thao tác trên Chrome](docs/testing/evidence/motion/bac-ninh.mp4) · **Trình chiếu → Tự chạy** để xem nhanh ngay trong ứng dụng.
+[Xem video đi qua cả bốn màn hình](docs/testing/evidence/hanh-trinh/hanh-trinh.mp4) · **Trình chiếu → Tự chạy** để xem nhanh ngay trong ứng dụng.
 
-[Video dashboard · 28 giây](docs/testing/evidence/dashboard/dashboard.mp4) · [Toàn cảnh](docs/testing/evidence/dashboard/dashboard.png) · [Cơ cấu ngành](docs/testing/evidence/dashboard/mix.png) · [Điện thoại](docs/testing/evidence/dashboard/mobile-charts.png)
+![Màn mở đầu với sáu lớp dữ liệu tách rời, lớp Dân số đang được chọn](docs/testing/evidence/hanh-trinh/mo-dau.png)
 
-![Bản đồ Bắc Ninh và bảng phân tích](docs/testing/evidence/dashboard/home.png)
+[Dân số trên bản đồ](docs/testing/evidence/hanh-trinh/dan-so.png) · [Mạnh, yếu](docs/testing/evidence/hanh-trinh/manh-yeu.png) · [Cơ hội](docs/testing/evidence/hanh-trinh/co-hoi.png) · [So hai điểm](docs/testing/evidence/hanh-trinh/hai-diem.png) · [Điện thoại](docs/testing/evidence/hanh-trinh/dien-thoai.png)
+
+Màn Phân tích: [Tổng quan](docs/testing/evidence/phan-tich/tong-quan.png) · [Đứng thứ mấy](docs/testing/evidence/phan-tich/dung-thu-may.png) · [So sánh](docs/testing/evidence/phan-tich/so-sanh.png) · [Khảo sát vị trí](docs/testing/evidence/phan-tich/khao-sat.png) · [Cơ hội](docs/testing/evidence/phan-tich/co-hoi.png) · [Đủ bảy lớp](docs/testing/evidence/phan-tich/tat-ca-lop.png) · [Trình chiếu](docs/testing/evidence/phan-tich/trinh-chieu.png) · [Dashboard](docs/testing/evidence/phan-tich/dashboard.png) · [Cơ cấu ngành](docs/testing/evidence/phan-tich/dashboard-nganh.png) · [Điện thoại](docs/testing/evidence/phan-tich/dien-thoai.png)
+
+Giao diện ngày 21/12, giữ để đối chiếu: [video thao tác](docs/testing/evidence/motion/bac-ninh.mp4) · [video dashboard](docs/testing/evidence/dashboard/dashboard.mp4)
 
 **Tình trạng nghiệm thu ngày 21/12/2026.** Có đủ sáu lớp dữ liệu. Cần khóa thật để xác nhận WeMap GL JS. Tổng bảng dân số dự kiến 2025 cao hơn quy mô trong Nghị quyết 202/2025/QH15 là 321.909 người. Xem [đối chiếu chi tiết](docs/01-AUDIT.md) trước khi trích dẫn.
 
@@ -44,21 +48,32 @@ npm run build && cd .. && scripts/run_demo.sh
 
 Nhãn trên bản đồ cho biết engine đang chạy: **“WeMap GL JS”** hoặc nhãn **“Dự phòng”** – khi đó app tự chuyển sang MapLibre + CARTO, 6 lớp dữ liệu vẫn đầy đủ. Xin token: giảng viên hoặc contact@fimo.vn. Chi tiết: [`docs/sdk/sdk-spike.md`](docs/sdk/sdk-spike.md).
 
+### Bốn màn hình
+
+| Màn hình | Địa chỉ | Nội dung |
+|---|---|---|
+| **Hành trình** | `/` | Sáu lớp dữ liệu tách rời. Bấm một lớp để bay xuống bản đồ, đi qua bảy điểm dừng hoặc tự khám phá |
+| **Mạnh, yếu** | `/#/manh-yeu` | 45 phường giữ bao nhiêu phần đất, dân và công ty, ba nhóm Mạnh, Yếu, Còn thiếu, xếp hạng 99 địa bàn, độ tin cậy của từng lớp |
+| **Cơ hội** | `/#/co-hoi` | Kéo thanh trọng số để đổi thứ hạng 13 địa bàn, so Kinh Bắc với Phương Liễu trong 1 km và 2 km |
+| **Phân tích** | `/#/phan-tich` | Không gian làm việc đầy đủ: bật tắt lớp, bộ lọc, thứ hạng của từng địa bàn, so sánh, bán kính, dashboard, xuất CSV và PNG |
+
+Mỗi lớp có một chuyển động riêng: ánh sáng chạy dọc địa giới, xã phường nổi lên, người đứng dậy ở lớp Dân số, xe chạy trên đường, ghim rơi xuống, khối công ty mọc lên. Hình người là ký hiệu mật độ và đứng ngẫu nhiên trong địa bàn, không phải nơi ở thật và không tham gia phép tính nào. Biểu tượng sóng ở góc phải tắt toàn bộ chuyển động.
+
 ### Khám phá dashboard
 
-Chọn **Dashboard** trên thanh đầu trang hoặc **Khám phá dashboard** ở tab Tổng quan. Bốn thẻ chỉ số điều khiển biểu đồ vòng, xếp hạng và lưới địa bàn. Dải cột nhỏ trên mỗi thẻ biểu diễn giá trị của tối đa 10 địa bàn đứng đầu, xếp từ cao xuống thấp.
+Trong **Phân tích**, chọn **Dashboard** trên thanh đầu trang hoặc **Khám phá dashboard** ở tab Tổng quan. Bốn thẻ chỉ số điều khiển câu mở đầu, biểu đồ xếp hạng và lưới địa bàn. Dải cột nhỏ trên mỗi thẻ biểu diễn giá trị của tối đa 10 địa bàn đứng đầu, xếp từ cao xuống thấp.
 
-- Với **Cơ sở doanh nghiệp**, 45 phường có 205/246 cơ sở trong mẫu (83,3%) và 59,5% dân số dự kiến. Bốn phường Kinh Bắc, Võ Cường, Phương Liễu và Nam Sơn cộng lại có 123 cơ sở. Chỉ 33/99 địa bàn có cơ sở đủ điều kiện trong mẫu. Cần kiểm chứng thực địa trước khi suy luận mức độ cạnh tranh.
+- Với **Công ty (mẫu)**, 45 phường có 205/246 cơ sở trong mẫu (83,3%) và 59,5% dân số dự kiến. Bốn phường Kinh Bắc, Võ Cường, Phương Liễu và Nam Sơn cộng lại có 123 cơ sở. Chỉ 33/99 địa bàn có cơ sở đủ điều kiện trong mẫu. Cần kiểm chứng thực địa trước khi suy luận mức độ cạnh tranh.
 - Rê chuột qua từng cột để xem số liệu và vị trí trên lưới. Dùng Tab và phím mũi tên để chọn ô. Nhấn Enter hoặc bấm một địa bàn để mở bản đồ. **So sánh 3 vùng đầu** chuyển ba mã địa bàn và bộ lọc sang tab So sánh.
 - Chọn nhóm POI hoặc ngành trên biểu đồ để lọc. Chọn lại để bỏ lọc. Khi chỉ xem một địa bàn, hai biểu đồ xếp hạng và phân bố giữ phạm vi toàn thành phố để đối chiếu. Dùng **Về bản đồ** hoặc Esc để đóng dashboard.
 
 ### Kịch bản demo 5–6 phút
 
-Mở **Dân cư** để xem ranh và dân số. Chọn **Giao thông → Ngõ 215 Thiên Đức** để kiểm tra ngõ, **Kinh doanh** để xem cụm POI và doanh nghiệp, **Tất cả** để bật đồng thời bảy lớp. Nhấn `/` để tìm nhanh. Chọn **Nguồn & PP** để xem căn cứ và giới hạn.
+Mở đầu bằng **Hành trình** (khoảng 90 giây), rồi chuyển sang **Phân tích** để đi vào chi tiết. Mở **Dân cư** để xem ranh và dân số. Chọn **Giao thông → Tới ngõ 215** để kiểm tra ngõ, **Kinh doanh** để xem cụm POI và doanh nghiệp, **Tất cả** để bật đồng thời bảy lớp. Nhấn `/` để tìm nhanh. Nút quyển sách ở góc phải mở bảng **Nguồn và phương pháp** với căn cứ và giới hạn. Chọn một xã, phường để xem nơi đó đứng thứ mấy trong 99 địa bàn.
 
-Bấm **Trình chiếu** trên thanh đầu trang để chạy 7 bước tự đặt trạng thái (lớp, tab, vùng so sánh, điểm A/B, trọng số) theo `frontend/public/demo-presets.json` – preset chỉ chứa tham số, mọi con số lấy live từ API. Lời thoại + câu hỏi phản biện: [`docs/demo/kich_ban_demo.md`](docs/demo/kich_ban_demo.md). Phím ← → chuyển bước.
+Trong **Phân tích**, bấm **Trình chiếu** trên thanh đầu trang để chạy 7 bước tự đặt trạng thái (lớp, tab, vùng so sánh, điểm A/B, trọng số) theo `frontend/public/demo-presets.json` – preset chỉ chứa tham số, mọi con số lấy live từ API. Lời thoại + câu hỏi phản biện: [`docs/demo/kich_ban_demo.md`](docs/demo/kich_ban_demo.md). Phím ← → chuyển bước.
 
-Chọn **Tự chạy** để thu gọn lời dẫn và chuyển bước sau mỗi 9 giây. Dùng **Tạm dừng** để phân tích lâu hơn. Rê chuột lên bảng xếp hạng để định vị xã/phường. Biểu tượng sóng cạnh **Reset** bật tắt chuyển động và ghi nhớ lựa chọn trên trình duyệt. Ứng dụng ưu tiên cài đặt giảm chuyển động của thiết bị.
+Chọn **Tự chạy** để thu gọn lời dẫn và chuyển bước sau mỗi 9 giây. Dùng **Tạm dừng** để phân tích lâu hơn. Rê chuột lên bảng xếp hạng để định vị xã/phường. Biểu tượng sóng ở góc phải bật tắt chuyển động và ghi nhớ lựa chọn trên trình duyệt. Ứng dụng ưu tiên cài đặt giảm chuyển động của thiết bị.
 
 ---
 
@@ -109,10 +124,10 @@ scripts/build_release.sh bn-2026-12-18
 ## 4. Kiểm thử
 
 ```bash
-(cd backend && uv run --frozen pytest -q)    # 36 test, bao gồm kiểm tra release
+(cd backend && uv run --frozen pytest -q)    # 37 test, bao gồm kiểm tra release
 (cd frontend && npm ci && npm run lint && npm run build && npm run e2e -- --workers=1)
-(cd frontend && npm exec -- vitest run tests/dashboard.test.ts)
-# 21 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
+(cd frontend && npm exec -- vitest run tests)      # 34 test cho phép tính và phần chuyển động
+# 41 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
 # Đặt CHROME_PATH nếu Chrome không ở /usr/bin/google-chrome.
 backend/.venv/bin/python scripts/perf.py       # NFR-02: 100 request × 5 luồng/kịch bản
 ```
@@ -125,7 +140,8 @@ Ma trận kiểm thử có bằng chứng: [`docs/testing/test_matrix.md`](docs/
 backend/app/        main.py (API), store.py (release store), analytics.py (KPI/radius/score), text.py
 backend/tests/      pytest
 etl/                các bước ETL + QA (dùng chung venv backend)
-frontend/src/       map/ (MapAdapter, GLMapAdapter, layerConfig) · features/{overview,compare,analysis,opportunity}
+frontend/src/       map/ (MapAdapter, GLMapAdapter, TourScene) · stage/ (phối cảnh, hình vẽ và chuyển động của từng lớp)
+                    features/{tour,review,chance,story} ba màn trình bày · {overview,compare,analysis,opportunity,dashboard} màn Phân tích
                     components/ · store/ · api/ · lib/
 frontend/e2e/       Playwright
 data/raw|staging|processed|rejects|metadata|qa

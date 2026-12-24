@@ -13,7 +13,7 @@
 | Chọn một trong 34 tỉnh, thành | Đạt về phạm vi | Mã 24, toàn địa bàn hợp nhất Bắc Ninh và Bắc Giang. Xem mục 2. |
 | Địa giới cấp tỉnh | Đạt ở mức bản đồ tham khảo | Bật riêng **Địa giới TP**. Hình học OSM hợp lệ, diện tích 4.711,89 km², nhỏ hơn số công bố năm 2025 khoảng 0,14%. Cần dữ liệu đo đạc có thẩm quyền nếu dùng cho mục đích địa chính. |
 | Xã/phường | Đạt về danh mục và hình học | 99/99 mã 5 ký tự, 45 phường và 54 xã. Tìm `thi tran lim` ra Tiên Du. Tắt Dân số vẫn chọn được vùng. Kiểm tra giao cắt cho thấy phần chồng lấn rất nhỏ, khoảng 0,0025 km². |
-| Đường, phố, ngõ, ngách | Có phân cấp và chi tiết | 195.283 đoạn, 29.554,1 km, 7 nhóm. Chọn **Giao thông** rồi **Ngõ 215 Thiên Đức**. Mức 13 thêm đường dân sinh, mức 15 thêm ngõ và lối đi. Chỉ 6.152 đoạn có tên. |
+| Đường, phố, ngõ, ngách | Có phân cấp và chi tiết | 195.283 đoạn, 29.554,1 km, 7 nhóm. Chọn **Giao thông** rồi **Tới ngõ 215**. Mức 13 thêm đường dân sinh, mức 15 thêm ngõ và lối đi. Chỉ 6.152 đoạn có tên. |
 | POI | Có dữ liệu, phủ không đều | 4.069 bản ghi, loại 93 nghi trùng khỏi phép đếm, còn 3.976 điểm thuộc 7 nhóm tại 80/99 đơn vị. Lọc **Mua sắm** và đối chiếu 826 điểm. Một vùng không có điểm trong mẫu vẫn có thể có cửa hàng thực tế. |
 | Dân số theo xã/phường | Đủ khóa nối, còn bất nhất nguồn | 99 giá trị năm 2025, có bản đồ số dân và mật độ. Xem nút thông tin ở thẻ tổng quan và cảnh báo tại 4 đơn vị. Chi tiết ở mục 3. |
 | Công ty có tọa độ | Đạt thao tác định vị, cần làm sạch mẫu | 250 điểm ở 34 đơn vị. 246 điểm ở 33 đơn vị dùng trong phân tích. Tìm `Samsung`, đọc vĩ độ, kinh độ và độ chính xác, mở đối tượng OSM, xuất CSV DN. |
@@ -65,7 +65,7 @@ Hai điểm ứng viên 1 km minh họa đánh đổi. Điểm B tại Phương 
 - Chọn doanh nghiệp hoặc POI để xem tọa độ gốc và liên kết OSM. Số đếm tách rõ điểm thu thập và điểm dùng trong thống kê. Bảng xếp hạng có thể chọn trực tiếp, vòng A/B chỉ hiện trong tab khảo sát. Mở nguồn bằng nút thông tin và đóng bằng Esc.
 - Chỉnh phép gộp mật độ khi thiếu diện tích, tránh sửa dữ liệu trong bộ nhớ khi xem chi tiết công ty. Giảm JavaScript đầu vào bằng cách chỉ nạp các biểu đồ cần dùng. Duy trì React, Zustand, FastAPI và MapAdapter.
 - [Dashboard](testing/evidence/dashboard/dashboard.mp4) cho thấy 4 phường đầu có 123/246 cơ sở trong mẫu. Đường lũy kế chia cho tổng của phạm vi biểu đồ. Các ô xếp theo tên từ A đến Z. Màu được chia thành 5 mức theo căn bậc hai của tỷ lệ so với giá trị lớn nhất, ô xám biểu thị 0 và ô gạch chéo dành cho dữ liệu thiếu. Vùng chưa ghi nhận cơ sở vẫn cần khảo sát.
-- [Video chuyển động trên Chrome](testing/evidence/motion/bac-ninh.mp4) ghi lại đổi bản đồ chuyên đề, mở rộng không gian bản đồ, khảo sát A/B và chấm điểm. Ranh chạy sáng và vùng quét được chiếu theo tọa độ địa lý của dữ liệu. Nút hình sóng cạnh **Reset** tắt chuyển động. Cần thử lại phần chiếu tọa độ và đổi lớp với khóa WeMap.
+- [Video chuyển động trên Chrome](testing/evidence/motion/bac-ninh.mp4) ghi lại đổi bản đồ chuyên đề, mở rộng không gian bản đồ, khảo sát A/B và chấm điểm. Ranh chạy sáng và vùng quét được chiếu theo tọa độ địa lý của dữ liệu. Nút hình sóng ở góc phải tắt chuyển động. Cần thử lại phần chiếu tọa độ và đổi lớp với khóa WeMap.
 - [Ảnh các lớp](testing/evidence/audit/all-layers.png) · [Tọa độ DN](testing/evidence/audit/company.png) · [Bán kính](testing/evidence/audit/radius.png) · [Xếp hạng](testing/evidence/audit/score.png) · [Điện thoại](testing/evidence/audit/mobile.png) · [Nền cục bộ](testing/evidence/audit/local.png).
 
 ## 6. Nghiệm thu và các bước tiếp theo

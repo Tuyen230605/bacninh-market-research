@@ -1,5 +1,30 @@
 # Ma trận kiểm thử (TECH §10 – TC01…TC12)
 
+## Kiểm tra ngày 24/12/2026 (giao diện bốn màn hình)
+
+- **37/37 pytest**, **41/41 Playwright** và **34/34 Vitest**. `npm run lint` không có lỗi hay cảnh báo, `npm run build` hoàn tất.
+- 21 bài E2E cũ mở thẳng `/#/phan-tich` và giữ nguyên các phép so. 20 bài mới nằm trong `tour.spec.ts`, `story.spec.ts`, `phone.spec.ts` và `analysis.spec.ts`.
+- Trên Chrome dùng card Intel Raptor Lake-P, 1440 × 900, năm chuyến bay giữa các điểm dừng có khoảng cách khung hình trung bình 17 ms, dài nhất 67 ms.
+- Nền thật của WeMap chưa kiểm được bằng máy vì dịch vụ từ chối Chrome tự động. Engine `wemap-gl-js` đã chạy với style trống: đủ sáu lớp, các hiệu ứng và số đếm trên cụm.
+
+| Nhóm kiểm tra | Bằng chứng |
+|---|---|
+| Đi liền mạch qua bốn màn hình trên Chrome, 1440 × 900 | [Video](evidence/hanh-trinh/hanh-trinh.mp4) |
+| Rê và bấm lớp Dân số, số hình người khớp mật độ | [Mở đầu](evidence/hanh-trinh/mo-dau.png) · [Dân số](evidence/hanh-trinh/dan-so.png) và `tour.spec.ts` |
+| Bảy điểm dừng và bốn cách tính khớp API, đúng lớp được bật | `tour.spec.ts` |
+| Tự chạy, bàn phím, tự khám phá, quay lại đúng địa bàn, mở tiếp trong Phân tích | `tour.spec.ts` |
+| Tỷ trọng, ô thiếu dữ liệu, xếp hạng theo bốn chỉ số khớp API | [Mạnh, yếu](evidence/hanh-trinh/manh-yeu.png) và `story.spec.ts` |
+| Kéo trọng số bằng chuột và phím, 13 thứ hạng khớp API, khung bản đồ đứng yên khi rê địa bàn sát mép, giữ trọng số sang Phân tích | [Cơ hội](evidence/hanh-trinh/co-hoi.png) và `story.spec.ts` |
+| Hai điểm khảo sát ở 1 km và 2 km khớp API | [So hai điểm](evidence/hanh-trinh/hai-diem.png) và `story.spec.ts` |
+| Chạm trên điện thoại, không tràn ngang, nút từ 44 px, giảm chuyển động | [Điện thoại](evidence/hanh-trinh/dien-thoai.png) và `phone.spec.ts` |
+| Thanh điều hướng đứng yên trên bốn màn, đổi màn liên tiếp và thu nhỏ cửa sổ không phát sinh lỗi | `analysis.spec.ts` |
+| Hình người trên bản đồ Phân tích, thẻ tên khi rê chuột, thứ hạng trong 99 địa bàn khớp API | [Tổng quan](evidence/phan-tich/tong-quan.png) · [Đứng thứ mấy](evidence/phan-tich/dung-thu-may.png) và `analysis.spec.ts` |
+| Bảy lớp cùng bật, số trên cụm viết theo kiểu Việt, tên địa bàn không đè lên số | [Đủ bảy lớp](evidence/phan-tich/tat-ca-lop.png), xem trên cả hai engine |
+| Chú giải và lời dẫn không che thành phố ở bốn cỡ màn hình | [Trình chiếu](evidence/phan-tich/trinh-chieu.png) và `analysis.spec.ts` |
+| So sánh bay tới đủ các địa bàn, ba màn nói cùng một điều về nơi dẫn đầu | [So sánh](evidence/phan-tich/so-sanh.png) · [Cơ hội](evidence/phan-tich/co-hoi.png) và `analysis.spec.ts` |
+| Mở rộng phân tích trên điện thoại vẫn thấy bản đồ, bảng ba địa bàn vừa màn | [Điện thoại](evidence/phan-tich/dien-thoai.png) và `phone.spec.ts` |
+| Phối cảnh, số người theo dân số, nối tuyến đường, kéo trọng số, câu nhận xét điểm bán | `tests/stage.test.ts` |
+
 ## Kiểm tra ngày 21/12/2026
 
 - **36/36 pytest** trong `backend/tests` trên Python 3.12.3, gồm kiểm tra cấu trúc, tính toàn vẹn, phạm vi tọa độ, dữ liệu điểm và các phép tính.
