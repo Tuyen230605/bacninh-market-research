@@ -176,6 +176,10 @@ def meta():
         "sectors": [{"key": k, "label": lbl} for k, lbl in STORE.sectors],
         "road_groups": ROAD_GROUPS,
         "row_counts": m["row_counts"],
+        "road_stats": {
+            "segments": {g: int(np.count_nonzero(STORE.road_group == g)) for g in ROAD_GROUPS},
+            "named": sum(bool(name) for name in STORE.road_cols["name"]),
+        },
         "coverage": {
             "population_wards": f'{m["row_counts"]["population_known"]}/{m["units"]["total"]}',
             "company_sites": m["row_counts"]["company_sites"],

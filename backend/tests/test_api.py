@@ -240,6 +240,16 @@ def test_score_quadrant_strategy_consistent_with_medians():
         assert x["data_confidence"]["level"] in ("high", "medium")
 
 
+def test_meta_road_stats_add_up_to_the_release():
+    meta = c.get("/api/v1/meta").json()
+    stats = meta["road_stats"]
+    assert set(stats["segments"]) == set(meta["road_groups"])
+    assert sum(stats["segments"].values()) == meta["row_counts"]["roads"]
+    assert 0 < stats["named"] < meta["row_counts"]["roads"]
+    # The published report rounds this share to 3.2%.
+    assert round(stats["named"] / meta["row_counts"]["roads"] * 100, 1) == 3.2
+
+
 def test_meta_coverage_describes_filtered_points_not_source_size():
     coverage = c.get("/api/v1/meta").json()["coverage"]
     assert coverage["company_sites"] == 250
