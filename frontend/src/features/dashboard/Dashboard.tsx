@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { AlertCircle, ArrowLeft, FilterX, MapPinned, X } from 'lucide-react'
+import { ArrowLeft, FilterX, X } from 'lucide-react'
 import { api, isAbort } from '../../api/client'
 import type { Meta, Overview, WardRecord } from '../../api/types'
 import { unitName } from '../../lib/format'
-import { POI_LABEL } from '../../lib/labels'
+import { POI_LABEL, SECTOR_LABEL } from '../../lib/labels'
 import { useAbortable } from '../../lib/useAbortable'
+import { boundsOf } from '../../map/camera'
 import { useApp } from '../../store/app'
 import { useData } from '../../store/data'
 import { PoiMix, SectorMix, UrbanMix } from './Breakdown'
@@ -68,15 +69,12 @@ export default function Dashboard({ meta, close }: { meta: Meta; close: () => vo
     close()
   }
   const compare = (leaders: RecordRow[]) => {
-    const boxes = leaders.flatMap(r => wards[r.ward_code]?.bbox ? [wards[r.ward_code].bbox!] : [])
+    const bbox = boundsOf(leaders.map(r => wards[r.ward_code]?.bbox))
     app.set({
       activeTab: 'compare', compareWardCodes: leaders.map(r => r.ward_code), focusWard: null, selectedFeature: null,
       visibleLayers: [...new Set([...app.visibleLayers, 'wards' as const, 'province' as const])],
     })
-    if (boxes.length) app.fly({ bbox: [
-      Math.min(...boxes.map(b => b[0])), Math.min(...boxes.map(b => b[1])),
-      Math.max(...boxes.map(b => b[2])), Math.max(...boxes.map(b => b[3])),
-    ] })
+    if (bbox) app.fly({ bbox })
     close()
   }
   const pickMeasure = (next: Measure) => {
@@ -91,6 +89,7 @@ export default function Dashboard({ meta, close }: { meta: Meta; close: () => vo
     app.set({ [field]: next, selectedFeature: null })
     setMeasure(field === 'categories' ? 'poi_count' : 'site_count')
   }
+  const heading = measures[measure].title
   const context = data?.rows.length === 1 && data.scoped ? data.rows[0] : null
   const linked = data && {
     rows: context ? data.city : data.rows,
@@ -102,25 +101,25 @@ export default function Dashboard({ meta, close }: { meta: Meta; close: () => vo
         <div className="dash-toolbar">
           <div>
             <h1>Toàn cảnh thị trường</h1>
-            <p>Bắc Ninh · Dân số dự kiến 2025 · OSM 16/12/2026</p>
+            <p>Dân số dự kiến 2025, mẫu OSM ngày 16/12/2026</p>
           </div>
           <div className="dash-filters">
             <select aria-label="Phạm vi dashboard" value={codes.length > 1 ? 'multiple' : codes[0] ?? ''} onChange={e => chooseArea(e.target.value)}>
-              <option value="">Toàn thành phố</option>
-              {codes.length > 1 && <option value="multiple">{codes.length} xã/phường đã chọn</option>}
+              <option value="">Toàn Bắc Ninh</option>
+              {codes.length > 1 && <option value="multiple">{codes.length} địa bàn đã chọn</option>}
               {Object.values(wards).sort((a, b) => a.name.localeCompare(b.name, 'vi')).map(r => (
                 <option key={r.ward_code} value={r.ward_code}>{unitName(r.ward_type, r.name)}</option>
               ))}
             </select>
             <select aria-label="Nhóm POI trên dashboard" value={categories.length > 1 ? 'multiple' : categories[0] ?? ''} onChange={e => filter('categories', e.target.value)}>
-              <option value="">Tất cả POI</option>
-              {categories.length > 1 && <option value="multiple">{categories.length} nhóm POI</option>}
+              <option value="">Mọi điểm quan tâm</option>
+              {categories.length > 1 && <option value="multiple">{categories.length} nhóm điểm</option>}
               {meta.poi_categories.map(c => <option key={c} value={c}>{POI_LABEL[c]}</option>)}
             </select>
             <select aria-label="Ngành trên dashboard" value={sectors.length > 1 ? 'multiple' : sectors[0] ?? ''} onChange={e => filter('sectors', e.target.value)}>
-              <option value="">Tất cả ngành</option>
+              <option value="">Mọi ngành</option>
               {sectors.length > 1 && <option value="multiple">{sectors.length} ngành</option>}
-              {meta.sectors.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}
+              {meta.sectors.map(s => <option key={s.key} value={s.key}>{SECTOR_LABEL[s.key] ?? s.label}</option>)}
             </select>
             {!!(codes.length + categories.length + sectors.length) &&
               <button className="btn" title="Xóa lọc dashboard" aria-label="Xóa lọc dashboard" onClick={() => {
@@ -133,28 +132,27 @@ export default function Dashboard({ meta, close }: { meta: Meta; close: () => vo
           data && linked ? <div aria-busy={pending} inert={pending} className="dash-grid">
             <Summary city={data.city} rows={data.rows} scoped={data.scoped} measure={measure} onChange={pickMeasure} />
             <div className="dash-section-title">
-              <h2>{measures[measure].label} {context ? 'toàn thành phố' : 'theo xã/phường'}</h2>
-              {context && <button className="dash-context" onClick={() => chooseArea('')}>{context.name}<X size={13} /></button>}
-              <span><MapPinned size={15} />Chọn cột hoặc ô để mở bản đồ</span>
+              <h2>{heading[0].toUpperCase() + heading.slice(1)} theo xã, phường</h2>
+              {context && <button className="dash-context" onClick={() => chooseArea('')}>{context.name}<X size={15} /></button>}
+              <span>Bấm cột hoặc ô để mở trên bản đồ</span>
             </div>
             <div className="dash-analysis">
               <Concentration {...linked} compare={compare} />
               <Coverage {...linked} />
             </div>
             <div className="dash-section-title">
-              <h2>Cơ cấu thị trường</h2><span>Chọn nhóm POI hoặc ngành để lọc</span>
+              <h2>Có những gì ở đây?</h2><span>Bấm một nhóm để lọc cả trang</span>
             </div>
             <div className="dash-breakdown">
-              <PoiMix items={data.overview.categories} filter={v => filter('categories', v)} />
-              <SectorMix items={data.overview.sectors} filter={v => filter('sectors', v)} />
+              <PoiMix items={data.overview.categories} picked={categories} filter={v => filter('categories', v)} />
+              <SectorMix items={data.overview.sectors} picked={sectors} filter={v => filter('sectors', v)} />
               <UrbanMix rows={data.rows} measure={measure} onChange={pickMeasure} />
             </div>
             <div className="dash-notes">
-              <AlertCircle size={15} />
-              <span>POI và cơ sở DN là mẫu OSM. Địa bàn chưa ghi nhận điểm vẫn có thể có cơ sở thực tế. Tỷ trọng tính theo cùng bộ lọc trên toàn thành phố.</span>
+              <span>Điểm và công ty là mẫu OSM. Ô trống là chưa ghi nhận, không phải là không có. Tỷ trọng tính trên toàn Bắc Ninh với cùng bộ lọc.</span>
               <button className="link" onClick={() => app.set({ sourcesOpen: true })}>Nguồn và phương pháp</button>
             </div>
-          </div> : <div className="skeleton" role="status">Đang tổng hợp số liệu theo xã/phường…</div>}
+          </div> : <div className="dash-wait" role="status"><i /><i /><i /><span className="sr">Đang tổng hợp số liệu</span></div>}
         <button className="btn dash-mobile-return" aria-label="Đóng dashboard" onClick={close}><ArrowLeft />Về bản đồ</button>
       </div>
     </section>

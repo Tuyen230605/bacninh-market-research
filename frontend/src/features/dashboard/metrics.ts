@@ -1,10 +1,11 @@
 import type { WardRecord } from '../../api/types'
 
+/** `sample` marks what OSM has recorded so far, not everything there is. */
 export const measures = {
-  population: { label: 'Dân số dự kiến', unit: 'người', title: 'dân số', digits: 0 },
-  poi_count: { label: 'POI thu thập', unit: 'POI', title: 'POI', digits: 0 },
-  site_count: { label: 'Cơ sở doanh nghiệp', unit: 'cơ sở', title: 'cơ sở DN', digits: 0 },
-  road_km: { label: 'Chiều dài đường', unit: 'km', title: 'chiều dài đường', digits: 1 },
+  population: { label: 'Dân số', unit: 'người', title: 'dân số', digits: 0, sample: false },
+  poi_count: { label: 'Điểm quan tâm', unit: 'điểm', title: 'điểm quan tâm', digits: 0, sample: true },
+  site_count: { label: 'Công ty (mẫu)', unit: 'cơ sở', title: 'công ty', digits: 0, sample: true },
+  road_km: { label: 'Chiều dài đường', unit: 'km', title: 'chiều dài đường', digits: 1, sample: false },
 } as const
 export type Measure = keyof typeof measures
 export const keys = Object.keys(measures) as Measure[]

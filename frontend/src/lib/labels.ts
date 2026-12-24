@@ -28,21 +28,3 @@ export const METRIC_INFO: Record<Metric, { label: string; unit: string; digits: 
   score: { label: 'Điểm cơ hội', unit: 'điểm', digits: 1 },
 }
 export const TARGET_LABEL: Record<Target, string> = { retail: 'Mọi cửa hàng', convenience: 'Tiện lợi, siêu thị, tạp hóa' }
-
-// Still used by the parts of the workspace that have not changed yet.
-export const POI_COLOR: Record<string, string> = {
-  retail: '#e8590c', food: '#f59f00', education: '#1c7ed6', health: '#e03131', finance: '#2f9e44',
-  transport: '#5f3dc4', public: '#0c8599',
-}
-export const SECTOR_COLOR: Record<string, string> = {
-  electronics: '#3b5bdb', textile: '#c2255c', food: '#e67700', mechanical: '#495057', chemical: '#9c36b5',
-  construction: '#a0522d', wood: '#8d6e63', logistics: '#1098ad', it_services: '#0ca678', energy: '#f08c00',
-  craft: '#d6336c', services: '#74b816', other: '#868e96',
-}
-export const COMPONENT_LABEL = {
-  density: 'Nhu cầu – mật độ dân',
-  competition: 'Ít cạnh tranh',
-  road: 'Kết nối – mật độ đường',
-  business: 'Hoạt động kinh tế – DN',
-} as const
-export const COMPONENT_COLOR = { density: '#1c7ed6', competition: '#e8590c', road: '#495057', business: '#2f9e44' } as const
