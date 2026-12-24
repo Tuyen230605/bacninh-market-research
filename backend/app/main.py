@@ -391,19 +391,20 @@ def search(store: Store, q: Annotated[str, Query(min_length=2, max_length=80)],
             alias_hit = next((a for a in store.aliases.get(c, []) if fq in fold(a)), None)
             if fq in fold(p["name"]) or fq == c or alias_hit:
                 out.append({"id": c, "kind": "ward", "label": ("Phường " if p["ward_type"] == "ward" else "Xã ") + p["name"],
-                            "subtitle": f"Mã {c}" + (f" · gồm {alias_hit} (cũ)" if alias_hit and fq not in fold(p['name']) else ""),
+                            "subtitle": f"Mã {c}" + (f", gồm {alias_hit} (cũ)" if alias_hit and fq not in fold(p['name']) else ""),
                             "bbox": store.ward_bbox[c], "score": 0 if fold(p["name"]).startswith(fq) else 1})
     if "poi" in types:
         for i, p in enumerate(store.pois.props):
             if p["name"] and p["quality_status"] != "duplicate" and fq in fold(p["name"]):
                 out.append({"id": store.pois.ids[i], "kind": "poi", "label": p["name"],
-                            "subtitle": f'{p["category_label"]} · {store.ward_props[p["ward_code"]]["name"]}',
+                            "subtitle": f'{p["category_label"]}, {store.ward_props[p["ward_code"]]["name"]}',
                             "point": [float(store.pois.lon[i]), float(store.pois.lat[i])], "score": 2})
     if "site" in types:
         for i, p in enumerate(store.sites.props):
             if fq in fold(p["site_name"]):
                 out.append({"id": store.sites.ids[i], "kind": "site", "label": p["site_name"],
-                            "subtitle": f'{p["sector_label"]} · {store.ward_props[p["ward_code"]]["name"]} · {p["coord_precision"]}',
+                            "subtitle": f'{p["sector_label"]}, {store.ward_props[p["ward_code"]]["name"]}'
+                                        + (", chỉ biết tới khu vực" if p["coord_precision"] in ("area", "unknown") else ""),
                             "point": [float(store.sites.lon[i]), float(store.sites.lat[i])], "score": 2})
     out.sort(key=lambda x: (x["score"], x["kind"] != "ward", fold(x["label"])))
     return {"items": [{k: v for k, v in x.items() if k != "score"} for x in out[:page_size]], "total": len(out)}
