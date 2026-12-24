@@ -37,7 +37,4 @@ export const useData = create<DataState>((set) => ({
   retry: (k) => set((st) => ({ retryNonce: { ...st.retryNonce, [k]: (st.retryNonce[k] ?? 0) + 1 } })),
 }))
 
-export function wardName(code: string): string {
-  const w = useData.getState().wards[code]
-  return w ? `${w.ward_type === 'ward' ? 'P.' : 'X.'} ${w.name}` : code
-}
+export const wardName = (code: string) => useData.getState().wards[code]?.name ?? code

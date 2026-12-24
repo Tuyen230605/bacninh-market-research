@@ -1,25 +1,21 @@
-import { POI_COLOR, SECTOR_COLOR } from '../lib/labels'
+import { RAMP } from '../stage/data'
 
-export const CHORO_COLORS = ['#d6f1e6', '#9edfc9', '#53bea9', '#119689', '#005f60']
-export const SCORE_COLORS = ['#fff0d4', '#ffcf8c', '#ffa94d', '#eb681d', '#a6340d']
-export const NULL_COLOR = '#d0d4d9'
+export const NULL_COLOR = '#c9d2d0'
+/** Classes that the visitor is not pointing at. */
+export const QUIET_COLOR = '#dfe6e4'
+/** With fewer classes the light end goes first, so the map always keeps a dark class. */
+export const rampOf = (classes: number) => RAMP.slice(-classes)
 
-export function matchColor(prop: string, table: Record<string, string>, fallback = '#868e96'): unknown[] {
-  const m: unknown[] = ['match', ['get', prop]]
-  for (const [k, v] of Object.entries(table)) m.push(k, v)
-  m.push(fallback)
-  return m
-}
+/** One colour per layer, the same on the map, in the legend and in the lists. */
+export const LAYER_COLOR = { pois: '#a86503', pin: '#db8a0a', sites: '#3e62b4', zones: '#8daaeb', wards: '#4e8f83' }
 
-export const POI_CIRCLE_COLOR = matchColor('category', POI_COLOR)
-export const SITE_COLOR = matchColor('sector_code', SECTOR_COLOR)
-
+/** Streets are one family of slate: the bigger the road, the darker and wider. */
 export const ROAD_STYLE: Record<string, { color: string; width: number[]; minzoom: number; dash?: number[] }> = {
-  expressway: { color: '#c92a2a', width: [8, 2.2, 14, 6], minzoom: 0 },
-  arterial: { color: '#e8590c', width: [8, 1.6, 14, 5], minzoom: 0 },
-  secondary: { color: '#f08c00', width: [10, 1.1, 14, 3.8], minzoom: 11 },
-  tertiary: { color: '#fab005', width: [11, 0.8, 15, 3], minzoom: 11 },
-  local: { color: '#868e96', width: [13, 0.6, 17, 3], minzoom: 13 },
-  alley: { color: '#7863b4', width: [15, 1.2, 18, 3], minzoom: 15 },
-  path: { color: '#94a3b8', width: [15, 0.5, 18, 1.5], minzoom: 15, dash: [2, 2] },
+  path: { color: '#a3b8ba', width: [15, 0.7, 18, 2], minzoom: 15, dash: [2, 2] },
+  alley: { color: '#0e9a86', width: [15, 1.2, 18, 4], minzoom: 15 },
+  local: { color: '#8fa9ab', width: [13, 0.6, 17, 4], minzoom: 13 },
+  tertiary: { color: '#7d979a', width: [11, 0.8, 15, 3.4], minzoom: 11 },
+  secondary: { color: '#5c7c81', width: [10, 1.1, 14, 4], minzoom: 11 },
+  arterial: { color: '#35575d', width: [8, 1.5, 14, 5], minzoom: 0 },
+  expressway: { color: '#1c3e45', width: [8, 2.2, 14, 6.4], minzoom: 0 },
 }
