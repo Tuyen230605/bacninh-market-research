@@ -6,6 +6,7 @@ import { useMotion } from './motion'
 export type Screen = 'tour' | 'review' | 'chance' | 'work'
 export const SCREENS: { id: Screen; label: string; hash: string }[] = [
   { id: 'tour', label: 'Hành trình', hash: '#/' },
+  { id: 'review', label: 'Mạnh, yếu', hash: '#/manh-yeu' },
   { id: 'chance', label: 'Cơ hội', hash: '#/co-hoi' },
   { id: 'work', label: 'Phân tích', hash: '#/phan-tich' },
 ]
