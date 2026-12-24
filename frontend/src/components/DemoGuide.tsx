@@ -1,5 +1,6 @@
-import { Pause, Play, RotateCcw } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Minus, Pause, Play, Plus, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { late } from '../lib/late'
 import { loadPresets, surveyView, type DemoPresets } from '../lib/presets'
 import { ALL_LAYERS, DEFAULT_WEIGHTS, useApp } from '../store/app'
 import { useData } from '../store/data'
@@ -10,63 +11,63 @@ const s = () => useApp.getState()
 const PREVIEW_MS = 9000
 const STEPS: Step[] = [
   {
-    t: '0:00–0:40', title: 'Bài toán kinh doanh & toàn cảnh 6 lớp',
+    t: '0:00 đến 0:40', title: 'Bài toán và sáu lớp',
     say: [
-      'Tình huống: một chuỗi cửa hàng tiện lợi cần chọn nơi KHẢO SÁT mặt bằng ở Thành phố Bắc Ninh.',
-      'Mốc ĐVHC 20/09/2026: 99 đơn vị (45 phường, 54 xã) – nhãn trên header; dân số quy mô 2025.',
-      'Bật nhanh 6 lớp: địa giới, xã/phường, đường, POI, dân số, doanh nghiệp (+ KCN). Chỉ vào trạng thái/số lượng từng lớp ở cột trái.',
+      'Một chuỗi cửa hàng tiện lợi cần chọn nơi khảo sát mặt bằng ở Bắc Ninh.',
+      'Từ 20/09/2026 có 99 đơn vị: 45 phường và 54 xã. Dân số là số dự kiến năm 2025.',
+      'Cả sáu lớp và khu công nghiệp đang bật. Cột trái ghi số lượng của từng lớp.',
     ],
     apply: (p) => { s().resetFilters(); s().set({ activeTab: 'overview', metric: 'density', visibleLayers: ALL_LAYERS, target: p.target, scoreWeights: DEFAULT_WEIGHTS, radiusCenters: { A: null, B: null } }); const m = useData.getState().meta; if (m) s().fly({ bbox: m.bbox }) },
   },
   {
-    t: '0:40–1:40', title: 'Dashboard, lọc & choropleth',
+    t: '0:40 đến 1:40', title: 'Dân ở đâu, cửa hàng ở đâu',
     say: [
-      'Choropleth mật độ: dân dồn vào các phường lõi (Bắc Giang, Phương Liễu, Kinh Bắc, Từ Sơn) và quanh KCN; vùng núi phía Đông Bắc (Sơn Động, Lục Ngạn cũ) thưa nhất – chênh nhau gần 100 lần.',
-      'Đổi sang “Cửa hàng /10.000 dân”: so sánh số điểm đã ghi nhận và lưu ý độ phủ OSM.',
-      'Lọc POI “Mua sắm”: KPI, biểu đồ, bản đồ cập nhật cùng lúc (cùng một bộ lọc). Bảng Phường vs Xã cho thấy khác biệt đô thị – nông thôn.',
+      'Dân dồn về Bắc Giang, Phương Liễu và quanh khu công nghiệp. Nơi đông nhất và thưa nhất chênh nhau 98 lần.',
+      'Bản đồ đang tô theo số điểm bán trên 10.000 dân. Đây là số OSM đã ghi nhận, có thể còn thiếu.',
+      'Nhóm Mua sắm đang được lọc: con số, biểu đồ và bản đồ đổi cùng lúc.',
     ],
     apply: (p) => { s().set({ activeTab: 'overview', metric: 'target_per_10k', categories: ['retail'] }); s().fly({ bbox: p.camera.bbox }) },
   },
   {
-    t: '1:40–2:40', title: 'So sánh 3 địa bàn tương phản',
+    t: '1:40 đến 2:40', title: 'Ba phường khác hẳn nhau',
     say: [
-      'Đô thị lõi – công nghiệp/đô thị – nông thôn: so mật độ, cạnh tranh/10k dân, dân/1 cửa hàng, mật độ đường, cơ sở DN.',
-      'Đọc ô xanh (tốt nhất theo hướng chỉ số) và “Nhận định nhanh”. Mật độ dân cao có thể đi cùng nhiều đối thủ.',
+      'Kinh Bắc là lõi đô thị, Phương Liễu cạnh khu công nghiệp, Lương Tài còn nhiều nông thôn.',
+      'Số màu xanh là bên có lợi thế. Nơi đông dân thường cũng nhiều đối thủ.',
     ],
     apply: (p) => { s().set({ activeTab: 'compare', categories: [], metric: 'density', compareWardCodes: p.compare }); s().fly({ bbox: p.camera.bbox }) },
   },
   {
-    t: '2:40–3:40', title: 'Khảo sát 2 vị trí ứng viên – 1 km rồi 2 km',
+    t: '2:40 đến 3:40', title: 'Hai điểm khảo sát, 1 km rồi 2 km',
     say: [
-      'A (trung tâm cũ) và B (gần KCN): đếm đối thủ trực tiếp, POI, cơ sở DN, khoảng cách tới đường chính – cùng bộ lọc.',
-      'Bật “Ước tính dân trong bán kính” (gắn nhãn ƯỚC TÍNH) → dân/1 cửa hàng tiện lợi. Bấm 2 km để thấy độ nhạy theo bán kính.',
-      'Nhấn mạnh: bán kính đường chim bay, không phải thời gian di chuyển.',
+      'A ở trung tâm cũ, B gần khu công nghiệp. Bảng đếm đối thủ, điểm quan tâm, công ty và đường tới đường chính.',
+      'Số dân trong vòng là ước tính. Bấm 2 km để xem kết quả đổi theo bán kính.',
+      'Vòng tròn theo đường chim bay, không phải thời gian đi.',
     ],
     apply: (p) => { s().set({ activeTab: 'radius', visibleLayers: ['province', 'wards', 'roads'], radiusM: p.radius.radius_m, radiusCenters: { A: p.radius.A, B: p.radius.B }, includePopEstimate: true }); s().fly(surveyView(p.radius.A, p.radius.B, p.radius.radius_m)) },
   },
   {
-    t: '3:40–4:20', title: 'Top 5 cơ hội – giải thích điểm',
+    t: '3:40 đến 4:20', title: 'Năm nơi nên khảo sát trước',
     say: [
-      'Bản đồ chuyển sang điểm cơ hội; top 5 viền đậm. Thanh màu = đóng góp của nhu cầu / ít cạnh tranh / kết nối / hoạt động DN.',
-      'Bấm hạng #1: chiến lược gợi ý (Mở mới / Khác biệt / Mô hình nhỏ / Tránh), điểm mạnh – yếu so với trung vị cohort, dư địa cửa hàng, độ tin cậy dữ liệu.',
-      'Ma trận Nhu cầu × Cạnh tranh: góc xanh lá = nhu cầu cao, cạnh tranh thấp → ưu tiên khảo sát.',
+      'Bản đồ tô theo điểm cơ hội, năm nơi dẫn đầu được đánh số. Thanh bốn màu cho biết điểm đến từ đâu.',
+      'Bấm hạng 1 để xem mặt mạnh, mặt yếu và vị trí so với trung vị.',
+      'Ở biểu đồ Dân và đối thủ, góc “Mở mới” là nơi đông dân mà ít điểm bán.',
     ],
     apply: () => { s().set({ activeTab: 'opportunity', scoreWeights: DEFAULT_WEIGHTS }) },
   },
   {
-    t: '4:20–5:00', title: 'Đổi trọng số – kiểm tra độ nhạy',
+    t: '4:20 đến 5:00', title: 'Đổi cách tính, hạng có đổi?',
     say: [
-      'Kịch bản “Tránh cạnh tranh” (nhà đầu tư nhỏ): ▲▼ cho thấy vùng nào lên/xuống hạng; vùng gắn nhãn “Mở mới” nổi lên – đúng logic kinh tế: ít đối thủ quan trọng hơn quy mô cầu.',
-      'Độ bền đo tỷ lệ lọt top 5 trong 400 lần thay đổi trọng số. Chỉ số này không đo xác suất thành công.',
+      'Cách tính “Tránh cạnh tranh”: ▲▼ cho biết nơi nào lên, nơi nào xuống so với “Cân bằng”.',
+      '“Bền” là tỷ lệ vẫn vào top 5 qua 400 lần thử trọng số, không phải xác suất thành công.',
     ],
     apply: (p) => { s().set({ activeTab: 'opportunity', scoreWeights: p.weights_alt }) },
   },
   {
-    t: '5:00–6:00', title: 'Kết luận, hạn chế, minh chứng',
+    t: '5:00 đến 6:00', title: 'Kết luận và giới hạn',
     say: [
-      'Kết luận 1 câu: chuỗi lớn → khảo sát vùng #1–#2 có độ bền cao (chiến lược khác biệt hóa); nhà đầu tư nhỏ → vùng “Mở mới” ít cạnh tranh. Đối chiếu số cửa hàng thực tế trước khi quyết định.',
-      'Hạn chế 1 câu: POI/DN là mẫu OSM (độ phủ không đều), dân số quy mô 2025 – đã kiểm soát bằng cohort đủ dữ liệu và nhãn độ tin cậy.',
-      'Mở “Nguồn & PP”: nguồn, công thức, QA; kiến trúc ETL → API → WebGIS; tái lập bằng 1 lệnh.',
+      'Chuỗi lớn: khảo sát hạng 1 và 2, nơi có độ bền cao, với mô hình khác biệt. Nhà đầu tư nhỏ: xem nhóm “Mở mới”.',
+      'Đếm cửa hàng tại chỗ trước khi quyết định, vì OSM còn thiếu.',
+      'Bảng bên phải ghi nguồn, cách tính và những điều cần lưu ý.',
     ],
     apply: () => { s().set({ sourcesOpen: true, scoreWeights: DEFAULT_WEIGHTS }) },
   },
@@ -120,7 +121,7 @@ export default function DemoGuide({ open, onClose }: { open: boolean; onClose: (
       // validate presets against the live release (TECH §14)
       if (p && meta) {
         const bad = [...p.compare, p.focus_ward].filter((c) => !meta.cohort.ward_codes.includes(c) && !useData.getState().wards[c])
-        setWarn(p.release_id !== meta.release_id ? `Preset cho release ${p.release_id} ≠ ${meta.release_id}` : bad.length ? `Mã không hợp lệ: ${bad.join(', ')}` : null)
+        setWarn(p.release_id !== meta.release_id ? `Kịch bản này viết cho bản dữ liệu ${p.release_id}, đang chạy ${meta.release_id}.` : bad.length ? `Mã không hợp lệ: ${bad.join(', ')}` : null)
       }
     })
   }, [open, meta])
@@ -153,25 +154,24 @@ export default function DemoGuide({ open, onClose }: { open: boolean; onClose: (
   return (
     <div className="demo" role="dialog" aria-label="Kịch bản demo">
       <div className="demo-h">
-        <span className="demo-t">{st.t}</span>
-        <b key={i} aria-live="polite">Bước {i + 1}/{STEPS.length} · {st.title}</b>
-        <button className="btn ghost small" aria-label="Thu gọn lời dẫn" onClick={() => setMini(!mini)}>{mini ? '+' : '−'}</button>
-        <button className="btn ghost small" onClick={onClose} aria-label="Đóng">✕</button>
+        <div><span className="demo-t">Bước {i + 1}/{STEPS.length}, phút {st.t}</span><b key={i} aria-live="polite">{st.title}</b></div>
+        <button className="icon-btn" aria-label="Thu gọn lời dẫn" aria-expanded={!mini} onClick={() => setMini(!mini)}>{mini ? <Plus /> : <Minus />}</button>
+        <button className="icon-btn" onClick={onClose} aria-label="Đóng"><X /></button>
       </div>
-      {warn && <div className="error-inline">{warn}</div>}
-      {!mini && <ul key={i}>{st.say.map((x, k) => <li key={k}>{x}</li>)}</ul>}
+      {warn && <div className="error-inline" role="alert">{warn}</div>}
+      {!mini && <ul key={i}>{st.say.map((x, k) => <li key={k} style={late(k, 110)}>{x}</li>)}</ul>}
       <div className="demo-clock" aria-hidden="true"><div ref={progress} /></div>
       <div className="demo-nav">
-        <button className="btn small autoplay" disabled={!presets || !!warn} onClick={() => {
+        <button className="cta small autoplay" disabled={!presets || !!warn} onClick={() => {
           if (last) setI(0)
           if (!playing) setMini(true)
           setPlaying(!playing)
-        }} title="Xem nhanh · 9 giây mỗi bước" aria-label={label}>
+        }} title="Xem nhanh, 9 giây mỗi bước" aria-label={label}>
           {playing ? <Pause /> : last ? <RotateCcw /> : <Play />}<span>{label}</span>
         </button>
-        <button className="btn small" disabled={i === 0} onClick={() => go(i - 1)}>← Trước</button>
         <div className="dots">{STEPS.map((_, k) => <button aria-current={k === i ? 'step' : undefined} aria-label={`Bước ${k + 1}`} key={k} className={k === i ? 'on' : ''} onClick={() => go(k)} />)}</div>
-        <button className="btn small primary" disabled={i === STEPS.length - 1} onClick={() => go(i + 1)}>Tiếp →</button>
+        <button className="icon-btn" aria-label="Bước trước" disabled={i === 0} onClick={() => go(i - 1)}><ChevronLeft /></button>
+        <button className="icon-btn" aria-label="Bước tiếp theo" disabled={last} onClick={() => go(i + 1)}><ChevronRight /></button>
       </div>
     </div>
   )
