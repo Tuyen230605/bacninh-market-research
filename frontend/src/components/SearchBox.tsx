@@ -4,6 +4,9 @@ import { api, isAbort } from '../api/client'
 import type { SearchItem } from '../api/types'
 import { useApp } from '../store/app'
 import { useData } from '../store/data'
+import { CompanyIcon, PlaceIcon, WardsIcon } from './LayerIcon'
+
+const KIND = { ward: { Icon: WardsIcon, name: 'Địa bàn' }, poi: { Icon: PlaceIcon, name: 'Điểm quan tâm' }, site: { Icon: CompanyIcon, name: 'Công ty' } }
 
 export default function SearchBox({ onChoose }: { onChoose?: () => void }) {
   const [q, setQ] = useState('')
@@ -59,7 +62,7 @@ export default function SearchBox({ onChoose }: { onChoose?: () => void }) {
       <input ref={input} maxLength={80} role="combobox" aria-expanded={open && !!items} aria-controls="results" aria-autocomplete="list"
         aria-activedescendant={open && items?.length ? 'result-' + active : undefined}
         value={q}
-        placeholder="Tìm xã/phường, POI, doanh nghiệp…"
+        placeholder="Tìm địa bàn, điểm, công ty"
         aria-label="Tìm kiếm"
         onChange={(e) => { setItems(null); setError(false); setQ(e.target.value); setOpen(true) }}
         onFocus={() => setOpen(true)}
@@ -77,13 +80,16 @@ export default function SearchBox({ onChoose }: { onChoose?: () => void }) {
       {open && items && (
         <ul id="results" className="search-list" role="listbox">
           {items.length === 0 && <li className="empty">Không tìm thấy kết quả cho “{q}”</li>}
-          {items.map((it, i) => (
-            <li id={'result-' + i} key={it.kind + it.id} role="option" aria-selected={i === active} className={i === active ? 'active' : ''} onMouseDown={(e) => e.preventDefault()} onClick={() => choose(it)}>
-              <span className={`kind k-${it.kind}`}>{it.kind === 'ward' ? 'Xã/P' : it.kind === 'poi' ? 'POI' : 'DN'}</span>
-              <span className="lbl">{it.label}</span>
-              <span className="sub">{it.subtitle}</span>
-            </li>
-          ))}
+          {items.map((it, i) => {
+            const { Icon, name } = KIND[it.kind]
+            return (
+              <li id={'result-' + i} key={it.kind + it.id} role="option" aria-selected={i === active} className={i === active ? 'active' : ''} onMouseDown={(e) => e.preventDefault()} onPointerMove={() => setActive(i)} onClick={() => choose(it)}>
+                <span className={`kind k-${it.kind}`} title={name}><Icon size={18} aria-hidden="true" /><span className="sr">{name}</span></span>
+                <span className="lbl">{it.label}</span>
+                <span className="sub">{it.subtitle}</span>
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>
