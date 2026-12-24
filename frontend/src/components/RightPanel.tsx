@@ -1,15 +1,14 @@
-import { useIndicator } from '../lib/useIndicator'
-import { ChartNoAxesCombined, Download, GitCompareArrows, LayoutDashboard, ScanSearch } from 'lucide-react'
+import { Download } from 'lucide-react'
 import CompareTab from '../features/compare/CompareTab'
 import RadiusTab from '../features/analysis/RadiusTab'
 import OpportunityTab from '../features/opportunity/OpportunityTab'
 import OverviewTab from '../features/overview/OverviewTab'
 import { api } from '../api/client'
+import { useIndicator } from '../lib/useIndicator'
 import { useApp, type Tab } from '../store/app'
 import { useData } from '../store/data'
 import { pngExport } from '../map/export'
 
-const icons = { overview: LayoutDashboard, compare: GitCompareArrows, radius: ScanSearch, opportunity: ChartNoAxesCombined }
 const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Tổng quan' },
   { id: 'compare', label: 'So sánh' },
@@ -36,12 +35,10 @@ export default function RightPanel({ onDashboard }: { onDashboard: () => void })
   }
   return (
     <section className="panel" aria-label="Phân tích">
-      <nav className="tabs" role="tablist" ref={group}>
+      <nav className="pill tabs" role="tablist" ref={group}>
         <span className="indicator" aria-hidden="true" />
-        {TABS.map((t, i) => {
-          const Icon = icons[t.id]
-          return (
-          <button key={t.id} role="tab" id={t.id} aria-controls="analysis-content" tabIndex={app.activeTab === t.id ? 0 : -1}
+        {TABS.map((t, i) => (
+          <button key={t.id} role="tab" id={t.id} aria-controls="analysis-content" tabIndex={index === i ? 0 : -1} aria-selected={index === i}
             onKeyDown={(e) => {
               if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return
               e.preventDefault()
@@ -49,21 +46,20 @@ export default function RightPanel({ onDashboard }: { onDashboard: () => void })
               app.set({ activeTab: next.id, pickSlot: null })
               document.getElementById(next.id)?.focus()
             }}
-            aria-selected={app.activeTab === t.id} className={app.activeTab === t.id ? 'on' : ''} onClick={() => app.set({ activeTab: t.id, pickSlot: null })}> <Icon size={18} />{t.label}</button>
-        )})}
+            onClick={() => app.set({ activeTab: t.id, pickSlot: null })}>{t.label}</button>
+        ))}
       </nav>
       <div className="panel-scroll" role="tabpanel" id="analysis-content" aria-labelledby={app.activeTab} key={app.activeTab}>
         {app.activeTab === 'overview' && <OverviewTab onDashboard={onDashboard} />}
         {app.activeTab === 'compare' && <CompareTab />}
         {app.activeTab === 'radius' && <RadiusTab />}
         {app.activeTab === 'opportunity' && <OpportunityTab />}
-      </div>
-      <div className="panel-foot">
-        <Download size={15} aria-label="Xuất dữ liệu vùng và bản đồ"/>
-        <button className="btn small" onClick={() => exportCsv('wards')}>CSV chỉ số vùng</button>
-        <button className="btn small" onClick={() => exportCsv('pois')}>CSV POI</button>
-        <button className="btn small" onClick={() => exportCsv('company_sites')}>CSV DN</button>
-        <button className="btn small" onClick={exportPng}>PNG bản đồ</button>
+        <div className="panel-foot" role="group" aria-label="Tải dữ liệu đang xem">
+          <button className="btn small" onClick={() => exportCsv('wards')}><Download aria-hidden="true" />CSV chỉ số vùng</button>
+          <button className="btn small" onClick={() => exportCsv('pois')}><Download aria-hidden="true" />CSV điểm</button>
+          <button className="btn small" onClick={() => exportCsv('company_sites')}><Download aria-hidden="true" />CSV công ty</button>
+          <button className="btn small" onClick={exportPng}><Download aria-hidden="true" />PNG bản đồ</button>
+        </div>
       </div>
     </section>
   )

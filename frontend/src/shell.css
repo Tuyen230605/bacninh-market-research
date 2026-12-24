@@ -1,0 +1,98 @@
+/* What the four screens share: header, navigation and the change from one screen to the next. */
+.topbar, .hdr { height: var(--bar); padding: 0 28px; z-index: 12; display: grid; align-items: center; gap: 28px; color: #10292e; view-transition-name: topbar; }
+.topbar { position: fixed; inset: 0 0 auto; grid-template-columns: auto auto 1fr; pointer-events: none; transition: color .7s; }
+.topbar > * { pointer-events: auto; }
+/* In the workspace search and tools stand between the navigation and the last two buttons. */
+.hdr { grid-area: hdr; position: relative; grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.top-brand { justify-self: start; display: flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 800; letter-spacing: -.4px; min-height: 48px; margin-left: -5px; border-radius: 17px; padding: 0 15px 0 5px; transition: background-color .5s, box-shadow .5s; }
+.top-brand:hover .brand-mark > :is(path, g) { animation: float-layers .9s var(--soft); } .brand-mark > path:nth-of-type(2) { animation-delay: .07s !important; } .brand-mark > g { animation-delay: .14s !important; }
+@keyframes float-layers { 40% { transform: translateY(-3.5px); } }
+/* Over the live map the name gets a plate of its own, like everything else up here. */
+.app[data-screen=tour]:not(:has(.tour.open)) .top-brand { background: #fffffff0; box-shadow: 0 2px 14px #0a343414; }
+.top-tools { justify-self: end; display: flex; gap: 4px; }
+.top-tools .btn, .hdr-tools .btn { min-height: 44px; border-radius: 13px; background: #fffffff0; color: #2f474d; box-shadow: 0 2px 10px #0a343414; }
+.top-tools .btn, .hdr-tools .btn:not(.wide) { width: 44px; padding: 0; }
+:is(.top-tools, .hdr-tools) .btn:hover:not(:disabled) { background: #e3efec; }
+.top-tools .motion-toggle { color: #566b70; }
+.top-tools .motion-toggle[aria-pressed=true] { color: #006e62; background: #e3f7f1; }
+.motion-toggle span { display: flex; align-items: center; gap: 2px; height: 18px; }
+.motion-toggle i { width: 2px; background: currentColor; border-radius: 3px; height: 5px; }
+.motion-toggle[aria-pressed=true] i { height: 17px; animation: equalize .85s ease-in-out alternate infinite; }
+.motion-toggle i:nth-child(2) { animation-delay: -.4s; } .motion-toggle i:nth-child(3) { animation-delay: -.8s; } .motion-toggle i:nth-child(4) { animation-delay: -.55s; } .motion-toggle i:last-child { animation-delay: -.2s; }
+@keyframes equalize { from { transform: scaleY(.27); } }
+
+.hdr-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.hdr-tools .cta.small { min-height: 44px; flex: none; }
+.hdr-tools .btn { flex: none; } .hdr-tools .reset:hover svg { transform: rotate(-150deg); }
+.dashboard-mode .dashboard-toggle, .dashboard-mode .dashboard-toggle:hover:not(:disabled) { background: var(--ink); color: white; }
+.side-toggle { display: none !important; }
+
+/* :where keeps these below the rules of each place that has a pill. */
+:where(.pill) { position: relative; display: flex; padding: 4px; border-radius: 99px; background: #e9f1ef; font-family: 'Manrope Variable', sans-serif; }
+:where(.pill) :is(a, button) { position: relative; display: flex; align-items: center; min-height: 40px !important; padding: 0 17px; border-radius: 99px; color: #2f474d; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: color .25s, transform .16s; }
+.pill :is(a, button):hover { color: #006e62; }
+.pill :is(a, button):active { transform: scale(.95); }
+.pill :is([aria-current=page], [aria-pressed=true], [aria-selected=true]), .pill :is([aria-current=page], [aria-pressed=true], [aria-selected=true]):hover { color: white; }
+@media (pointer: coarse), (max-width: 759px) { .pill :is(a, button) { min-height: 44px !important; } }
+:where(.pill) .indicator { position: absolute; left: 0; top: 4px; bottom: 4px; width: var(--width); border-radius: 99px; background: #006e62; pointer-events: none; transform: translateX(var(--left)); transition: width .45s var(--soft), transform .55s cubic-bezier(.2,.82,.2,1.08); }
+.screen-nav, .themes { background: #fffffff0; box-shadow: 0 2px 14px #0a343414; }
+.screen-nav .indicator { view-transition-name: nav-pill; }
+/* The words are lifted out with the pill, or it would cover them while it slides. */
+.screen-nav a { view-transition-class: nav-word; }
+.screen-nav a:nth-of-type(1) { view-transition-name: nav-1; } .screen-nav a:nth-of-type(2) { view-transition-name: nav-2; } .screen-nav a:nth-of-type(3) { view-transition-name: nav-3; } .screen-nav a:nth-of-type(4) { view-transition-name: nav-4; }
+/* Over the dark opening scene the header is light. */
+.app:has(.tour.open) .topbar { --ring: #f2b632; color: white; }
+.app:has(.tour.open) .screen-nav { background: #ffffff1f; box-shadow: none; }
+.app:has(.tour.open) .screen-nav a:not([aria-current=page]) { color: #e6f1ef; }
+.app:has(.tour.open) .screen-nav a:not([aria-current=page]):hover { color: white; }
+.app:has(.tour.open) .top-tools .btn { background: #ffffff1f; color: white; box-shadow: none; }
+
+/* On the presentation screens the map fills the window and its workspace controls are put away. */
+.app:not([data-screen=work]) .center { position: fixed; inset: 0; margin: 0; border-radius: 0; background: #e4ebe9; }
+.app:not([data-screen=work]) .center :is(.layout-tools, .legend, .map-notice, .map-hint) { display: none; }
+.app:not([data-screen=work]) .center :is(.maplibregl-ctrl-top-right, .mapboxgl-ctrl-top-right) { display: none; }
+.app:is([data-screen=review], [data-screen=chance]) .center { visibility: hidden; }
+.app[data-screen=tour] .provider-badge { top: auto; bottom: 4px; left: 40px; box-shadow: none; padding: 1px 9px; border-radius: 99px; }
+/* The credits of the map stay readable below the rail. */
+.app[data-screen=tour] .center :is(.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib) { margin: 0 28px 3px 0; }
+
+/* From the tour to the workspace the map itself shrinks into its place, and back. */
+.app:is([data-screen=tour], [data-screen=work]) .center { view-transition-name: map; }
+.tour { view-transition-name: tour; }
+::view-transition-old(root) { animation: screen-out .28s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: screen-in .5s .08s cubic-bezier(.2,.7,.2,1) both; }
+::view-transition-group(topbar) { animation-duration: .45s; }
+::view-transition-group(nav-pill) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2,.82,.2,1.08); }
+::view-transition-group(map) { animation-duration: .62s; animation-timing-function: cubic-bezier(.3,.05,.15,1); }
+::view-transition-old(map), ::view-transition-new(map) { height: 100%; object-fit: cover; }
+/* A word turns white when the pill gets there. */
+::view-transition-old(*.nav-word), ::view-transition-new(*.nav-word) { animation-duration: .2s; animation-delay: .1s; animation-fill-mode: both; }
+::view-transition-old(tour) { animation-duration: .24s; }
+@keyframes screen-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes screen-in { from { opacity: 0; transform: translateY(22px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+@media (max-width: 1420px) { .hdr-tools .cta.small { width: 44px; padding: 0; justify-content: center; } .hdr-tools .cta.small span { display: none; } }
+@media (max-width: 1300px) { .hdr-tools .wide { width: 44px; padding: 0; } .hdr-tools .wide span { display: none; } }
+@media (max-width: 1240px) { .topbar, .hdr { gap: 20px; } }
+@media (max-width: 1149px) {
+  .top-brand span { display: none; } .top-brand { padding: 0 5px; }
+  .screen-nav a { font-size: 14px; padding: 0 13px; }
+  .side-toggle { display: inline-flex !important; } .dashboard-mode .side-toggle { display: none !important; }
+}
+@media (max-width: 900px) { .topbar, .hdr { gap: 10px; } .screen-nav a { font-size: 13px; padding: 0 10px; } }
+@media (max-width: 860px) {
+  .hdr { height: var(--head); padding: 0 14px; grid-template: "brand nav tools" var(--bar) "more more more" 52px / auto auto 1fr; gap: 0 10px; }
+  .hdr .top-brand { grid-area: brand; } .hdr .screen-nav { grid-area: nav; } .hdr .top-tools { grid-area: tools; }
+  .hdr-tools { grid-area: more; align-self: start; } .search { max-width: none; }
+}
+@media (max-width: 759px) {
+  .topbar { padding: 0 10px; gap: 5px; grid-template-columns: auto 1fr auto; } .hdr { padding: 0 10px; grid-template-columns: auto 1fr auto; column-gap: 5px; }
+  .top-brand { padding: 0 5px; margin: 0; } .top-brand svg { width: 34px; height: 34px; }
+  .screen-nav { justify-self: center; } .screen-nav a { padding: 0 9px; }
+  .top-tools .btn:last-child { display: none; }
+  .app[data-screen=tour] .provider-badge { bottom: 3px; left: 10px; font-size: 9px; }
+  .app[data-screen=tour] .center :is(.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib) { font-size: 9px; margin: 0 10px 1px 0; max-width: calc(100vw - 150px); }
+}
+@media (max-width: 430px) { .top-brand { display: none; } .hdr { grid-template-columns: 0 1fr auto; column-gap: 0; } .screen-nav { justify-self: start; } .screen-nav a { padding: 0 8px; } }
+@media (max-width: 374px) { .screen-nav a { padding: 0 6px; } }
