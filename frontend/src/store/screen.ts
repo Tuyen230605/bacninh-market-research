@@ -5,9 +5,10 @@ import { useMotion } from './motion'
 
 export type Screen = 'tour' | 'review' | 'chance' | 'work'
 export const SCREENS: { id: Screen; label: string; hash: string }[] = [
+  { id: 'tour', label: 'Hành trình', hash: '#/' },
   { id: 'work', label: 'Phân tích', hash: '#/phan-tich' },
 ]
-const read = (): Screen => SCREENS.find((s) => s.hash === location.hash)?.id ?? 'work'
+const read = (): Screen => SCREENS.find((s) => s.hash === location.hash)?.id ?? 'tour'
 
 /** Which screen is open, and the one map that all screens share. */
 export const useScreen = create<{ screen: Screen; map: MapAdapter | null; home: number }>(() => ({ screen: read(), map: null, home: 0 }))
@@ -31,8 +32,8 @@ export function openScreen(screen: Screen) {
   if (location.hash === hash || (!location.hash && screen === 'tour')) change(screen)
   else location.hash = hash
 }
-/** The logo leads to the first screen, wherever the visitor is. */
+/** The logo leads to the opening scene, wherever the visitor is. */
 export function goHome() {
   useScreen.setState({ home: useScreen.getState().home + 1 })
-  openScreen('work')
+  openScreen('tour')
 }
