@@ -1,26 +1,33 @@
+import { Crosshair, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api, isAbort } from '../../api/client'
 import type { RadiusResult } from '../../api/types'
-import Chart from '../../components/Chart'
-import { AXIS } from '../../lib/chart'
+import { CompanyIcon } from '../../components/LayerIcon'
+import Versus, { type Duel } from '../../components/Versus'
 import { fmt, fmtKm } from '../../lib/format'
 import { POI_LABEL } from '../../lib/labels'
 import { surveyView, usePresets } from '../../lib/presets'
+import { useIndicator } from '../../lib/useIndicator'
+import type { Category } from '../../stage/sprites'
 import { useApp } from '../../store/app'
 import { useData, wardName } from '../../store/data'
+import { CategoryIcon } from '../tour/icons'
 
 const RADII = [500, 1000, 2000, 5000]
-const SLOT_COLOR = { A: '#1c7ed6', B: '#c2255c' } as const
+const SLOTS = ['A', 'B'] as const
+type Slot = (typeof SLOTS)[number]
+const reachOf = (m: number) => (m >= 1000 ? `${m / 1000} km` : `${m} m`)
 
 export default function RadiusTab() {
   const app = useApp()
   const presets = usePresets()
-  const [res, setRes] = useState<{ A: RadiusResult | null; B: RadiusResult | null }>({ A: null, B: null })
-  const [err, setErr] = useState<{ A?: string; B?: string }>({})
-  const [listSlot, setListSlot] = useState<'A' | 'B'>('A')
+  const [res, setRes] = useState<Record<Slot, RadiusResult | null>>({ A: null, B: null })
+  const [err, setErr] = useState<Partial<Record<Slot, string>>>({})
+  const [listSlot, setListSlot] = useState<Slot>('A')
+  const reach = useIndicator<HTMLDivElement>(RADII.indexOf(app.radiusM))
 
   // compute each slot when its centre / radius / filters change
-  const onResult = (slot: 'A' | 'B', r: RadiusResult | null, e?: string) => {
+  const onResult = (slot: Slot, r: RadiusResult | null, e?: string) => {
     setRes((p) => ({ ...p, [slot]: r }))
     setErr((x) => ({ ...x, [slot]: e }))
   }
@@ -33,112 +40,107 @@ export default function RadiusTab() {
     return () => window.removeEventListener('keydown', h)
   }, [])
 
-  const both = res.A && res.B
-  const metric = (r: RadiusResult | null) => {
-    if (!r) return null
-    const retail = r.by_category.find((x) => x.key === 'retail')?.count ?? 0
-    const pop = r.population_estimate?.value ?? null
-    return { retail, pop, perStore: pop && r.totals.convenience_like ? pop / r.totals.convenience_like : null }
-  }
-  const mA = metric(res.A), mB = metric(res.B)
-  const rows: { label: string; a: string; b: string; tip?: string }[] = [
-    { label: 'Xã/phường chứa tâm', a: res.A ? res.A.center_wards.map(wardName).join(', ') : '–', b: res.B ? res.B.center_wards.map(wardName).join(', ') : '–' },
-    { label: 'POI trong bán kính', a: fmt(res.A?.totals.poi), b: fmt(res.B?.totals.poi) },
-    { label: 'Cửa hàng mua sắm (cạnh tranh rộng)', a: fmt(mA?.retail), b: fmt(mB?.retail) },
-    { label: 'Tiện lợi/siêu thị/tạp hóa (cạnh tranh trực tiếp)', a: fmt(res.A?.totals.convenience_like), b: fmt(res.B?.totals.convenience_like) },
-    { label: 'Cơ sở DN thu thập (≥ street)', a: fmt(res.A?.totals.site), b: fmt(res.B?.totals.site), tip: 'Loại site precision area/unknown' },
-    { label: 'Khoảng cách tới đường chính', a: res.A?.nearest_main_road ? `${fmtKm(res.A.nearest_main_road.distance_m)}` : 'N/A', b: res.B?.nearest_main_road ? `${fmtKm(res.B.nearest_main_road.distance_m)}` : 'N/A' },
-    { label: 'Đường chính gần nhất', a: res.A?.nearest_main_road?.name ?? res.A?.nearest_main_road?.ref ?? (res.A ? '(không tên)' : '–'), b: res.B?.nearest_main_road?.name ?? res.B?.nearest_main_road?.ref ?? (res.B ? '(không tên)' : '–') },
+  const { A, B } = res
+  const people = (r: RadiusResult | null) => r?.population_estimate?.value ?? null
+  const perShop = (r: RadiusResult | null) => { const p = people(r); return p && r?.totals.convenience_like ? p / r.totals.convenience_like : null }
+  const road = (r: RadiusResult | null) => (r?.nearest_main_road ? fmtKm(r.nearest_main_road.distance_m) : r ? 'N/A' : '–')
+  const n = (key: string, label: string, of: (r: RadiusResult | null) => number | null | undefined, more?: 1 | -1, title?: string): Duel =>
+    ({ key, label, title, more, a: of(A) ?? null, b: of(B) ?? null, text: [A ? fmt(of(A)) : '–', B ? fmt(of(B)) : '–'] })
+  const rows: Duel[] = [
+    ...(app.includePopEstimate ? [
+      n('pop', 'Dân ước tính', people, 1, 'Chia dân của mỗi xã, phường theo phần diện tích nằm trong vòng'),
+      n('per', 'Dân trên một đối thủ', perShop, 1),
+    ] : []),
+    n('rival', 'Đối thủ trực tiếp', (r) => r?.totals.convenience_like, -1, 'Cửa hàng tiện lợi, siêu thị, tạp hóa'),
+    n('retail', 'Mọi cửa hàng', (r) => r && (r.by_category.find((x) => x.key === 'retail')?.count ?? 0), -1),
+    n('poi', 'POI trong bán kính', (r) => r?.totals.poi, 1, 'Mọi điểm quan tâm trong vòng'),
+    n('site', 'Công ty (mẫu)', (r) => r?.totals.site, 1, 'Không tính cơ sở chỉ biết tới cấp khu vực'),
+    { key: 'road', label: 'Khoảng cách tới đường chính', title: [A, B].map((r) => r?.nearest_main_road?.name ?? r?.nearest_main_road?.ref).filter(Boolean).join(', ') || undefined,
+      a: A?.nearest_main_road?.distance_m ?? null, b: B?.nearest_main_road?.distance_m ?? null, text: [road(A), road(B)], more: -1 },
   ]
-  if (app.includePopEstimate) {
-    rows.push({ label: 'Dân trong vòng (ƯỚC TÍNH)', a: fmt(mA?.pop), b: fmt(mB?.pop), tip: 'area-weighted, giả định phân bố đều' })
-    rows.push({ label: 'Dân ước tính / 1 cửa hàng tiện lợi', a: fmt(mA?.perStore), b: fmt(mB?.perStore) })
-  }
-  const cats = Array.from(new Set([...(res.A?.by_category ?? []), ...(res.B?.by_category ?? [])].map((x) => x.key)))
-  const list = res[listSlot] ?? res.A ?? res.B
+  const cats = Array.from(new Set([...(A?.by_category ?? []), ...(B?.by_category ?? [])].map((x) => x.key)))
+  const count = (r: RadiusResult | null, key: string) => (r ? r.by_category.find((x) => x.key === key)?.count ?? 0 : null)
+  const list = res[listSlot] ?? A ?? B
+  const verdict = A && B && radiusInsight(A, B)
+  const place = (s: Slot) => res[s]?.center_wards.map((c) => wardName(c)).join(', ') || null
+  const sample = presets && (() => {
+    app.set({ radiusCenters: { A: presets.radius.A, B: presets.radius.B }, pickSlot: null })
+    app.fly(surveyView(presets.radius.A, presets.radius.B, app.radiusM))
+  })
+  const none = !app.radiusCenters.A && !app.radiusCenters.B
 
   return (
     <div className="tab-body">
-      <div className="hint-box">Khảo sát vị trí theo <b>bán kính đường chim bay</b> (không phải vùng phục vụ theo mạng đường). Áp dụng nhóm POI và ngành cho cả hai vòng, kể cả khi vòng đi qua nhiều xã.</div>
-      {app.categories.length > 0 && !app.categories.includes('retail') && <div className="warn-line">Bộ lọc đang loại nhóm mua sắm. Số đối thủ trong bảng chỉ tính các nhóm đã chọn. <button className="link" onClick={() => app.set({ categories: [] })}>Xem mọi nhóm</button></div>}
-      <div className="slot-row">
-        {(['A', 'B'] as const).map((s) => (
-          <div key={s} className="slot" style={{ borderColor: SLOT_COLOR[s] }}>
-            <div className="slot-h" style={{ color: SLOT_COLOR[s] }}>Điểm {s}</div>
-            <div className="small">{app.radiusCenters[s] ? `${app.radiusCenters[s]![1].toFixed(5)}, ${app.radiusCenters[s]![0].toFixed(5)}` : 'Chưa chọn'}</div>
-            <div className="slot-btns">
-              <button className={`btn small ${app.pickSlot === s ? 'primary' : ''}`} onClick={() => app.set({ pickSlot: app.pickSlot === s ? null : s })}>{app.pickSlot === s ? 'Đang chọn… (Esc)' : 'Chọn trên bản đồ'}</button>
-              {app.radiusCenters[s] && <button className="btn small ghost" onClick={() => app.set({ radiusCenters: { ...app.radiusCenters, [s]: null } })}>Xóa</button>}
-            </div>
-            {err[s] && <div className="error-inline">{err[s]}</div>}
-          </div>
-        ))}
-      </div>
-      <div className="radius-ctl">
-        <span>Bán kính:</span>
-        {RADII.map((r) => <button key={r} className={`seg ${app.radiusM === r ? 'on' : ''}`} onClick={() => {
-          app.set({ radiusM: r })
-          const { A, B } = app.radiusCenters
-          if (A && B) app.fly(surveyView(A, B, r))
-        }}>{r >= 1000 ? `${r / 1000} km` : `${r} m`}</button>)}
-        {presets && <button className="btn small" onClick={() => {
-          app.set({ radiusCenters: { A: presets.radius.A, B: presets.radius.B }, pickSlot: null })
-          const { A, B } = presets.radius
-          app.fly(surveyView(A, B, app.radiusM))
-        }}>Ứng viên mẫu</button>}
-      </div>
-      <label className="check"><input type="checkbox" checked={app.includePopEstimate} onChange={(e) => app.set({ includePopEstimate: e.target.checked })} /> Ước tính dân trong bán kính <span className="badge warn">ƯỚC TÍNH</span></label>
-
-      {(res.A || res.B) && (
-        <div className="card">
-          <table className="tbl ab">
-            <thead><tr><th>Bán kính {app.radiusM >= 1000 ? `${app.radiusM / 1000} km` : `${app.radiusM} m`}</th><th style={{ color: SLOT_COLOR.A }}>A</th><th style={{ color: SLOT_COLOR.B }}>B</th></tr></thead>
-            <tbody>{rows.map((r) => <tr key={r.label}><td title={r.tip}>{r.label}</td><td>{r.a}</td><td>{r.b}</td></tr>)}</tbody>
-          </table>
-          {(res.A?.crosses_boundary || res.B?.crosses_boundary) && <div className="warn-line">⚠ Vòng tròn vượt ranh giới thành phố – dữ liệu chỉ tính phần trong Bắc Ninh.</div>}
-          {app.includePopEstimate && <div className="warn-line">Dân trong vòng = Σ (dân xã × tỷ lệ diện tích giao), giả định dân phân bố đều – chỉ là ước tính định hướng.</div>}
-          {both && <div className="insight">{radiusInsight(res.A!, res.B!, mA!, mB!)}</div>}
+      <section className="card">
+        <div className="card-title">Hai điểm, một bán kính</div>
+        <div className="slot-row">
+          {SLOTS.map((s) => {
+            const at = app.radiusCenters[s]
+            const picking = app.pickSlot === s
+            return (
+              <div key={s} className={'slot' + (picking ? ' picking' : '')}>
+                <b className="slot-key" aria-hidden="true">{s}</b>
+                <div><strong>{place(s) ?? (at ? 'Đang tính…' : `Điểm ${s}`)}</strong><span>{at ? `${at[1].toFixed(4)}, ${at[0].toFixed(4)}` : 'chưa chọn'}</span></div>
+                {at && <button className="icon-btn" aria-label={`Bỏ điểm ${s}`} onClick={() => app.set({ radiusCenters: { ...app.radiusCenters, [s]: null } })}><X /></button>}
+                <button className={'btn' + (picking ? ' on' : '')} aria-label={`Chọn điểm ${s} trên bản đồ`} aria-pressed={picking} onClick={() => app.set({ pickSlot: picking ? null : s })}><Crosshair />{picking ? 'Bấm vào bản đồ' : 'Chọn trên bản đồ'}</button>
+                {err[s] && <p className="error-inline" role="alert">{err[s]}</p>}
+              </div>
+            )
+          })}
         </div>
+        {none && sample && <button className="cta small wide" onClick={sample}>Ứng viên mẫu</button>}
+        <div className="radius-ctl">
+          <div className="pill mini" role="group" aria-label="Bán kính" ref={reach}>
+            <span className="indicator" aria-hidden="true" />
+            {RADII.map((r) => <button key={r} className="seg" aria-pressed={app.radiusM === r} onClick={() => {
+              app.set({ radiusM: r })
+              const c = app.radiusCenters
+              if (c.A && c.B) app.fly(surveyView(c.A, c.B, r))
+            }}>{reachOf(r)}</button>)}
+          </div>
+          {!none && sample && <button className="btn" onClick={sample}>Ứng viên mẫu</button>}
+        </div>
+        <label className="check"><input type="checkbox" role="switch" checked={app.includePopEstimate} onChange={(e) => app.set({ includePopEstimate: e.target.checked })} />Ước tính số dân trong vòng</label>
+        {app.categories.length > 0 && !app.categories.includes('retail') && <p className="warn-line">Bộ lọc đang bỏ nhóm mua sắm nên không đếm đủ đối thủ. <button className="link" onClick={() => app.set({ categories: [] })}>Xem mọi nhóm</button></p>}
+      </section>
+
+      {(A || B) && (
+        <section className="card">
+          <Versus className="ab" head={[`Trong ${reachOf(app.radiusM)}`, `A${place('A') ? ': ' + place('A') : ''}`, `B${place('B') ? ': ' + place('B') : ''}`]} rows={rows} />
+          {verdict && <p className="verdict-line">{verdict}</p>}
+          {(A?.crosses_boundary || B?.crosses_boundary) && <p className="warn-line">Vòng tròn đi qua ranh giới. Số liệu chỉ tính phần trong Bắc Ninh.</p>}
+        </section>
       )}
 
       {cats.length > 0 && (
-        <div className="card">
-          <div className="card-title">POI theo nhóm trong bán kính</div>
-          <Chart height={200} option={{
-            legend: { top: 0, textStyle: { fontSize: 10 } },
-            grid: { left: 6, right: 8, top: 26, bottom: 4, containLabel: true },
-            xAxis: { type: 'category', data: cats.map((c) => POI_LABEL[c] ?? c), ...AXIS, axisLabel: { fontSize: 9, interval: 0, rotate: 20 } },
-            yAxis: { type: 'value', ...AXIS },
-            tooltip: { trigger: 'axis' },
-            series: (['A', 'B'] as const).filter((s) => res[s]).map((s) => ({ name: `Điểm ${s}`, type: 'bar', barMaxWidth: 22, itemStyle: { color: SLOT_COLOR[s] },
-              data: cats.map((c) => res[s]!.by_category.find((x) => x.key === c)?.count ?? 0) })),
-          }} />
-        </div>
+        <section className="card">
+          <div className="card-title">Điểm quan tâm theo nhóm</div>
+          <Versus className="halves" head={['Nhóm', 'A', 'B']} rows={cats.map((c) => ({ key: c, label: POI_LABEL[c] ?? c, a: count(A, c), b: count(B, c), text: [A ? fmt(count(A, c)) : '–', B ? fmt(count(B, c)) : '–'] }))} />
+        </section>
       )}
 
       {list && (
-        <div className="card">
-          <div className="card-title">Danh sách gần nhất
-            <span className="seg-group">{(['A', 'B'] as const).filter((s) => res[s]).map((s) => <button key={s} className={`seg ${list === res[s] ? 'on' : ''}`} onClick={() => setListSlot(s)}>{s}</button>)}</span>
-            <span className="muted small">{fmt(Math.min(60, list.items.length))}/{fmt(list.items_total)}</span>
+        <section className="card">
+          <div className="card-title">Gần nhất
+            <span className="pill mini plain" role="group" aria-label="Danh sách của điểm">{SLOTS.filter((s) => res[s]).map((s) => <button key={s} aria-pressed={list === res[s]} onClick={() => setListSlot(s)}>{s}</button>)}</span>
           </div>
-          <div className="list">
+          <div className="list" role="group" aria-label={`${Math.min(60, list.items.length)} trong ${list.items_total} điểm gần nhất`}>
             {list.items.slice(0, 60).map((it) => (
               <button key={it.kind + it.id} className="list-row" onClick={() => app.set({ selectedFeature: { layer: it.kind, id: it.id }, pickSlot: null })}>
-                <span className={`kind k-${it.kind === 'poi' ? 'poi' : 'site'}`}>{it.kind === 'poi' ? POI_LABEL[it.type] ?? it.type : 'DN'}</span>
-                <span className="lbl">{it.name ?? <i className="muted">(chưa có tên)</i>}<span className="muted small"> · {it.subtype}</span></span>
+                <span className={`kind k-${it.kind}`} title={it.kind === 'poi' ? POI_LABEL[it.type] ?? it.type : 'Công ty'}>{it.kind === 'poi' ? <CategoryIcon cat={it.type as Category} size={17} /> : <CompanyIcon size={17} />}</span>
+                <span className="lbl">{it.name ?? <i>Chưa có tên</i>}</span>
                 <span className="dist">{fmtKm(it.distance_m)}</span>
               </button>
             ))}
           </div>
-        </div>
+        </section>
       )}
-      <div className="foot-note">Đo geodesic WGS84; chỉ tính điểm có tọa độ hợp lệ; site precision area/unknown bị loại khỏi phân tích khoảng cách.</div>
+      <p className="foot-note">Vòng tròn tính theo đường chim bay, không phải thời gian đi. Số dân trong vòng giả định dân ở đều khắp mỗi xã, phường.</p>
     </div>
   )
 }
 
-function useRadiusSlot(slot: 'A' | 'B', onResult: (slot: 'A' | 'B', r: RadiusResult | null, e?: string) => void) {
+function useRadiusSlot(slot: Slot, onResult: (slot: Slot, r: RadiusResult | null, e?: string) => void) {
   const meta = useData((s) => s.meta)
   const center = useApp((s) => s.radiusCenters[slot])
   const { radiusM, categories, sectors, includePopEstimate } = useApp()
@@ -158,13 +160,14 @@ function useRadiusSlot(slot: 'A' | 'B', onResult: (slot: 'A' | 'B', r: RadiusRes
   }, [meta, center?.join(), radiusM, categories.join(), sectors.join(), includePopEstimate])
 }
 
-function radiusInsight(A: RadiusResult, B: RadiusResult, mA: { retail: number; pop: number | null }, mB: { retail: number; pop: number | null }): string {
-  const parts: string[] = []
-  const ca = A.totals.convenience_like, cb = B.totals.convenience_like
-  if (ca !== cb) parts.push(`${ca < cb ? 'A' : 'B'} ít đối thủ trực tiếp hơn (${Math.min(ca, cb)} so với ${Math.max(ca, cb)})`)
-  const da = A.nearest_main_road?.distance_m, db = B.nearest_main_road?.distance_m
-  if (da !== undefined && db !== undefined) parts.push(`${da < db ? 'A' : 'B'} gần đường chính hơn (${fmtKm(Math.min(da, db))})`)
-  if (A.totals.site !== B.totals.site) parts.push(`${A.totals.site > B.totals.site ? 'A' : 'B'} có nhiều cơ sở DN quanh hơn (khách công nhân/văn phòng)`)
-  if (mA.pop && mB.pop) parts.push(`${mA.pop > mB.pop ? 'A' : 'B'} có dân ước tính lớn hơn`)
-  return '💡 ' + (parts.length ? parts.join('; ') + '.' : 'Hai vị trí tương đương theo các chỉ báo hiện có.') + ' Cần khảo sát thực địa (mặt tiền, lưu lượng, giá thuê) trước khi quyết định.'
+/** What each point is better at, in one or two short sentences. */
+function radiusInsight(A: RadiusResult, B: RadiusResult): string {
+  const good: Record<Slot, string[]> = { A: [], B: [] }
+  const say = (a: number | undefined, b: number | undefined, more: 1 | -1, what: string) => { if (a !== undefined && b !== undefined && a !== b) good[(a > b ? 1 : -1) * more > 0 ? 'A' : 'B'].push(what) }
+  say(A.population_estimate?.value, B.population_estimate?.value, 1, 'đông dân hơn')
+  say(A.totals.convenience_like, B.totals.convenience_like, -1, 'ít đối thủ hơn')
+  say(A.totals.site, B.totals.site, 1, 'nhiều công ty hơn')
+  say(A.nearest_main_road?.distance_m, B.nearest_main_road?.distance_m, -1, 'gần đường chính hơn')
+  const parts = SLOTS.filter((s) => good[s].length).map((s) => `${s} ${good[s].join(', ')}.`)
+  return parts.length ? parts.join(' ') : 'Hai điểm ngang nhau ở các chỉ số này.'
 }
