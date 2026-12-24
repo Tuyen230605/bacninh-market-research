@@ -1,0 +1,73 @@
+/* Reading screens: "Mạnh, yếu" and "Cơ hội". */
+.page {
+  position: fixed; inset: 72px 0 0; z-index: 4; overflow: hidden auto; background: #eef3f1; color: #10292e; font-size: 15px; line-height: 1.45; scrollbar-gutter: stable;
+}
+.page:focus { outline: none; }
+/* What scrolls up fades out below the header instead of being cut by it. */
+.page::before { content: ''; position: sticky; top: 0; z-index: 6; display: block; height: 26px; margin-bottom: -26px; background: linear-gradient(#eef3f1, #eef3f100); pointer-events: none; }
+.app:is([data-screen=review], [data-screen=chance]) .topbar { background: #eef3f1; }
+.page-in { max-width: 1280px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 40px) 88px; display: flex; flex-direction: column; gap: 80px; }
+.page :is(h1, h2) { font-family: 'Phudu Variable', 'Manrope Variable', sans-serif; font-weight: 700; margin: 0; letter-spacing: -.3px; }
+.page h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.16; text-wrap: balance; }
+.page h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.16; }
+/* The display face has a hairline percent sign. */
+.page h1 small { font: 800 .74em 'Manrope Variable', sans-serif; letter-spacing: -.04em; padding-left: .05em; }
+.page h3 { font-size: 16px; font-weight: 800; }
+.page button { min-height: 44px; text-align: left; }
+.page .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.page .pill { background: white; max-width: 100%; }
+.page .pill .indicator { background: #10292e; }
+.page .cta { text-align: center; }
+.cta.dark { background: #10292e; color: white; align-self: flex-start; }
+.cta.dark:hover { color: #10292e; }
+.t-up { color: var(--teal); } .t-down { color: var(--rust); }
+
+.page-wait { height: 100%; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.page-wait i { width: 46px; height: 27px; background: #119689; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); animation: sheet-hop 1.1s ease-in-out infinite alternate; }
+.page-wait i:nth-child(2) { animation-delay: -.35s; background: #53bea9; }
+.page-wait i:nth-child(3) { animation-delay: -.7s; background: #9edfc9; }
+
+/* Blocks come in once. Without motion nothing is ever hidden. */
+.app[data-motion=on] .reveal { transition: opacity .7s var(--wait, 0s), transform .95s var(--soft) var(--wait, 0s); }
+.app[data-motion=on] .reveal:not(.in) { opacity: 0; transform: translateY(36px); }
+
+/* ---------- flat map ---------- */
+.wardmap { position: relative; width: 100%; min-width: 0; }
+.wardmap > svg { width: 100%; height: 100%; display: block; overflow: hidden; }
+/* Close up, the map runs out softly instead of being cut. */
+@property --fade { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.wardmap > svg { --fade: 0%; transition: --fade .9s; mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent) intersect, linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.wardmap.near > svg { --fade: 11%; }
+/* Whoever stands at the rim fades with the ground. The canvas starts 44px above the map. */
+.wardmap.near .living { mask: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent) intersect, linear-gradient(transparent 44px, #000 calc(44px + 11%), #000 89%, transparent); }
+.wm-camera { transform-origin: 0 0; transition: transform 1s var(--go); }
+.wardmap path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke: var(--edge, #eef3f1); stroke-width: 1.3; transition: fill .55s ease; }
+.wardmap path.can { cursor: pointer; }
+.wm-roads path { fill: none; stroke: #ffffffb3; stroke-width: .7; opacity: 0; transition: opacity .7s; }
+.wm-roads path.big { stroke: white; stroke-width: 1.5; }
+.wm-roads.on path { opacity: 1; }
+.wardmap .wm-shade { fill: #06262833; stroke: none; }
+.wardmap .wm-top { stroke: #10292e; stroke-width: 2.2; transform: translateY(var(--rise)); animation: wm-rise .28s var(--pop); }
+@keyframes wm-rise { from { transform: none; } }
+.living { position: absolute; left: 0; top: -44px; width: 100%; height: calc(100% + 44px); pointer-events: none; }
+.wm-tag { position: absolute; z-index: 2; translate: -50% calc(-100% - 16px); background: #10292e; color: white; border-radius: 12px; padding: 7px 13px 8px; pointer-events: none; white-space: nowrap; box-shadow: 0 8px 22px #0a343440; animation: tag-in .26s var(--pop); }
+.wm-tag.start { translate: -14% calc(-100% - 16px); } .wm-tag.end { translate: -86% calc(-100% - 16px); }
+.wm-tag b { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; }
+.wm-tag span { font-size: 13px; color: #c6d8d5; font-weight: 600; }
+@keyframes tag-in { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+.wm-name { position: absolute; z-index: 1; translate: -50% 0; font-size: 12.5px; line-height: 1.2; font-weight: 800; white-space: nowrap; padding: 3px 8px; border-radius: 8px; background: #10292eed; color: white; pointer-events: none; animation: tag-in .4s .75s var(--pop) backwards; }
+.wm-key { position: absolute; right: 0; bottom: 0; margin: 0; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: #2f474d; animation: tag-in .5s .3s backwards; }
+.wm-key svg { color: var(--teal); }
+.near .wm-key { right: auto; bottom: auto; left: 0; top: 0; padding: 3px 9px 3px 6px; border-radius: 9px; background: #eef3f1; z-index: 1; }
+
+@media (max-width: 759px) {
+  .page { inset: 60px 0 0; }
+  .page-in { padding-top: 14px; gap: 60px; }
+  .page .pill.measures { display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; width: 100%; }
+  .page .pill.measures button { justify-content: center; text-align: center; }
+  .page .pill.measures .indicator { display: none; }
+  .page .pill.measures [aria-pressed=true] { background: #10292e; }
+  :is(.shares, .inspect) .wardmap { margin-bottom: 26px; } :is(.shares, .inspect) .wm-key { bottom: -26px; }
+}
+@media (prefers-reduced-motion: reduce) { .page *, .page *::before { animation: none !important; transition: none !important; } }
+.app[data-motion=off] .page :is(*, *::before) { animation: none !important; transition: none !important; }
