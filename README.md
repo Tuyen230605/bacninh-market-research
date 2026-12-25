@@ -52,7 +52,7 @@ Nhãn trên bản đồ cho biết engine đang chạy: **“WeMap GL JS”** ho
 
 | Màn hình | Địa chỉ | Nội dung |
 |---|---|---|
-| **Hành trình** | `/` | Sáu lớp dữ liệu tách rời. Bấm một lớp để bay xuống bản đồ, đi qua bảy điểm dừng hoặc tự khám phá |
+| **Hành trình** | `/` | Sáu lớp dữ liệu tách rời. Mở bản đồ để chọn từng điểm dừng của tuyến Thị trường hoặc Di sản. Đổi điểm giữ nguyên góc nhìn bản đồ |
 | **Mạnh, yếu** | `/#/manh-yeu` | 45 phường giữ bao nhiêu phần đất, dân và công ty, ba nhóm Mạnh, Yếu, Còn thiếu, xếp hạng 99 địa bàn, độ tin cậy của từng lớp |
 | **Cơ hội** | `/#/co-hoi` | Kéo thanh trọng số để đổi thứ hạng 13 địa bàn, so Kinh Bắc với Phương Liễu trong 1 km và 2 km |
 | **Phân tích** | `/#/phan-tich` | Không gian làm việc đầy đủ: bật tắt lớp, bộ lọc, thứ hạng của từng địa bàn, so sánh, bán kính, dashboard, xuất CSV và PNG |

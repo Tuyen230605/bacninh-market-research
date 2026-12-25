@@ -1,0 +1,243 @@
+% Biên dịch tại thư mục này: latexmk -pdf bao-cao.tex
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{vietnam}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,array,float,titlesec,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Hệ thống WebGIS nghiên cứu thị trường bán lẻ tại thành phố Bắc Ninh},pdfsubject={Các hệ thống thương mại điện tử – INT3506E 1},pdfauthor={Lê Hoàng Việt, Đoàn Văn Tuyền, Phạm Tuấn Việt, Phan Nguyễn Khánh Nguyên, Lê Phương Thúy}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.32em}
+\renewcommand{\arraystretch}{1.2}
+\titleformat{\chapter}[display]{\normalfont\bfseries}{\large Chương \thechapter}{4pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titlespacing*{\section}{0pt}{2ex}{0.6ex}
+\setcounter{tocdepth}{1}
+\newcommand{\anh}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{figures/#1}\caption{#3}\end{figure}}
+\newcommand{\release}{\texttt{bn-2026-12-18}}
+\begin{document}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\hypersetup{pageanchor=false}
+\input{bia}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapter*{Tóm tắt}
+Đề tài xây dựng hệ thống thông tin địa lý trên web (WebGIS) để hỗ trợ nghiên cứu thị trường bán lẻ và dịch vụ tại thành phố Bắc Ninh. Hệ thống giúp người kinh doanh tìm hiểu khách hàng tiềm năng tập trung ở đâu, những loại hình kinh doanh nào đã hiện diện và các địa điểm dự kiến có thuận lợi cho việc mua hàng, giao hàng hoặc nhận hàng đã đặt trực tuyến hay không.
+
+Nhóm tích hợp dữ liệu địa giới, mạng đường, dân số, điểm quan tâm và cơ sở doanh nghiệp trên phạm vi 99 xã, phường. Trong 3.976 điểm quan tâm sau khi lọc trùng, nhóm ghi nhận 826 điểm mua sắm, 554 điểm ăn uống và 619 địa điểm giáo dục. Người dùng có thể lọc các nhóm này trên bản đồ, so sánh từ hai đến năm địa bàn và khảo sát khu vực quanh hai vị trí với cùng bán kính.
+
+Kết quả phân tích cho thấy 45 phường chiếm 28,7\% diện tích, tập trung 59,5\% dân số theo bảng quy mô năm 2025 và 205 trong số 246 cơ sở doanh nghiệp đủ điều kiện phân tích. Để đánh giá một địa điểm cụ thể, người dùng có thể đối chiếu sự phân bố này với các cơ sở cùng ngành và mạng đường xung quanh. Với bài toán bán lẻ, hệ thống còn cho phép điều chỉnh trọng số của từng tiêu chí và xem thứ hạng địa bàn thay đổi như thế nào.
+
+Dữ liệu điểm quan tâm có độ phủ khác nhau giữa các xã, phường. Vì vậy, kết quả phân tích giúp xác định những nơi cần khảo sát và thông tin cần bổ sung, như lượng khách theo giờ, giá thuê và tình trạng hoạt động của các cơ sở lân cận.
+\medskip
+
+\noindent\textbf{Từ khóa:} WebGIS, nghiên cứu thị trường, bán lẻ và dịch vụ, thương mại điện tử, phân tích không gian, Bắc Ninh.
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\chapter{Nghiên cứu thị trường theo địa bàn}
+\section{Bài toán kinh doanh}
+Một mặt bằng cạnh cổng trường có thể thu hút học sinh mua văn phòng phẩm vào giờ tan học. Nếu đường hẹp và thiếu chỗ dừng xe, chính mặt bằng ấy lại gây khó khăn cho khách đến nhận hàng đã đặt trực tuyến.
+
+Đề tài nghiên cứu cách sử dụng dữ liệu địa lý để lựa chọn địa bàn phù hợp với từng mô hình kinh doanh. Người dùng xác định nhóm khách hàng và loại hình dịch vụ, so sánh các xã, phường rồi khảo sát từng vị trí trên bản đồ.
+\section{Phạm vi nghiên cứu tại Bắc Ninh}
+Bắc Ninh sau hợp nhất với Bắc Giang có cả khu dân cư đô thị, khu công nghiệp và vùng thưa dân. Nhóm chọn mốc hành chính 20/09/2026 theo đặc tả \cite{dacta} để đối chiếu dữ liệu trên cùng danh mục 45 phường và 54 xã. Kỳ dân số và ngày trích xuất bản đồ được ghi riêng để người đọc có thể kiểm tra nguồn của từng chỉ tiêu.
+\section{Ứng dụng theo loại hình kinh doanh}
+\begin{table}[H]\centering\small
+\caption{Cách sử dụng bản đồ để chuẩn bị khảo sát thực địa}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.05cm}YY@{}}\toprule
+Loại hình & Dữ liệu cần đối chiếu & Câu hỏi tại hiện trường \\ \midrule
+Cửa hàng văn phòng phẩm & Đối chiếu vị trí trường học, điểm mua sắm và đường vào khu dân cư. & Trường nào có lối ra gần mặt bằng? Những cửa hàng nào bán cùng mặt hàng?\\
+Quán ăn & Xem các điểm ăn uống quanh văn phòng, nhà máy và khu dân cư. & Khách tập trung vào giờ nào? Các quán lân cận phục vụ nhóm khách nào?\\
+Điểm nhận hàng trực tuyến & So sánh mật độ dân, mạng đường và khoảng cách tới đường chính tại hai vị trí. & Xe giao hàng có thể dừng ở đâu? Khách đến lấy hàng có thuận tiện không?\\
+\bottomrule
+\end{tabularx}\end{table}
+Người dùng có thể lọc bảy nhóm điểm quan tâm và khảo sát trong bán kính từ 0,5 đến 5 km. Khi xếp hạng địa bàn bán lẻ, người dùng chọn nhóm cửa hàng để đánh giá cạnh tranh rồi điều chỉnh trọng số cho mật độ dân cư, mức cạnh tranh, mật độ đường và mật độ cơ sở doanh nghiệp.
+\chapter{Dữ liệu và phạm vi quan sát}
+\section{Sáu lớp dữ liệu và lớp công nghiệp bổ sung}
+Danh mục hành chính của bản phát hành có 45 phường và 54 xã, với mã đơn vị gồm năm chữ số. Mốc hành chính, kỳ dân số và ngày trích xuất bản đồ là ba mốc riêng. Ranh giới và đường lấy từ bản trích OpenStreetMap (OSM) ngày 16/12/2026. Dân số sử dụng bảng quy mô dự kiến năm 2025, được lưu kèm nguồn và loại số liệu \cite{danhmuc,danso,osm}.
+\begin{table}[H]\centering\small
+\caption{Quy mô và phạm vi sử dụng của từng lớp trong \release}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{4.15cm}Y@{}}\toprule
+Lớp & Quy mô & Cách sử dụng \\ \midrule
+Địa giới thành phố & 1 đường bao địa bàn & Cắt dữ liệu theo ranh và cảnh báo khi vòng khảo sát vượt ra ngoài.\\
+Xã, phường & 99 đa giác & Nối dữ liệu theo mã, tô màu theo chỉ tiêu và tra cứu tên lịch sử.\\
+Giao thông & 195.283 đoạn, 29.554,1 km & Đo mật độ mạng đường và khoảng cách từ điểm khảo sát tới đường chính.\\
+Điểm quan tâm (POI) & 4.069 bản ghi, 3.976 điểm sau lọc trùng & Bảy nhóm hoạt động. Có dữ liệu tại 80/99 đơn vị.\\
+Dân số & 99 bản ghi, 3.941.342 người & Tính mật độ cư trú và số điểm bán trên 10.000 dân.\\
+Cơ sở doanh nghiệp & 250 địa điểm, 246 đủ độ chính xác cho phân tích & Mẫu phân tích phủ 33 đơn vị, tương ứng 239 mã doanh nghiệp nội bộ.\\
+Khu/cụm công nghiệp & 38 đa giác có tên & Khoanh vùng hoạt động công nghiệp theo bản đồ OSM.\\ \bottomrule
+\end{tabularx}\end{table}
+\section{Ghép địa danh qua các mốc hành chính}
+Nhóm lập bảng 314 dòng ánh xạ địa danh cũ sang mã hiện hành dựa trên hồ sơ sắp xếp năm 2025. Danh mục của dự án ghi nhận 12 xã chuyển thành phường ở mốc tháng 9/2026. Các đơn vị này giữ mã trong bảng nối, nên có thể kế thừa số dân mà không phân bổ lại theo tên. Chẳng hạn, truy vấn “thị trấn Lim” dẫn đến phường Tiên Du. Khi ghép đa giác theo tên, nhóm loại tiền tố hành chính trước khi bỏ dấu để giữ nguyên phần tên riêng trong “Phương Liễu”. Cả 99 đa giác đều ghép được với danh mục \cite{hanhchinh,qa}.
+\clearpage
+\section{Quy tắc làm sạch và sai số nguồn}
+\textbf{Đếm điểm bán.} Hai POI cùng nhóm, trùng tên sau chuẩn hóa và cách nhau tối đa 30 m được đánh dấu nghi trùng. Nhóm giữ bản ghi để truy vết và bỏ 93 bản ghi khỏi phép đếm. Nhóm điểm bán mục tiêu được xác định qua nhãn OSM về bán lẻ tiện lợi và thiết yếu, gồm cả một số siêu thị, ki-ốt và cửa hàng tổng hợp. Vì vậy, “đối thủ” trong các bảng sau có nghĩa là điểm bán thỏa quy tắc phân loại. Cần đi thực địa để xác định cửa hàng nào thực sự có cùng phân khúc khách hàng.
+
+\textbf{Xác định cơ sở doanh nghiệp.} Mỗi cơ sở có mã địa điểm và có thể dùng chung mã doanh nghiệp với cơ sở khác. Khi thống kê số doanh nghiệp, hệ thống đếm mã phân biệt. Khi đo mức độ tập trung địa điểm, hệ thống đếm cơ sở. Bốn bản ghi chỉ định vị được ở cấp khu vực vẫn tra cứu được nhưng bị loại khỏi phép tính theo vị trí. Các mã nội bộ chưa được đối soát với mã số thuế.
+
+\textbf{Kiểm tra hình học.} Hồ sơ chất lượng ghi nhận 99/99 đa giác hợp lệ. Diện tích chồng lấn chiếm khoảng 0,0001\% diện tích thành phố. Với đoạn đường chạy trên ranh hai đơn vị, quy trình chỉ phân bổ một lần theo thứ tự mã. Tỷ số giữa tổng chiều dài phân về xã, phường và tổng chiều dài sau cắt bằng 1,0000 \cite{qa}.
+
+\begin{table}[H]\centering\small
+\caption{Các cơ sở diện tích và dân số trong hồ sơ dự án}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Nguồn đối chiếu & Diện tích (km$^2$) & Dân số (người) \\ \midrule
+Tổng bảng dự kiến cấp xã năm 2025 & 4.778,27 & 3.941.342 \\
+Quy mô hợp nhất theo hồ sơ đối chiếu & 4.718,60 & 3.619.433 \\
+Hình học địa giới OSM & 4.711,89 & --- \\ \bottomrule
+\end{tabularx}\end{table}
+Mật độ cấp xã trong báo cáo dùng dân số và diện tích từ cùng bảng dự kiến. Tổng bảng này cao hơn quy mô hợp nhất 321.909 người và 59,67 km$^2$. Hồ sơ dự án chưa xác định nguyên nhân chênh lệch và bảng dân số được trích qua nguồn thứ cấp. Bốn đơn vị Vân Sơn, Nam Dương, Kiên Lao và Chũ lệch trên 10\% giữa diện tích bảng và diện tích hình học. Cả bốn đều nằm ngoài tập chấm điểm \cite{danso,qa}. Khi đọc một ô có giá trị 0 POI, người dùng chỉ có thể kết luận rằng mẫu chưa ghi nhận điểm phù hợp.
+\chapter{Kiến trúc và chức năng hệ thống}
+\section{Từ dữ liệu nguồn đến bản đồ}
+Quy trình trích xuất, biến đổi và nạp dữ liệu (ETL) chạy trước khi người dùng truy cập. Mỗi bản phát hành có một mã phiên bản, danh mục nguồn, các tệp GeoJSON/CSV và tệp kê khai để kiểm tra tính toàn vẹn. Giao diện và các truy vấn phân tích cùng sử dụng một bản phát hành. Nhờ đó, số dân ở bảng so sánh và số dân dùng làm mẫu số cho chỉ số cạnh tranh có thể được đối chiếu trực tiếp.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+box/.style={draw=black!65,rounded corners=2pt,fill=black!3,align=center,text width=5.65cm,minimum height=1.5cm,font=\small},
+arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box] (source) {\textbf{Nguồn dữ liệu}\\Danh mục hành chính, bảng dân số, bản trích OSM};
+\node[box,right=12mm of source] (etl) {\textbf{ETL và kiểm tra chất lượng}\\Ghép mã, cắt hình học, đánh dấu trùng, xuất bản dữ liệu};
+\node[box,below=9mm of etl] (api) {\textbf{API phân tích}\\FastAPI đọc bản phát hành, lập chỉ mục và tính số liệu};
+\node[box,left=12mm of api] (ui) {\textbf{Trình duyệt}\\React hiển thị bản đồ, bảng so sánh và kết quả truy vấn};
+\draw[arr] (source)--(etl); \draw[arr] (etl)--(api); \draw[arr] (api)--(ui);
+\end{tikzpicture}
+\caption{Luồng từ dữ liệu ngoại tuyến đến kết quả trên trình duyệt}
+\end{figure}
+
+Khi khởi động, FastAPI nạp bản dữ liệu vào bộ nhớ, tổng hợp riêng từng lớp theo mã xã/phường và dựng chỉ mục không gian STRtree cho các truy vấn lân cận. Tổng hợp riêng tránh lỗi nhân số lượng khi một phường có nhiều đường, nhiều điểm bán và nhiều cơ sở. Thành phần phân tích dùng Shapely/GEOS và pyproj. Dự án có lược đồ PostgreSQL/PostGIS để mở rộng quy mô. Bản trình diễn hiện chạy các phép tính trong bộ nhớ \cite{kientruc}.
+\section{Truy vấn dữ liệu và hiển thị bản đồ}
+API trả thống kê theo bộ lọc và trả hình học theo phạm vi hiển thị. Riêng lớp đường có 195.283 đoạn nên trình duyệt chỉ yêu cầu phần giao với khung nhìn ở mức thu phóng đang dùng. Một truy vấn vượt giới hạn 25.000 đoạn yêu cầu thu hẹp khung nhìn. Phóng to làm hiện thêm đường địa phương và ngõ. Việc bật hoặc tắt một lớp chỉ đổi cách hiển thị. Các tổng số vẫn do máy chủ tính trên phạm vi thống kê đã chọn.
+
+Giao diện dùng React và TypeScript, quản lý trạng thái bằng Zustand và vẽ biểu đồ bằng ECharts. Thành phần \texttt{MapAdapter} nối các thao tác thêm lớp, chọn vùng, tô màu và mở thông tin với WeMap GL JS. Khi dịch vụ bản đồ nền không sẵn sàng, ứng dụng có thể dùng MapLibre và hiển thị trạng thái dự phòng. Người dùng có thể mở nguồn của đối tượng đang xem, lưu bảng CSV theo bản phát hành hoặc xuất ảnh bản đồ.
+\clearpage
+\section{Bốn màn hình phục vụ một lần khảo sát}
+Màn \emph{Hành trình} cho phép chọn một lớp ngay từ hình mở đầu hoặc đi qua bảy điểm dừng. Màn \emph{Mạnh, yếu} đối chiếu tỷ trọng đất, dân cư và cơ sở doanh nghiệp, giúp người dùng nhận ra chỉ số nào tập trung ở khu vực phường. Màn \emph{Cơ hội} cho phép đổi trọng số hoặc so hai điểm ứng viên. Màn \emph{Phân tích} dành cho thao tác chi tiết với bản đồ, bộ lọc, bảng chỉ số và chức năng xuất dữ liệu.
+\anh{mo-dau.png}{0.88}{Màn Hành trình giới thiệu các lớp dữ liệu của thành phố.}
+Trong một lần khảo sát, chuyên viên có thể bắt đầu bằng mật độ dân, mở phân bố điểm bán rồi chọn các phường muốn đối chiếu. Khi chuyển sang khảo sát bán kính, đơn vị quan sát đổi từ toàn bộ phường sang vùng xung quanh một tọa độ. Một cửa hàng ở phường bên cạnh vẫn được tính nếu nằm trong vòng. Sự khác biệt này đặc biệt quan trọng với mặt bằng ở gần ranh giới hành chính.
+
+Các ảnh giao diện trong báo cáo lấy từ bộ minh chứng của dự án ngày 24/12/2026 \cite{test}. Hình người trên bản đồ dân số biểu thị mức mật độ của địa bàn. Vị trí biểu tượng không cung cấp tọa độ cư trú và không tham gia vào phép phân bổ dân số.
+\chapter{Phương pháp phân tích thị trường}
+\section{So sánh địa bàn trên cùng mẫu số}
+Với địa bàn $i$, gọi $P_i$ là số dân trong bảng dự kiến, $A_i$ là diện tích (km$^2$), $T_i$ là số điểm bán mục tiêu, $L_i$ là tổng chiều dài đường (km) và $E_i$ là số cơ sở doanh nghiệp đủ độ chính xác. Bốn chỉ số lần lượt biểu diễn quy mô cầu theo diện tích, mức độ cạnh tranh, khả năng kết nối và hoạt động kinh tế:
+\[
+D_i=P_i/A_i,\quad C_i=10\,000\,T_i/P_i,\quad
+R_i=L_i/A_i,\quad B_i=E_i/A_i.
+\]
+Khi gộp nhiều địa bàn, mật độ dân bằng tổng số dân chia cho tổng diện tích của các địa bàn có đủ hai đại lượng. Quy tắc này cho phép các phường lớn và nhỏ đóng góp đúng theo diện tích. Nếu mẫu số thiếu hoặc bằng 0, hệ thống trả giá trị chưa xác định. Số dân trên mỗi điểm bán cũng chỉ có nghĩa khi ghi nhận được ít nhất một điểm bán.
+
+\section{Chỉ số cơ hội và kiểm tra độ nhạy}
+Bản phát hành cố định tập so sánh trước khi người dùng chọn bộ lọc. Địa bàn phải có dân số, diện tích và chiều dài đường dương, ít nhất 10 POI cùng ít nhất 2 POI thương mại trên 10.000 dân. Chỉ 13/99 địa bàn đáp ứng. Ngưỡng này hạn chế trường hợp địa bàn được xếp cao chỉ vì ít người lập bản đồ, nhưng cũng có thể ưu tiên khu vực đô thị. 86 địa bàn còn lại vẫn tra cứu được.
+
+Với mỗi tiêu chí $x$, hệ thống chuẩn hóa $N(x)=(x-\min x)/(\max x-\min x)$ trên 13 địa bàn. Nếu mọi giá trị bằng nhau, lấy $N(x)=0{,}5$. Vì ít điểm bán trên đầu người có lợi cho chiến lược tránh cạnh tranh, thành phần này được đảo chiều. Điểm cơ sở là
+\[
+S_i=100\left[0{,}4N(D_i)+0{,}3(1-N(C_i))+0{,}2N(R_i)+0{,}1N(B_i)\right].
+\]
+Trọng số này thể hiện ưu tiên của kịch bản cửa hàng tiện lợi. Để xét độ nhạy, hệ thống lấy 400 bộ trọng số từ phân phối Dirichlet quanh bộ đang xét, giữ cố định dữ liệu, cách chuẩn hóa và hạt giống ngẫu nhiên. Độ bền của một vùng là tỷ lệ số lần vùng đó vào năm hạng đầu. Chỉ số này đo độ ổn định trước lựa chọn trọng số. Dự báo khả năng sinh lời còn cần dữ liệu giao dịch và chi phí.
+\section{Ước tính vùng phục vụ quanh một điểm}
+Trong bán kính từ 0,5 đến 5 km, hệ thống tìm ứng viên bằng chỉ mục không gian rồi kiểm tra khoảng cách trên ellipsoid WGS84. Với vòng $V$, dân số ước tính bằng $\widehat{P}(V)=\sum_i P_i\,\mathrm{area}(V\cap W_i)/\mathrm{area}(W_i)$, trong đó $W_i$ là đa giác địa bàn. Phép tính giả định dân phân bố đều trong từng đa giác. Khi vòng vượt ranh thành phố, ứng dụng hiển thị cảnh báo do phạm vi thu thập chỉ bao phủ phần bên trong.
+\chapter{Kết quả thực nghiệm}
+\section{Từ toàn thành phố đến ba địa bàn đối chiếu}
+Trong bảng dân số của dự án, 45 phường chiếm 28,7\% diện tích và 59,5\% dân số. Mật độ gộp đạt 1.709 người/km$^2$ ở phường và khoảng 469 ở xã. Có 205/246 cơ sở doanh nghiệp đủ độ chính xác nằm tại phường. Kết quả phản ánh đồng thời phân bố hoạt động và mức độ bao phủ của OSM. Để xem rõ hai yếu tố cung, cầu, nhóm chọn ba phường có mật độ và số điểm bán khác nhau.
+\begin{table}[H]\centering\small
+\caption{Ba phường trong cùng kỳ dân số và cùng nhóm điểm bán mục tiêu}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Chỉ tiêu & Kinh Bắc & Phương Liễu & Lương Tài \\ \midrule
+Dân số (người) & 88.064 & 74.000 & 32.955\\
+Mật độ dân (người/km$^2$) & 4.434,2 & 5.534,8 & 1.334,8\\
+Điểm bán mục tiêu ghi nhận & 42 & 20 & 2\\
+Điểm bán trên 10.000 dân & 4,77 & 2,70 & 0,61\\
+Số dân trên mỗi điểm bán & 2.097 & 3.700 & 16.478\\
+Mật độ đường (km/km$^2$) & 23,72 & 19,33 & 8,62\\
+Mật độ cơ sở doanh nghiệp (cơ sở/km$^2$) & 2,115 & 2,319 & 0,041\\ \bottomrule
+\end{tabularx}\end{table}
+Kinh Bắc đông dân nhất trong ba phường và cũng có nhiều điểm bán nhất. Ở Phương Liễu, một điểm bán tương ứng với 3.700 người, cao gấp khoảng 1,76 lần Kinh Bắc. Tại Lương Tài, tỷ số 16.478 dựa trên đúng hai điểm. Chỉ cần bổ sung một cửa hàng bị bỏ sót, tỷ số sẽ giảm còn 10.985. Do đó, số đếm gốc có ý nghĩa khi quyết định độ tin cậy của một tỷ số cao.
+\anh{so-sanh.png}{0.73}{Màn Phân tích hiển thị bản đồ cùng bảng so sánh địa bàn.}
+\clearpage
+\section{Thứ hạng địa bàn và cách giải thích điểm số}
+\begin{table}[H]\centering\small
+\caption{Năm địa bàn dẫn đầu với trọng số cơ sở}
+\begin{tabularx}{\linewidth}{@{}rYrrl@{}}\toprule
+Hạng & Địa bàn & Điểm / 100 & Tần suất vào tốp 5 & Cầu và cạnh tranh$^*$ \\ \midrule
+1 & Phương Liễu & 80,4 & 100\% & Cao, cao\\
+2 & Võ Cường & 65,5 & 98,5\% & Cao, cao\\
+3 & Vũ Ninh & 64,7 & 100\% & Cao, cao\\
+4 & Kinh Bắc & 64,2 & 97,3\% & Cao, cao\\
+5 & Phù Khê & 58,1 & 95,8\% & Cao, thấp\\ \bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize $^*$Cầu và cạnh tranh được phân nhóm theo trung vị mật độ dân và trung vị số điểm bán trên 10.000 dân của 13 địa bàn.\\
+\end{table}
+Phương Liễu nhận lần lượt 40,0 điểm từ mật độ dân, 16,2 từ cạnh tranh, 14,2 từ mạng đường và 10,0 từ mật độ cơ sở. Tổng là 80,4. Hai mật độ dân cư và doanh nghiệp đều đứng cao nhất trong tập chấm. Dù đứng đầu, phường thuộc nhóm có nhiều điểm bán trên đầu người so với trung vị. Khảo sát ở đây cần kiểm tra khả năng phục vụ một nhu cầu cụ thể, chẳng hạn đồ ăn sẵn vào giờ đổi ca.
+
+Khi tăng trọng số tránh cạnh tranh từ 30\% lên 50\% và điều chỉnh ba trọng số còn lại thành 25\% cho mật độ dân, 15\% cho đường và 10\% cho cơ sở, năm địa bàn đầu lần lượt là Phương Liễu, Vũ Ninh, Phù Khê, Việt Yên và Lương Tài. Thứ hạng đầu giữ nguyên ở cả bốn kịch bản đã chạy. Việc Việt Yên và Lương Tài vào nhóm năm cho thấy lịch khảo sát sau địa bàn đầu tiên phụ thuộc đáng kể vào chiến lược kinh doanh.
+\anh{co-hoi.png}{0.82}{Màn Cơ hội cho phép đổi trọng số và đọc lại thứ hạng trên cùng tập địa bàn.}
+\clearpage
+\section{Kiểm tra hai vị trí trước khi đi thực địa}
+Điểm A thuộc Kinh Bắc, có tọa độ $(106{,}0763;\,21{,}1861)$. Điểm B thuộc Phương Liễu, có tọa độ $(106{,}1420;\,21{,}1578)$. Tọa độ ghi theo thứ tự kinh độ, vĩ độ. Nhóm giữ nguyên hai tâm, lấy toàn bộ nhóm POI và tính lại ở 1 km, 2 km để xem kết luận có đổi theo phạm vi hay không.
+\begin{table}[H]\centering\small
+\caption{Kết quả khảo sát hai tâm với cùng cấu hình trên \release}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+ & \multicolumn{2}{c}{A -- Kinh Bắc} & \multicolumn{2}{c}{B -- Phương Liễu}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Chỉ tiêu & 1 km & 2 km & 1 km & 2 km \\ \midrule
+Điểm bán mục tiêu & 22 & 53 & 7 & 19\\
+Tổng POI & 507 & 1.178 & 109 & 255\\
+Cơ sở doanh nghiệp & 23 & 50 & 7 & 22\\
+Dân số ước tính (người) & 12.630 & 49.880 & 15.870 & 54.290\\
+Khoảng cách từ tâm tới đường chính (m) & 69 & 69 & 298 & 298\\ \bottomrule
+\end{tabularx}\end{table}
+Ở cả hai bán kính, B có ít điểm bán được ghi nhận và dân số ước tính cao hơn A. Tuy nhiên, B xa đường chính hơn A khoảng 229 m. Mạng đường, lối qua cổng nhà máy và chỗ dừng xe có thể khiến hai vị trí khác nhau nhiều về thời gian tiếp cận. Số dân trong vòng tròn cũng có thể bị ước tính cao nếu phần giao với phường chủ yếu là đất công nghiệp.
+\anh{hai-diem.png}{0.83}{Hai vị trí khảo sát và các chỉ tiêu khi giữ cùng bán kính.}
+Nhóm đề xuất đến B vào giờ đổi ca và một khung giờ ngoài cao điểm để đếm khách qua lại, đối chiếu các cửa hàng đang mở và ghi giá thuê. A là điểm đối chứng để kiểm tra liệu lợi thế gần đường chính có giúp tiếp cận khách tốt hơn.
+\chapter{Đánh giá và kết luận}
+\section{Kiểm thử chức năng và hiệu năng}
+Ma trận kiểm thử ngày 24/12/2026 của dự án ghi nhận 37/37 bài kiểm thử phía máy chủ (pytest), 34/34 bài kiểm thử logic giao diện (Vitest) và 41/41 bài kiểm thử trình duyệt (Playwright) đạt \cite{test}. Các bài thử kiểm tra tổng theo xã có khớp số tổng quan hay không, đối chiếu kết quả bán kính với phép duyệt toàn bộ điểm và kiểm tra thứ hạng sau khi đổi trọng số. Ở giao diện, bộ thử bao gồm thao tác bàn phím, chuyển màn hình, bố cục điện thoại, bộ lọc và xuất dữ liệu.
+
+\begin{table}[H]\centering\small
+\caption{Một số kết quả đo API ngày 18/12/2026, tính bằng mili giây}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Truy vấn & Trung vị & Phân vị 95 & Ngưỡng phân vị 95\\ \midrule
+Tổng quan & 8,2 & 10,4 & 500\\
+Lớp đường ở mức thu phóng 13 & 126,3 & 188,6 & 1.500\\
+Bán kính 1 km & 27,9 & 36,3 & 1.500\\
+Bán kính 5 km, kèm ước tính dân số & 48,5 & 57,5 & 1.500\\
+Chấm điểm cơ hội & 28,5 & 33,3 & 1.500\\
+Tìm kiếm & 105,7 & 147,4 & 500\\ \bottomrule
+\end{tabularx}\end{table}
+Mỗi kịch bản gồm một yêu cầu khởi động và 100 yêu cầu với năm luồng đồng thời. Máy khách và máy chủ chạy cùng máy. Phân vị 95 của truy vấn đường cao nhất trong các phép đo trên, phù hợp với việc phải truy xuất và truyền hình học của nhiều đoạn. Kết quả phản ánh cấu hình cục bộ trước đợt cập nhật giao diện ngày 24/12 \cite{perf}.
+
+\section{Giới hạn nghiệm thu}
+Nhật ký tích hợp ghi nhận nền WeMap hiển thị trên Chrome thông thường ngày 21/12. Lần kiểm tra giao diện mới ngày 24/12 xác nhận sáu lớp trên bộ máy WeMap với kiểu nền trống. Dịch vụ nền từ chối trình duyệt tự động nên vẫn cần chụp lại giao diện mới với nền và ô bản đồ WeMap thật trước khi chốt nghiệm thu \cite{sdk}.
+
+Ở khâu dữ liệu, hồ sơ đã chuẩn bị mẫu 30 điểm để đối soát nhưng chưa có kết quả thực địa. Vì thế chưa thể công bố tỷ lệ địa điểm đúng hay tỷ lệ cửa hàng còn thiếu. Tỷ lệ vào nhóm năm cũng chỉ đo ảnh hưởng của việc đổi trọng số khi tập dữ liệu giữ nguyên. Nếu thêm nhiều cửa hàng còn thiếu vào một phường, cả điểm của phường đó và mốc chuẩn hóa của các địa bàn khác đều có thể đổi.
+\clearpage
+\section{Kết luận và hướng phát triển}
+Đề tài đưa ra một căn cứ cụ thể để chọn nơi khảo sát đầu tiên. Phương Liễu có 20 điểm bán mục tiêu trên 74.000 dân, trong khi Kinh Bắc có 42 điểm trên 88.064 dân. Kết hợp với mật độ đường và cơ sở doanh nghiệp, Phương Liễu đạt 80,4/100 điểm, đứng đầu 13 địa bàn đủ dữ liệu. Thu hẹp xuống hai mặt bằng cho thấy cả ưu thế và chi phí tiếp cận cần kiểm chứng: vị trí B có 7 đối thủ trong vòng 1 km nhưng cách đường chính 298 m. Số liệu này đủ để lập lịch khảo sát và xác định nội dung cần đo trước khi cân nhắc thuê mặt bằng.
+
+Ưu tiên phát triển tiếp theo là cải thiện ba phép đo có thể làm đổi quyết định:
+\begin{enumerate}
+\item \textbf{Kiểm tra cung thực tế.} Đối soát mẫu 30 địa điểm, ghi tọa độ, loại cửa hàng, tình trạng hoạt động và giờ mở cửa. Bổ sung các cửa hàng tìm được khi đi bộ qua vùng khảo sát rồi tính lại thứ hạng trên một bản dữ liệu mới.
+\item \textbf{Đo tiếp cận theo mạng đường.} Thay vòng tròn bằng vùng có thể đến trong một khoảng thời gian xác định. Ở hai điểm A/B, cần ghi nhận cổng ra vào, đường một chiều và vị trí có thể dừng xe để kiểm tra vùng phục vụ.
+\item \textbf{Liên hệ chỉ số với hoạt động thương mại điện tử.} Nếu chuỗi có dữ liệu tổng hợp theo khu vực, có thể đối chiếu số đơn trực tuyến, tỷ lệ khách chọn nhận tại cửa hàng và thời gian giao thực tế với thứ hạng hiện tại. Dữ liệu này giúp kiểm tra xem vùng đông dân quanh mặt bằng có tạo ra nhu cầu đặt hàng và nhận hàng tại chỗ hay không.
+\end{enumerate}
+\section*{Tái hiện kết quả}
+Từ thư mục dự án \texttt{bacninh-market-research}, chạy \texttt{scripts/run\_demo.sh} rồi mở \url{http://127.0.0.1:8000}. Trong màn \emph{Phân tích}, chọn ba phường Kinh Bắc, Phương Liễu, Lương Tài và nhóm mục tiêu cửa hàng tiện lợi. Trong màn \emph{Cơ hội}, đặt trọng số theo thứ tự dân cư, cạnh tranh, đường và doanh nghiệp là 40/30/20/10. Để đối chiếu bảng hai vị trí, dùng hai tâm A/B ở chương 5 rồi đổi bán kính từ 1 km sang 2 km. Các tham số ban đầu nằm trong \path{frontend/public/demo-presets.json}. Máy chủ tính kết quả từ bản phát hành \release.
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{10}
+\bibitem{dacta} Hồ sơ học phần. \emph{Đặc tả yêu cầu và dữ liệu} và \emph{Đặc tả kỹ thuật và triển khai hệ thống Market Research thành phố Bắc Ninh}. Hai tài liệu kèm theo dự án.
+\bibitem{danhmuc} Vietnamese Provinces Open API. \emph{Danh mục đơn vị hành chính, API v2, mã địa bàn 24}. Bản lưu của dự án tháng 12/2026. \href{https://provinces.open-api.vn/api/v2/p/24?depth=2}{Tra cứu danh mục}.
+\bibitem{danso} \emph{Danh sách đơn vị hành chính thuộc thành phố Bắc Ninh}. Bảng trích dẫn Công văn 2896/BNV-CQĐP ngày 27/05/2025, bản lưu dùng trong dự án. \href{https://vi.wikipedia.org/w/index.php?oldid=75883113}{Phiên bản 75883113}.
+\bibitem{osm} OpenStreetMap contributors và Geofabrik. \emph{Vietnam OpenStreetMap extract}, bản trích ngày 16/12/2026 theo sổ nguồn của dự án. Dữ liệu ODbL 1.0. \href{https://download.geofabrik.de/asia/vietnam.html}{Trang phân phối dữ liệu Việt Nam}.
+\bibitem{hanhchinh} Hồ sơ hành chính dùng trong dự án. \href{https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1658-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-bac-ninh-nam-2025-119250616193651987.htm}{Nghị quyết 1658/NQ-UBTVQH15}, \href{https://chinhphu.vn/?classid=1&docid=219328&orggroupid=1&pageid=27160}{Nghị quyết 39/2026/QH16} và \href{https://vanban.chinhphu.vn/?docid=219223&pageid=27160}{Nghị quyết 388/NQ-UBTVQH16}.
+\bibitem{qa} Nhóm dự án. \emph{Báo cáo chất lượng dữ liệu và đối chiếu nguồn}, bản \release. Xem \path{data/qa/QA_REPORT.md} và \path{docs/01-AUDIT.md}.
+\bibitem{kientruc} Nhóm dự án. \emph{Quyết định kiến trúc bộ máy tính toán không gian}. Xem \path{docs/architecture/ADR-001-compute-engine.md}. Phép tính triển khai tại \path{backend/app/analytics.py}.
+\bibitem{test} Nhóm dự án. \emph{Ma trận kiểm thử và ảnh minh chứng}, cập nhật ngày 24/12/2026. Xem \path{docs/testing/test_matrix.md} và \path{docs/testing/evidence/}.
+\bibitem{perf} Nhóm dự án. \emph{Kết quả đo hiệu năng API}, ngày 18/12/2026. Xem \path{docs/testing/performance.md} và \path{docs/testing/performance.json}.
+\bibitem{sdk} Nhóm dự án. \emph{Nhật ký tích hợp và kiểm chứng WeMap GL JS}, mục kiểm chứng ngày 18, 21 và 24/12/2026. Xem \path{docs/sdk/sdk-spike.md}.
+\end{thebibliography}
+\end{document}

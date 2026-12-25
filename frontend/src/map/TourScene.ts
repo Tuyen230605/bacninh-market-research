@@ -11,6 +11,7 @@ import { clamp, easeBack, easeOut, View } from '../stage/view'
 import { peopleSize, peopleStep, readCamera } from './camera'
 
 type LngLat = [number, number]
+type Camera = { at: LngLat; km: number; pitch: number; bearing: number } | 'all'
 export type Lead = SheetKey | 'score' | 'alley' | 'trail'
 
 /** What one stop shows. Everything else fades out. */
@@ -18,8 +19,8 @@ export interface Scene {
   layers: SheetKey[]
   /** The layer that performs its gesture when the scene opens. */
   lead: Lead | null
-  /** `km` is the width of ground that must fit between the panels. Null keeps the current camera. */
-  view: { at: LngLat; km: number; pitch: number; bearing: number } | 'all' | null
+  /** Where the layer's animation starts. */
+  origin?: LngLat
   /** Ward with a strong outline. */
   focus?: string | null
   ring?: { at: LngLat; km: number } | null
@@ -65,7 +66,7 @@ export class TourScene {
   private w = 0
   private h = 0
   private dpr = 1
-  private scene: Scene = { layers: [], lead: null, view: null }
+  private scene: Scene = { layers: [], lead: null }
   private inset: Insets = { left: 0, right: 0, top: 0, bottom: 0 }
   private open = false
   private asleep = false
@@ -249,7 +250,7 @@ export class TourScene {
     this.flatten()
     this.people.clear()
     this.pins.clear()
-    this.scene = { layers: [], lead: null, view: null }
+    this.scene = { layers: [], lead: null }
     m.jumpTo({ pitch: 0, bearing: 0 })
   }
   private resize = () => {
@@ -305,7 +306,7 @@ export class TourScene {
     const { dx, dy } = this.room()
     return { ox: this.w / 2 + dx, oy: this.h / 2 + dy, k: this.allK() }
   }
-  private camera(view: NonNullable<Scene['view']>) {
+  private camera(view: Camera) {
     const { frame } = this.data
     const { aw, dx, dy } = this.room()
     if (view === 'all') {
@@ -314,20 +315,24 @@ export class TourScene {
     const zoom = Math.log2((EARTH_M * Math.cos((view.at[1] * Math.PI) / 180) * aw) / (512 * view.km * 1000))
     return { center: view.at, zoom, pitch: view.pitch, bearing: view.bearing, offset: [dx, dy] as LngLat }
   }
+  frameProvince() {
+    this.away()
+    this.map.easeTo({ ...this.camera('all'), duration: 0, essential: true })
+  }
   /** Back above the whole province. Returns where it will lie, for the paper layers to lift off from there. */
   home(): Flat {
     const flat = this.flat()
-    this.show({ layers: ['prov'], lead: null, view: null })
+    this.show({ layers: ['prov'], lead: null })
     this.away()
     this.map.easeTo({ ...this.camera('all'), duration: this.still ? 0 : 1000, essential: true })
     return flat
   }
   /** What was under the cursor is about to move away. */
   private away() { this.lastKey = ''; this.onHover(null) }
-  private go(view: NonNullable<Scene['view']>, jump: boolean) {
+  private go(view: Camera) {
     const to = this.camera(view)
     this.away()
-    if (jump || this.still) this.map.easeTo({ ...to, duration: 0, essential: true })
+    if (this.still) this.map.easeTo({ ...to, duration: 0, essential: true })
     else {
       const from = this.map.getZoom()
       const c = this.map.getCenter()
@@ -335,6 +340,10 @@ export class TourScene {
       const ms = clamp(1300 + Math.abs(to.zoom - from) * 260 + Math.min(1300, far * 1.6), 1500, 4200)
       this.map.flyTo({ ...to, duration: ms, curve: 1.35, essential: true })
     }
+  }
+  locateWard(w: TourWard) {
+    const frame = this.data.frame
+    this.go({ at: frame.inv(w.x, w.y), km: Math.max(3.4, (w.box[2] - w.box[0]) * 1.7 / frame.km), pitch: 50, bearing: -10 })
   }
   zoomBy(d: number) {
     const { dx, dy } = this.room()
@@ -346,12 +355,12 @@ export class TourScene {
   pitch() { return this.map.getPitch() }
 
   /* ---------- scenes ---------- */
-  show(scene: Scene, jump = false) {
+  show(scene: Scene, replay = false) {
     const was = this.scene
     this.scene = scene
     const now = performance.now()
     // A filter or a late result refreshes the scene in place; only a new subject starts its gesture again.
-    const same = was.lead === scene.lead && !scene.view
+    const same = was.lead === scene.lead && !replay
     if (!same) this.since = now
     const has = (k: SheetKey) => scene.layers.includes(k)
     const alley = scene.lead === 'alley'
@@ -374,11 +383,10 @@ export class TourScene {
     if (scene.trail) (this.map.getSource('t-trail') as GeoJSONSource).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: scene.trail } })
     this.focusOn(scene.focus ?? null)
     this.setHover(-1)
-    if (scene.view) this.go(scene.view, jump)
 
     // Gestures start from the subject of the stop and spread outwards.
-    const [px, py] = scene.view && scene.view !== 'all' ? this.data.frame.fwd(...scene.view.at) : this.data.model.core
-    const wait = jump || this.still || !scene.view ? 120 : 650
+    const [px, py] = scene.origin ? this.data.frame.fwd(...scene.origin) : this.data.model.core
+    const wait = 120
     if (!same) this.pulse = this.still ? null : { x: px, y: py, at: now + wait, speed: 260 }
     if (tiles && same) { /* already standing */ } else if (tiles) this.raise((w) => (w.town ? 1500 : 420), px, py, now + wait, 420, () => null)
     else if (scene.score) {
@@ -405,10 +413,10 @@ export class TourScene {
       const key = (only ?? []).join()
       if (!was.layers.includes('poi')) this.pins.clear()
       this.pinKey = key
-      this.pinsAt = now + (jump || !scene.view ? 0 : 900)
+      this.pinsAt = now
     }
     this.flowKey = ''
-    if (alley) void this.loadLanes(true)
+    if (has('road')) void this.loadLanes(alley ? scene.origin : undefined)
   }
   /** Outline of the ward that the card talks about. */
   private focused: string | null = null
@@ -448,14 +456,12 @@ export class TourScene {
   }
 
   /* ---------- roads in detail ---------- */
-  private async loadLanes(force = false) {
+  private async loadLanes(origin?: LngLat) {
     const zoom = this.map.getZoom()
-    const v = this.scene.view
     let b: number[]
-    if (force && v && v !== 'all') {
-      const dy = (v.km / 111) * 0.75
-      const dx = v.km / 104
-      b = [v.at[0] - dx, v.at[1] - dy, v.at[0] + dx, v.at[1] + dy]
+    if (origin && zoom < 13.4) {
+      const [lon, lat] = origin
+      b = [lon - 0.008, lat - 0.006, lon + 0.008, lat + 0.006]
     } else {
       if (zoom < 13.4 || !this.scene.layers.includes('road')) return
       const q = this.map.getBounds()
@@ -741,6 +747,7 @@ export class TourScene {
       this.ripples.add(x, y, 90 / this.view.k, now, '#10292E')
       this.pulse = { x, y, at: now, speed: 420 / this.view.k }
     }
+    if (t?.kind === 'ward') this.map.stop()
     if (t) this.onPick(t)
   }
   /** Same highlight as the mouse, driven from a card or a list. */

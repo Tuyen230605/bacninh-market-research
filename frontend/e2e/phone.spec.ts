@@ -25,6 +25,20 @@ test.describe('Điện thoại', () => {
     expect(errors).toEqual([])
   })
 
+  test('Chạm để thu và mở lại thanh hành trình trên điện thoại', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Tự khám phá' }).tap()
+    const rail = page.getByRole('navigation', { name: 'Các điểm dừng' })
+    await rail.getByRole('button', { name: 'Thu gọn thanh hành trình' }).tap()
+    const open = rail.getByRole('button', { name: 'Mở rộng thanh hành trình' })
+    await expect(open).toBeVisible()
+    await expect(rail.getByRole('button', { name: 'Thị trường' })).toBeHidden()
+    await open.tap()
+    await rail.getByRole('button', { name: 'Di sản' }).tap()
+    await expect(page.locator('.tour-card h2')).toHaveText('Thổ Hà')
+  })
+
   test('Không màn nào tràn ngang, nút đủ lớn để chạm', async ({ page }) => {
     const errors = watch(page)
     for (const path of SCREENS) {

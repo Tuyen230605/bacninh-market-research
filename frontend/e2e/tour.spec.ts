@@ -27,9 +27,13 @@ test('Màn mở đầu: rê vào Dân số là thấy người, bấm vào thì 
   await expect(drawn.nth(1).locator('.fig')).toHaveCount(Math.ceil(low.density / 100))
   await expect(page.locator('.tour-key')).toContainText(/1 hình là [\d.]+ người/)
   await expect.poll(() => ink(page, '.tour-fx')).toBeGreaterThan(0.01)
-  // The mouse rests while the map flies in below it.
-  await page.mouse.move(880, 520)
-  await expect(page.locator('.tour-tip')).toContainText(/(Phường|Xã) .+người\/km²/)
+  await expect(async () => {
+    for (const [x, y] of [[880, 370], [800, 360], [740, 360], [680, 360]]) {
+      await page.mouse.move(x, y)
+      if (await page.locator('.tour-tip').isVisible()) break
+    }
+    await expect(page.locator('.tour-tip')).toContainText(/(Phường|Xã) .+người\/km²/, { timeout: 500 })
+  }).toPass()
   expect(errors).toEqual([])
 })
 
@@ -71,20 +75,38 @@ test('Bảy điểm dừng nói đúng số của API và bật đúng lớp', a
   expect(errors).toEqual([])
 })
 
-test('Tự chạy sang điểm kế, tạm dừng, đi bằng bàn phím', async ({ page }) => {
+test('Đổi điểm dừng bằng nút và bàn phím mà giữ nguyên góc nhìn', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Bắt đầu hành trình' }).click()
   const title = page.locator('.tour-card h2')
+  const rail = page.getByRole('navigation', { name: 'Các điểm dừng' })
+  const map = page.locator('.map')
   await expect(title).toHaveText('Bắc Ninh')
-  await expect(title).toHaveText('45 phường, 54 xã', { timeout: 20_000 })
-  await page.getByRole('button', { name: 'Tạm dừng' }).click()
-  await expect(page.getByRole('button', { name: 'Tự chạy' })).toBeVisible()
+  await expect(rail.getByRole('button', { name: 'Tự chạy' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Phóng to', exact: true }).first().click()
+  await expect(map).not.toHaveClass(/navigating/)
+  // The map marks its container whenever its camera moves, even for immediate jumps.
+  await map.evaluate((el) => {
+    const observer = new MutationObserver((records) => {
+      if (records.some((r) => r.oldValue?.includes('navigating')) || el.classList.contains('navigating')) {
+        el.setAttribute('data-camera-moved', 'true')
+      }
+    })
+    observer.observe(el, { attributes: true, attributeOldValue: true, attributeFilter: ['class'] })
+  })
   await page.keyboard.press('ArrowRight')
-  await expect(page.locator('.rail [aria-current=step]')).toHaveText('Dân số')
-  await page.keyboard.press('ArrowLeft')
-  await page.keyboard.press('ArrowLeft')
+  await expect(rail.locator('[aria-current=step]')).toHaveText('Xã, phường')
+  await rail.getByRole('button', { name: 'Điểm trước' }).click()
   await expect(title).toHaveText('Bắc Ninh')
-  await expect(page.getByRole('button', { name: 'Điểm trước' })).toBeDisabled()
+  await expect(rail.getByRole('button', { name: 'Điểm trước' })).toBeDisabled()
+
+  await rail.getByRole('button', { name: 'Đường, ngõ' }).click()
+  await expect(title).toHaveText('Ngõ 215 Thiên Đức')
+  await rail.getByRole('button', { name: 'Di sản' }).click()
+  await expect(title).toHaveText('Thổ Hà')
+  await rail.getByRole('button', { name: 'Đền Đô' }).click()
+  await expect(title).toHaveText('Đền Đô')
+  await expect(map).not.toHaveAttribute('data-camera-moved', 'true')
 })
 
 test('Tự khám phá: rời đi rồi quay lại vẫn ở xã cũ, mở tiếp được trong Phân tích', async ({ page, request }) => {
@@ -117,4 +139,45 @@ test('Tự khám phá: rời đi rồi quay lại vẫn ở xã cũ, mở tiếp
   await page.locator('.top-brand').click()
   await expect(page.locator('.intro.open .flag')).toHaveCount(6)
   expect(errors).toEqual([])
+})
+
+test('Thu thanh hành trình và chọn địa bàn ngay trên bản đồ', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Tự khám phá' }).click()
+  const rail = page.getByRole('navigation', { name: 'Các điểm dừng' })
+  await rail.getByRole('button', { name: 'Thu gọn thanh hành trình' }).click()
+  await expect(rail.getByRole('button', { name: 'Xem hành trình' })).toBeHidden()
+  const expand = rail.getByRole('button', { name: 'Mở rộng thanh hành trình' })
+  await expand.hover()
+  await expect(expand.locator('span')).toBeVisible()
+  await expect(expand).toHaveAttribute('aria-expanded', 'false')
+
+  // The scale control reports both the ground distance and the corresponding width.
+  const scale = page.locator('.maplibregl-ctrl-scale, .mapboxgl-ctrl-scale').first()
+  const readScale = () => scale.evaluate((el) => [el.textContent, (el as HTMLElement).style.width])
+  await expect(scale).not.toHaveText('')
+  const before = await readScale()
+  const tip = page.locator('.tour-tip b')
+  let point = { x: 0, y: 0 }
+  await expect(async () => {
+    for (const x of [740, 800, 680, 850, 620]) {
+      point = { x, y: 360 }
+      await page.mouse.move(point.x, point.y)
+      if (await tip.isVisible()) break
+    }
+    await expect(tip).toHaveText(/^(Xã|Phường) /, { timeout: 500 })
+  }).toPass()
+  const ward = (await tip.innerText()).replace(/^(Xã|Phường) /, '')
+  await page.mouse.click(point.x, point.y)
+  await expect(page.locator('.tour-card h2')).toHaveText(ward)
+  expect(await readScale()).toEqual(before)
+  await expand.focus()
+  await page.keyboard.press('Enter')
+  await rail.getByRole('button', { name: 'Di sản' }).click()
+  await expect(page.locator('.tour-card h2')).toHaveText('Thổ Hà')
+  await rail.getByRole('button', { name: 'Thu gọn thanh hành trình' }).click()
+  await rail.getByRole('button', { name: 'Mở rộng thanh hành trình' }).click()
+  await expect(rail.getByRole('button', { name: 'Di sản' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(rail.locator('[aria-current=step]')).toHaveCount(1)
 })
