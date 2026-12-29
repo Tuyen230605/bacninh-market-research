@@ -2,6 +2,8 @@
 
 Mọi hình sản phẩm là app thật, quay từng khung bằng Chrome. Đồng hồ của trang được bước tay 1/30 giây một lần nên hình luôn mượt. Kịch bản của người cầm chuột nằm ở `capture/full/takes.mjs` và bám theo từng chữ của lời đọc: đổi giọng hay đổi nhịp thì chỉ cần quay lại, không phải tính lại giây.
 
+Phim quay app ở commit `fafc222`. Sau đó mục Hành trình đổi cách chạy: không còn tự sang điểm mới, và bản đồ đứng yên thay vì bay giữa các điểm. Muốn quay lại đúng như trong phim thì mở bản cũ ra một thư mục riêng: `git worktree add ../app-luc-quay fafc222`. Quay bằng app mới thì sửa cả lời ở chặng Hành trình (`d2`, `d7`, `d15`).
+
 ```bash
 cd backend && uv run uvicorn app.main:app --port 8010                                # cửa sổ 1
 cd video/capture && node serve.mjs                                                   # cửa sổ 2, app ở cổng 5210

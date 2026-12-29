@@ -2,6 +2,8 @@
 
 Mọi hình sản phẩm trong phim là app thật, quay từng khung bằng Chrome. Đồng hồ của trang được bước tay 1/30 giây một lần, nên hình luôn mượt dù máy chậm.
 
+Phim quay app ở commit `fafc222`. Sau đó mục Hành trình đổi cách chạy: không còn tự sang điểm mới, và bản đồ đứng yên thay vì bay giữa các điểm. Muốn quay lại đúng như trong phim thì mở bản cũ ra một thư mục riêng: `git worktree add ../app-luc-quay fafc222`.
+
 | Tệp trong `public/cap` | Bắt đầu ở giây | Trang | Lệnh |
 |---|---|---|---|
 | `s3-take.mp4` | 33,4 | Trang mở đầu | `node s3.mjs take` |

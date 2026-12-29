@@ -2,6 +2,8 @@
 
 Thư mục này có hai phim: **phim ngắn** hơn hai phút (phần ngay dưới đây) và **[phim đầy đủ](#phim-đầy-đủ)** khoảng mười một phút, đi hết sản phẩm.
 
+Hai phim quay app ở commit `fafc222`. Từ sau đó Hành trình không tự chạy nữa và bản đồ đứng yên giữa các điểm, nên chặng Hành trình trong phim khác app hiện tại. Cách quay lại: [tài liệu quay màn hình](docs/phim-dai/quay-app.md).
+
 ## Phim ngắn
 
 Phim 2 phút 10,8 giây, 1920 × 1080, 30 khung/giây, dựng bằng [Remotion](https://www.remotion.dev). Mọi thứ nằm trên một dòng thời gian sửa được: cảnh, chữ, phụ đề, lời đọc, nhạc, hiệu ứng.
