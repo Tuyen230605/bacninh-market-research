@@ -7,7 +7,7 @@ import { bounds, chain, EARTH_M, inside, linesOf, type Line } from '../stage/geo
 import { above, arrange, within, type Plate, type Rect } from '../stage/labels'
 import type { Category } from '../stage/sprites'
 import type { Flat, SheetKey } from '../stage/stack'
-import { clamp, easeBack, easeOut, View } from '../stage/view'
+import { clamp, easeBack, easeOut, lerp, View } from '../stage/view'
 import { peopleSize, peopleStep, readCamera } from './camera'
 
 type LngLat = [number, number]
@@ -27,6 +27,8 @@ export interface Scene {
   /** Score per ward code: the wards rise as columns. */
   score?: Map<string, number> | null
   trail?: LngLat[] | null
+  /** The dark stage of the film. `stand` is the ward that rises below its picture, `thread` the way through all places. */
+  night?: { stand: string | null; thread: LngLat[] } | null
 }
 export type Target =
   | { kind: 'ward'; ward: TourWard; x: number; y: number }
@@ -45,6 +47,10 @@ const RURAL = '#DDEBE6'
 const SITE = '#3E62B4'
 /** A ward without a score stays plain ground, not a low score. */
 const UNRATED = '#DCE5E3'
+/** Heights of the dark relief, metres: every ward from close by and from far away, and the one that carries a picture. */
+const LOW = 130
+const FAR = 1200
+const STAND = 620
 const LANE = ['alley', 'path', 'local', 'tertiary', 'secondary', 'arterial', 'expressway']
 const LANE_COLOR = ['match', ['get', 'road_group'], ['expressway', 'arterial'], '#1C3E45', ['secondary', 'tertiary'], '#35575D', 'local', '#5C7C81', '#8FA9AB']
 /** On the stop about alleys the small lanes are the subject and the streets step back. */
@@ -95,6 +101,9 @@ export class TourScene {
   private grow = { at: 0, from: 0, to: 0 }
 
   private marks = new Map<string, Label>()
+  /** Pictures of the film, told every frame where their places are. */
+  private riders = new Set<{ x: number; y: number; ward: number; fn: (x: number, y: number) => void }>()
+  private dark = false
   /** Panels above the map. */
   private walls: Rect[] = []
   private settled = ''
@@ -243,6 +252,7 @@ export class TourScene {
     m.off('wheel', this.grabbed)
     m.stop()
     m.getCanvas().style.cursor = ''
+    this.nightfall(false)
     this.levels({})
     this.setHover(-1)
     this.focusOn(null)
@@ -305,11 +315,12 @@ export class TourScene {
     const { dx, dy } = this.room()
     return { ox: this.w / 2 + dx, oy: this.h / 2 + dy, k: this.allK() }
   }
-  private camera(view: NonNullable<Scene['view']>) {
+  /** `flat` looks straight down, as the paper layers need it when they land. */
+  private camera(view: NonNullable<Scene['view']>, flat = false) {
     const { frame } = this.data
     const { aw, dx, dy } = this.room()
     if (view === 'all') {
-      return { center: frame.inv(500, frame.h / 2) as LngLat, zoom: Math.log2((this.allK() * frame.scale) / 512), pitch: 0, bearing: 0, offset: [dx, dy] as LngLat }
+      return { center: frame.inv(500, frame.h / 2) as LngLat, zoom: Math.log2((this.allK() * frame.scale) / 512), pitch: this.scene.night && !flat ? 40 : 0, bearing: 0, offset: [dx, dy] as LngLat }
     }
     const zoom = Math.log2((EARTH_M * Math.cos((view.at[1] * Math.PI) / 180) * aw) / (512 * view.km * 1000))
     return { center: view.at, zoom, pitch: view.pitch, bearing: view.bearing, offset: [dx, dy] as LngLat }
@@ -317,15 +328,16 @@ export class TourScene {
   /** Back above the whole province. Returns where it will lie, for the paper layers to lift off from there. */
   home(): Flat {
     const flat = this.flat()
-    this.show({ layers: ['prov'], lead: null, view: null })
+    // From the film the way back stays dark, like the opening scene that follows.
+    this.show({ layers: ['prov'], lead: null, view: null, night: this.scene.night ? { stand: null, thread: [] } : null })
     this.away()
-    this.map.easeTo({ ...this.camera('all'), duration: this.still ? 0 : 1000, essential: true })
+    this.map.easeTo({ ...this.camera('all', true), duration: this.still ? 0 : 1000, essential: true })
     return flat
   }
   /** What was under the cursor is about to move away. */
   private away() { this.lastKey = ''; this.onHover(null) }
   private go(view: NonNullable<Scene['view']>, jump: boolean) {
-    const to = this.camera(view)
+    const to = this.camera(view, jump)
     this.away()
     if (jump || this.still) this.map.easeTo({ ...to, duration: 0, essential: true })
     else {
@@ -335,6 +347,19 @@ export class TourScene {
       const ms = clamp(1300 + Math.abs(to.zoom - from) * 260 + Math.min(1300, far * 1.6), 1500, 4200)
       this.map.flyTo({ ...to, duration: ms, curve: 1.35, essential: true })
     }
+  }
+  /** Film cut: start wide and turned away while the screen is covered, then push in and keep turning slowly. */
+  private pushIn(view: Exclude<NonNullable<Scene['view']>, 'all'>) {
+    const to = this.camera(view)
+    this.away()
+    this.map.easeTo({ ...to, zoom: to.zoom - 1.1, bearing: view.bearing - 34, pitch: Math.max(0, view.pitch - 26), duration: 0, essential: true })
+    this.map.easeTo({ ...to, duration: 2300, easing: (t) => 1 - (1 - t) ** 4, essential: true })
+    const since = performance.now()
+    this.map.once('moveend', () => {
+      // A visitor who grabs the map ends the move early and keeps the camera.
+      if (!this.open || this.still || this.scene.view !== view || performance.now() - since < 2200) return
+      this.map.easeTo({ ...to, bearing: view.bearing + 13, zoom: to.zoom + 0.12, duration: 16000, easing: (t) => t, essential: true })
+    })
   }
   zoomBy(d: number) {
     const { dx, dy } = this.room()
@@ -357,30 +382,36 @@ export class TourScene {
     const alley = scene.lead === 'alley'
     const columns = !!scene.score
     const tiles = has('ward') && !has('pop') && !columns && (scene.lead === 'ward')
+    const night = scene.night ?? null
+    this.nightfall(!!night)
+    // Behind the landing paper the dark stage stands at once, or the light basemap would shine through.
+    for (const id of ['t-mask', 't-veil', 't-tile']) this.paint(id, TourScene.OPACITY[id] + '-opacity-transition', { duration: this.still || (jump && night) ? 0 : 900, delay: 0 })
     // Streets are the ground for shops and companies, and the subject only on their own stop.
     const soft = scene.lead === 'poi' || scene.lead === 'site'
     this.paint('t-lane', 'line-color', alley ? ALLEY_COLOR : LANE_COLOR)
     this.levels({
-      't-mask': alley ? 0.2 : 0.8, 't-halo': alley ? 0 : 0.9, 't-prov': alley ? 0.25 : 1,
-      't-veil': columns ? 0.6 : has('pop') ? 0.35 : has('ward') ? 0.3 : has('road') || has('poi') || has('site') ? 0.42 : 0.12,
+      't-mask': night ? 1 : alley ? 0.2 : 0.8, 't-halo': alley || night ? 0 : 0.9, 't-prov': alley ? 0.25 : 1,
+      't-veil': night ? 1 : columns ? 0.6 : has('pop') ? 0.35 : has('ward') ? 0.3 : has('road') || has('poi') || has('site') ? 0.42 : 0.12,
       't-ward': has('ward') && !has('pop') && !columns ? (tiles ? 0.3 : has('road') || has('poi') || has('site') ? 0.5 : 0.8) : 0,
       't-pop': has('pop') && !columns ? 0.78 : 0,
       't-line': has('ward') || has('pop') || columns ? 0.75 : 0,
       't-minor': has('road') ? (alley ? 0 : 0.8) : has('poi') || has('site') ? 0.35 : 0, 't-main': has('road') ? (alley ? 0 : 0.95) : has('poi') || has('site') ? 0.45 : 0,
       't-lane-edge': has('road') ? (soft ? 0.4 : 0.9) : 0, 't-lane': has('road') ? (soft ? 0.42 : 1) : 0, 't-named': alley ? 1 : 0, 't-lane-name': has('road') && !soft ? 1 : 0,
-      't-tile': tiles || columns ? 0.94 : 0, 't-zone': has('site') ? 0.62 : 0, 't-site': has('site') ? 0.96 : 0,
+      't-tile': night ? 1 : tiles || columns ? 0.94 : 0, 't-zone': has('site') ? 0.62 : 0, 't-site': has('site') ? 0.96 : 0,
       't-poi': has('poi') ? 0.85 : 0, 't-trail': scene.trail ? 0.75 : 0,
     })
     if (scene.trail) (this.map.getSource('t-trail') as GeoJSONSource).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: scene.trail } })
     this.focusOn(scene.focus ?? null)
     this.setHover(-1)
-    if (scene.view) this.go(scene.view, jump)
+    if (scene.view && scene.view !== 'all' && scene.night && !jump && !this.still) this.pushIn(scene.view)
+    else if (scene.view) this.go(scene.view, jump)
 
     // Gestures start from the subject of the stop and spread outwards.
     const [px, py] = scene.view && scene.view !== 'all' ? this.data.frame.fwd(...scene.view.at) : this.data.model.core
     const wait = jump || this.still || !scene.view ? 120 : 650
     if (!same) this.pulse = this.still ? null : { x: px, y: py, at: now + wait, speed: 260 }
-    if (tiles && same) { /* already standing */ } else if (tiles) this.raise((w) => (w.town ? 1500 : 420), px, py, now + wait, 420, () => null)
+    if (night) this.raise((w) => (w.code === night.stand ? STAND : night.stand ? LOW : FAR), px, py, now + (same ? 0 : wait), 520, (w) => (w.code === night.stand ? '#F2B632' : w.town ? '#1D8072' : '#125650'))
+    else if (tiles && same) { /* already standing */ } else if (tiles) this.raise((w) => (w.town ? 1500 : 420), px, py, now + wait, 420, () => null)
     else if (scene.score) {
       const top = Math.max(...scene.score.values())
       this.raise((w) => (scene.score!.get(w.code) ?? 0) * 42, px, py, now + wait + 350, 60, (w) => {
@@ -409,6 +440,16 @@ export class TourScene {
     }
     this.flowKey = ''
     if (alley) void this.loadLanes(true)
+  }
+  /** The film plays on a dark relief without the basemap: the same colours as the opening scene. */
+  private nightfall(on: boolean) {
+    if (on === this.dark) return
+    this.dark = on
+    for (const id of ['t-mask', 't-veil']) this.paint(id, 'fill-color-transition', { duration: 0, delay: 0 })
+    this.paint('t-prov', 'line-color-transition', { duration: 0, delay: 0 })
+    this.paint('t-mask', 'fill-color', on ? '#0B2729' : GROUND)
+    this.paint('t-veil', 'fill-color', on ? '#0F4F4B' : '#F7FAF9')
+    this.paint('t-prov', 'line-color', on ? '#9EDFC9' : '#006E62')
   }
   /** Outline of the ward that the card talks about. */
   private focused: string | null = null
@@ -576,7 +617,8 @@ export class TourScene {
       this.runner.draw(c, v, t, 0.22, look)
       this.runner.draw(c, v, t + 0.5, 0.22, look)
     }
-    if (this.riseEnd && (s.lead === 'ward' || s.score)) {
+    if (s.night) this.drawNight(c, now)
+    else if (this.riseEnd && (s.lead === 'ward' || s.score)) {
       this.rims.draw(c, v, this.w, this.h, (i) => this.metres(this.rise[i]), { color: 'rgba(255,255,255,.92)', width: s.score ? 1.4 : 1.1, hot: this.hover, hotColor: '#10292E' })
     }
     if (has('road') && !this.still) {
@@ -608,6 +650,44 @@ export class TourScene {
     this.ripples.draw(c, v, now)
 
     this.placeMarks(c, now)
+    for (const q of this.riders) {
+      v.at(q.x, q.y, this.metres(q.ward < 0 ? 0 : this.rise[q.ward]))
+      q.fn(v.X, v.Y)
+    }
+  }
+  /** Edges of the relief, and a thread of light that runs from one place to the next. */
+  private drawNight(c: CanvasRenderingContext2D, now: number) {
+    const v = this.view
+    this.rims.draw(c, v, this.w, this.h, (i) => this.metres(this.rise[i]), { color: 'rgba(158,223,201,.34)', width: 1, hot: this.hover, hotColor: '#FFFFFF' })
+    const { thread, stand } = this.scene.night!
+    const z = this.metres(stand ? LOW : FAR)
+    const way = thread.map((ll) => this.data.frame.fwd(...ll))
+    c.beginPath()
+    // In short pieces: what lies beside or behind the camera would become a dotted line of a million pixels.
+    let on = false
+    for (let i = 1; i < way.length; i++) for (let t = i === 1 ? 0 : 1; t <= 24; t++) {
+      v.at(lerp(way[i - 1][0], way[i][0], t / 24), lerp(way[i - 1][1], way[i][1], t / 24), z)
+      const near = v.S < 4 && v.X > -200 && v.X < this.w + 200 && v.Y > -200 && v.Y < this.h + 200
+      if (near && on) c.lineTo(v.X, v.Y)
+      else if (near) c.moveTo(v.X, v.Y)
+      on = near
+    }
+    c.lineWidth = 3
+    c.lineCap = 'round'
+    c.strokeStyle = '#F2B632'
+    c.globalAlpha = 0.75
+    c.setLineDash([1, 9])
+    c.lineDashOffset = this.still ? 0 : -now / 45
+    c.stroke()
+    c.setLineDash([])
+    c.globalAlpha = 1
+  }
+  /** Tell a picture, every frame, where its place is on the screen. */
+  ride(ll: LngLat, ward: string, fn: (x: number, y: number) => void) {
+    const [x, y] = this.data.frame.fwd(...ll)
+    const q = { x, y, ward: this.data.wards.findIndex((w) => w.code === ward), fn }
+    this.riders.add(q)
+    return () => { this.riders.delete(q) }
   }
   /** Names stand on their places. Where two would touch, one leans aside or rises on a longer stem. */
   private placeMarks(c: CanvasRenderingContext2D, now: number) {
@@ -720,7 +800,8 @@ export class TourScene {
   }
   /** Say what is under the cursor. */
   private look() {
-    if (!this.cursor || this.map.isMoving()) return
+    // In the film the pictures are the only targets.
+    if (!this.cursor || this.map.isMoving() || this.scene.night) return
     const t = this.seek(this.cursor.x, this.cursor.y)
     this.setHover(t?.kind === 'ward' ? this.data.wards.indexOf(t.ward) : -1)
     this.map.getCanvas().style.cursor = t ? 'pointer' : ''
@@ -734,6 +815,7 @@ export class TourScene {
     this.onHover(null)
   }
   private onClick = (e: maplibregl.MapMouseEvent) => {
+    if (this.scene.night) return
     const t = this.seek(e.point.x, e.point.y)
     const [x, y] = this.view.ground(e.point.x, e.point.y)
     if (!this.still) {
