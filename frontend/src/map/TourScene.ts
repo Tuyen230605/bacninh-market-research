@@ -785,6 +785,8 @@ export class TourScene {
   }
   private seek(x: number, y: number): Target | null {
     const now = performance.now()
+    // The map may have jumped since the last frame, and the frame is what reads the camera.
+    this.sync()
     if (this.scene.layers.includes('poi')) {
       const i = this.pins.hit(this.view, x, y, this.pinSize(), now)
       if (i >= 0) return { kind: 'poi', index: i, x, y }

@@ -157,7 +157,6 @@ test('Thu thanh hành trình và chọn địa bàn ngay trên bản đồ', asy
   const scale = page.locator('.maplibregl-ctrl-scale, .mapboxgl-ctrl-scale').first()
   const readScale = () => scale.evaluate((el) => [el.textContent, (el as HTMLElement).style.width])
   await expect(scale).not.toHaveText('')
-  const before = await readScale()
   const tip = page.locator('.tour-tip b')
   let point = { x: 0, y: 0 }
   await expect(async () => {
@@ -169,6 +168,8 @@ test('Thu thanh hành trình và chọn địa bàn ngay trên bản đồ', asy
     await expect(tip).toHaveText(/^(Xã|Phường) /, { timeout: 500 })
   }).toPass()
   const ward = (await tip.innerText()).replace(/^(Xã|Phường) /, '')
+  // Only now: the map frames the whole province once its layers are in, and the tip shows that they are.
+  const before = await readScale()
   await page.mouse.click(point.x, point.y)
   await expect(page.locator('.tour-card h2')).toHaveText(ward)
   expect(await readScale()).toEqual(before)
