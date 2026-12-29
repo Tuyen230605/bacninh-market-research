@@ -1,0 +1,36 @@
+{
+  "name": "bacninh-market-research-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phim giới thiệu Bắc Ninh Market Research (Remotion, 1920×1080, 30 fps)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "still": "remotion still src/index.ts Film",
+    "render": "node scripts/render.mjs",
+    "papers": "node scripts/papers.mjs",
+    "facts": "node scripts/check-facts.mjs",
+    "full:studio": "remotion studio src/full/index.ts",
+    "full:render": "node scripts/full/render.mjs",
+    "full:papers": "node scripts/full/papers.mjs",
+    "full:facts": "node scripts/full/check-facts.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.484",
+    "@remotion/cli": "4.0.484",
+    "@remotion/renderer": "4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.484",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/three": "0.180.0",
+    "esbuild": "0.28.1",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22.16"
+  }
+}

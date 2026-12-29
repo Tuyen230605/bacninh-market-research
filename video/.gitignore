@@ -1,0 +1,9 @@
+node_modules/
+out/
+mix/
+# Màn hình app đã quay: xem docs/quay-app.md để quay lại
+public/cap/
+# Tiếng đã trộn và tệp hiệu ứng Mixkit (không được phát tán riêng tệp tiếng)
+public/audio/
+capture/work/
+__pycache__/
