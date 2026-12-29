@@ -346,3 +346,11 @@
   .rail-hint { display: none; }
   .rail-controls { justify-content: space-between; }
 }
+/* Three routes leave no room beside them on a phone, so the stops or the way back to them get a row of their own, wide enough for a thumb. */
+@media (max-width: 759px) {
+  .rail:not(.film-rail, .collapsed) { height: 106px; flex-wrap: wrap; align-content: center; gap: 4px; }
+  .rail:not(.film-rail) .rail-controls:not([hidden]) { display: contents; }
+  .rail:not(.film-rail) .routes { flex: 1; } .rail:not(.film-rail) .routes button { flex: 1; justify-content: center; }
+  .rail:not(.film-rail) :is(ol, .cta) { order: 1; flex: 1 0 100%; } .rail:not(.film-rail) .cta { min-height: 44px; justify-content: center; text-align: center; }
+  .tour:has(.rail:not(.collapsed)) .tour-card { bottom: 139px; max-height: min(48dvh, 420px); }
+}

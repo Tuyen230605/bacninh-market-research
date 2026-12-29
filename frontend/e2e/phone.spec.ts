@@ -39,6 +39,29 @@ test.describe('Điện thoại', () => {
     await expect(page.locator('.tour-card h2')).toHaveText('Thổ Hà')
   })
 
+  test('Ba tuyến và mọi điểm dừng đều đủ rộng để chạm, thẻ không đè lên thanh', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Bắt đầu hành trình' }).tap()
+    const rail = page.getByRole('navigation', { name: 'Các điểm dừng' })
+    await expect(rail.locator('li button')).toHaveCount(7)
+    for (const b of await rail.locator('button:visible').all()) {
+      const box = (await b.boundingBox())!
+      expect(Math.min(box.width, box.height), await b.innerText()).toBeGreaterThanOrEqual(43.5)
+      expect(box.x + box.width).toBeLessThanOrEqual(390)
+    }
+    const card = (await page.locator('.tour-card').boundingBox())!
+    expect(card.y + card.height).toBeLessThan((await rail.boundingBox())!.y)
+    await rail.getByRole('button', { name: 'Cơ hội' }).tap()
+    await expect(page.locator('.tour-card .tc-tag')).toContainText('Điểm cơ hội')
+    // Leaving the route for the map keeps the way back readable.
+    await page.locator('.dock').getByRole('button', { name: 'Dân số' }).tap()
+    const back = rail.getByRole('button', { name: 'Xem hành trình' })
+    expect(await back.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0)
+    await back.tap()
+    await expect(page.locator('.tour-card .tc-tag')).toContainText('Điểm cơ hội')
+  })
+
   test('Không màn nào tràn ngang, nút đủ lớn để chạm', async ({ page }) => {
     const errors = watch(page)
     for (const path of SCREENS) {

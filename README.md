@@ -136,7 +136,7 @@ scripts/build_release.sh bn-2026-12-18
 (cd backend && uv run --frozen pytest -q)    # 37 test, bao gồm kiểm tra release
 (cd frontend && npm ci && npm run lint && npm run build && npm run e2e -- --workers=1)
 (cd frontend && npm exec -- vitest run tests)      # 49 test cho phép tính, phần chuyển động và phim đặc sản
-# 48 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
+# 49 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
 # Đặt CHROME_PATH nếu Chrome không ở /usr/bin/google-chrome.
 backend/.venv/bin/python scripts/perf.py       # NFR-02: 100 request × 5 luồng/kịch bản
 ```
