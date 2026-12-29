@@ -1,0 +1,212 @@
+{
+ "switch-sign": {
+  "peak": 0.067,
+  "dur": 0.167,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2579/2579-preview.mp3"
+ },
+ "tap": {
+  "peak": 0.006,
+  "dur": 0.35,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2585/2585-preview.mp3"
+ },
+ "click": {
+  "peak": 0.006,
+  "dur": 0.45,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2582/2582-preview.mp3"
+ },
+ "crane": {
+  "peak": 1.466,
+  "dur": 3.8,
+  "source": "https://assets.mixkit.co/active_storage/sfx/163/163-preview.mp3"
+ },
+ "wave": {
+  "peak": 0.924,
+  "dur": 3.1,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1498/1498-preview.mp3"
+ },
+ "beam": {
+  "peak": 0.23,
+  "dur": 1.6,
+  "source": "https://assets.mixkit.co/active_storage/sfx/3220/3220-preview.mp3"
+ },
+ "whoosh-quick": {
+  "peak": 0.246,
+  "dur": 1.4,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2605/2605-preview.mp3"
+ },
+ "whoosh-deep": {
+  "peak": 0.487,
+  "dur": 2.7,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2604/2604-preview.mp3"
+ },
+ "whoosh-fast": {
+  "peak": 0.51,
+  "dur": 1.1,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3"
+ },
+ "swirl": {
+  "peak": 1.475,
+  "dur": 1.95,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1493/1493-preview.mp3"
+ },
+ "throw": {
+  "peak": 0.156,
+  "dur": 0.9,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1488/1488-preview.mp3"
+ },
+ "suck": {
+  "peak": 0.332,
+  "dur": 0.8,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2608/2608-preview.mp3"
+ },
+ "zoom": {
+  "peak": 0.476,
+  "dur": 1.1,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2625/2625-preview.mp3"
+ },
+ "hit-low": {
+  "peak": 0.21,
+  "dur": 2.0,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2303/2303-preview.mp3"
+ },
+ "hit-short": {
+  "peak": 0.085,
+  "dur": 1.05,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2299/2299-preview.mp3"
+ },
+ "thud": {
+  "peak": 0.149,
+  "dur": 0.55,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2148/2148-preview.mp3"
+ },
+ "blow": {
+  "peak": 0.188,
+  "dur": 0.58,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2150/2150-preview.mp3"
+ },
+ "reveal": {
+  "peak": 2.175,
+  "dur": 6.5,
+  "source": "https://assets.mixkit.co/active_storage/sfx/788/788-preview.mp3"
+ },
+ "stone": {
+  "peak": 0.123,
+  "dur": 1.1,
+  "source": "https://assets.mixkit.co/active_storage/sfx/756/756-preview.mp3"
+ },
+ "glint": {
+  "peak": 0.379,
+  "dur": 2.0,
+  "source": "https://assets.mixkit.co/active_storage/sfx/3083/3083-preview.mp3"
+ },
+ "aura": {
+  "peak": 0.929,
+  "dur": 4.0,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2581/2581-preview.mp3"
+ },
+ "shimmer": {
+  "peak": 0.717,
+  "dur": 2.6,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2633/2633-preview.mp3"
+ },
+ "sheet-a": {
+  "peak": 0.361,
+  "dur": 0.75,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1530/1530-preview.mp3"
+ },
+ "sheet-b": {
+  "peak": 0.326,
+  "dur": 0.8,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1105/1105-preview.mp3"
+ },
+ "sheet-c": {
+  "peak": 0.142,
+  "dur": 0.42,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1104/1104-preview.mp3"
+ },
+ "card": {
+  "peak": 0.423,
+  "dur": 0.88,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2380/2380-preview.mp3"
+ },
+ "wrap": {
+  "peak": 0.264,
+  "dur": 0.9,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2996/2996-preview.mp3"
+ },
+ "tiles": {
+  "peak": 0.105,
+  "dur": 0.34,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2384/2384-preview.mp3"
+ },
+ "grains": {
+  "peak": 0.279,
+  "dur": 1.5,
+  "source": "https://assets.mixkit.co/active_storage/sfx/1494/1494-preview.mp3"
+ },
+ "drop": {
+  "peak": 0.043,
+  "dur": 1.6,
+  "source": "https://assets.mixkit.co/active_storage/sfx/3179/3179-preview.mp3"
+ },
+ "marker": {
+  "peak": 0.043,
+  "dur": 0.7,
+  "source": "https://assets.mixkit.co/active_storage/sfx/2998/2998-preview.mp3"
+ },
+ "snap": {
+  "peak": 0.114,
+  "dur": 0.45,
+  "source": "https://assets.mixkit.co/active_storage/sfx/3115/3115-preview.mp3"
+ },
+ "count-99": {
+  "peak": 0.0,
+  "dur": 2.8,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "count-km": {
+  "peak": 0.0,
+  "dur": 2.0,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "count-22": {
+  "peak": 0.0,
+  "dur": 1.1,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "count-7": {
+  "peak": 0.0,
+  "dur": 0.65,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "rain": {
+  "peak": 0.0,
+  "dur": 2.5,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "labels": {
+  "peak": 0.0,
+  "dur": 0.8,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "rows": {
+  "peak": 0.0,
+  "dur": 0.85,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "knock": {
+  "peak": 0.0,
+  "dur": 0.2,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "ratchet": {
+  "peak": 0.0,
+  "dur": 3.4,
+  "source": "tự tạo (audio/effects.py)"
+ },
+ "night": {
+  "peak": 0.0,
+  "dur": 11.0,
+  "source": "tự tạo (audio/effects.py)"
+ }
+}
