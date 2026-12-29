@@ -8,11 +8,15 @@ import type { Insets, Lead, Scene, Target, TourScene } from '../../map/TourScene
 import type { Rect } from '../../stage/labels'
 import { PLANS, presetsOf, radiusOf, RAMP, scoreOf, type PlanId, type TourData, type TourWard } from '../../stage/data'
 import type { Category } from '../../stage/sprites'
-import { SHEETS, type SheetKey } from '../../stage/stack'
+import { SHEETS, type Flat, type SheetKey } from '../../stage/stack'
 import { useTour } from '../../stage/useTour'
 import { useApp } from '../../store/app'
 import { useMotion } from '../../store/motion'
 import { openScreen, useScreen } from '../../store/screen'
+import { sceneOf, wipeOf } from '../taste/dishes'
+import Film from '../taste/Film'
+import { filmRoom } from '../taste/frame'
+import { useCut } from '../taste/useCut'
 import { FIGURE, LAYER_ICON } from './art'
 import Intro, { type IntroHandle } from './Intro'
 import { keepPlace, lastPlace, restart, type Place } from './place'
@@ -88,8 +92,15 @@ function Stage({ data }: { data: TourData }) {
     }).catch(() => {})
     return () => { live = false }
   }, [data])
-  const stops = useMemo(() => (route === 'market' ? market(data, extra, plan) : heritage(data)), [data, route, extra, plan])
+  /** The route behind the layers of the opening scene, also after the film. */
+  const base = route === 'heritage' ? 'heritage' : 'market'
+  const stops = useMemo(() => (base === 'market' ? market(data, extra, plan) : heritage(data)), [data, base, extra, plan])
   const stop = stops[Math.min(i, stops.length - 1)]
+  /** The film about specialities is the third route. It has its own stage, its own strip and its own timer. */
+  const film = route === 'taste' && mode === 'tour'
+  const { canvas, cut } = useCut(!motion)
+  /** The paper lands on the dark stage: the header stays light on the way there. */
+  const [dusk, setDusk] = useState(false)
 
   /* ---------- the live map ---------- */
   useEffect(() => {
@@ -104,7 +115,7 @@ function Stage({ data }: { data: TourData }) {
   // After every render, before the camera sets off: a card can be tall or short, a legend can come and go.
   useEffect(() => {
     if (!scene || phase !== 'out') return
-    const measure = () => { if (root.current) scene.setRoom(...room(root.current)) }
+    const measure = () => { if (film) scene.setRoom(filmRoom(innerWidth, innerHeight, i)); else if (root.current) scene.setRoom(...room(root.current)) }
     measure()
     addEventListener('resize', measure)
     return () => removeEventListener('resize', measure)
@@ -119,12 +130,13 @@ function Stage({ data }: { data: TourData }) {
   useEffect(() => scene?.sleep(phase === 'open'), [phase, scene])
 
   const current = useMemo((): Scene => {
+    if (film) return sceneOf(i, data)
     if (mode === 'tour' && stop) {
       return { ...stop.scene, cats }
     }
     const lead: Lead | null = (['poi', 'site', 'pop', 'road', 'ward', 'prov'] as SheetKey[]).find((k) => layers.includes(k)) ?? null
     return { layers, lead, view: null, focus: ward?.code ?? null, cats }
-  }, [mode, stop, layers, ward, cats])
+  }, [data, film, i, mode, stop, layers, ward, cats])
   // Same stop, new content (filter, plan, late results): repaint without flying again.
   const place = [mode, route, i, ward?.code].join()
   const shown = useRef('')
@@ -146,19 +158,21 @@ function Stage({ data }: { data: TourData }) {
   }, [current, place, mode, phase, ward, data, scene])
 
   /* ---------- moving between the paper stack and the map ---------- */
-  const land = useCallback((key: SheetKey, next: () => void) => {
+  const land = useCallback((key: SheetKey, next: () => void, night = false) => {
     setPhase('diving')
+    setDusk(night)
     scene?.setRoom(landing())
-    scene?.show({ layers: key === 'prov' ? ['prov'] : ['prov', key], lead: null, view: 'all' }, true)
+    scene?.show({ layers: key === 'prov' ? ['prov'] : ['prov', key], lead: null, view: 'all', night: night ? { stand: null, thread: [] } : null }, true)
     void intro.current?.dive(key, scene?.flat() ?? null).then(() => { next(); setPhase('out') })
   }, [scene])
-  const toStop = useCallback((n: number, play = false) => {
-    const go = () => { setMode('tour'); setI(n); setWard(null); setPlaying(play && motion); setCats([]); setPlan('base') }
-    if (mode === 'stack') {
+  const toStop = useCallback((n: number, play = false, to: RouteId = route) => {
+    const go = () => { setMode('tour'); setRoute(to); setI(n); setWard(null); setPlaying(play && motion); setCats([]); setPlan('base') }
+    if (mode === 'stack' && to === 'taste') land('prov', go, true)
+    else if (mode === 'stack') {
       const layer = stops[n].layer
       land(layer === 'score' ? 'pop' : layer === 'trail' ? 'ward' : layer, go)
     } else go()
-  }, [mode, stops, land, motion])
+  }, [mode, route, stops, land, motion])
   const toFree = useCallback((on: SheetKey[], w: TourWard | null = null) => {
     const go = () => { setMode('free'); setLayers(on); setWard(w); setPlaying(false) }
     if (mode === 'stack') { flights.current = 0; land(on.includes('pop') ? 'pop' : 'prov', go) } else go()
@@ -167,11 +181,12 @@ function Stage({ data }: { data: TourData }) {
     setPlaying(false)
     setWard(null)
     setTip(null)
+    const lift = (flat: Flat | null) => { intro.current?.open(flat); setPhase('open'); setMode('stack'); shown.current = '' }
+    if (film) { cut(wipeOf(i), () => lift(scene?.home() ?? null)); return }
     const flat = scene?.home() ?? null
-    const lift = () => { intro.current?.open(flat); setPhase('open'); setMode('stack'); shown.current = '' }
-    if (scene && motion) scene.arrived(lift)
-    else lift()
-  }, [motion, scene])
+    if (scene && motion) scene.arrived(() => lift(flat))
+    else lift(flat)
+  }, [motion, scene, film, i, cut])
   // The logo was clicked while the tour is open.
   useEffect(() => useScreen.subscribe(({ home }) => {
     if (home === seenHome) return
@@ -185,7 +200,7 @@ function Stage({ data }: { data: TourData }) {
 
   // Autoplay waits while the tab is hidden.
   useEffect(() => {
-    if (!playing || mode !== 'tour') return
+    if (!playing || mode !== 'tour' || film) return
     let timer = 0
     let left = STOP_MS
     let from = 0
@@ -194,9 +209,9 @@ function Stage({ data }: { data: TourData }) {
     run()
     document.addEventListener('visibilitychange', pause)
     return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', pause) }
-  }, [playing, mode, i, stops.length])
+  }, [playing, mode, film, i, stops.length])
   useEffect(() => {
-    if (mode !== 'tour') return
+    if (mode !== 'tour' || film) return
     const key = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest('input,select')) return
       const d = e.key === 'ArrowRight' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'PageUp' ? -1 : 0
@@ -205,20 +220,29 @@ function Stage({ data }: { data: TourData }) {
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
-  }, [mode, i, stops.length, toStop])
+  }, [mode, film, i, stops.length, toStop])
+  /** Into the film and out of it goes through a cut, because the whole stage changes. */
+  const turn = (to: RouteId) => {
+    if (to === route && mode === 'tour') return
+    if (film || to === 'taste') { setPlaying(false); cut('sheets', () => toStop(0, to === 'taste', to)) }
+    else toStop(0, false, to)
+  }
 
-  const card = mode === 'tour' ? stop : null
+  const card = mode === 'tour' && !film ? stop : null
   const on = mode === 'tour' ? stop.scene.layers : layers
   const toggleCat = (c: Category) => { setPlaying(false); setCats((v) => (v.includes(c) ? v.filter((x) => x !== c) : [...v, c])) }
   const visit = (code: string) => { const w = data.byCode.get(code); if (w) toFree(on, w) }
-  const marks = mode === 'tour' ? stop.marks : ward ? [{ id: 'w', label: ward.name, ll: data.frame.inv(ward.x, ward.y), main: true }] : []
+  const marks = film ? [] : mode === 'tour' ? stop.marks : ward ? [{ id: 'w', label: ward.name, ll: data.frame.inv(ward.x, ward.y), main: true }] : []
 
   return (
-    <div ref={root} className={'tour ' + mode + ' ' + phase}>
-      <Intro ref={intro} data={data} still={!motion} phase={phase} onPick={(k) => toStop(Math.max(0, stops.findIndex((s) => s.layer === k)))}
-        onStart={() => toStop(0, true)} onFree={() => toFree(['prov', 'pop'])} />
+    <div ref={root} className={'tour ' + mode + ' ' + phase + (film || (dusk && phase === 'diving') ? ' film' : '')}>
+      <Intro ref={intro} data={data} still={!motion} phase={phase} onPick={(k) => toStop(Math.max(0, stops.findIndex((s) => s.layer === k)), false, base)}
+        onStart={() => toStop(0, true, base)} onFilm={() => toStop(0, true, 'taste')} onFree={() => toFree(['prov', 'pop'])} />
 
-      {phase === 'out' && <>
+      {phase === 'out' && film && (
+        <Film scene={scene} i={i} set={setI} playing={playing} play={setPlaying} still={!motion} cut={cut}><Routes route={route} set={turn} /></Film>
+      )}
+      {phase === 'out' && !film && <>
         <div className="marks" aria-hidden="true">{scene && marks.map((m) => <MapMark key={place + m.id} mark={m} scene={scene} />)}</div>
         {tip && <Tip t={tip} data={data} lead={current.lead} score={extra.scores?.[plan]} />}
         <Dock on={on} toggle={(k) => toFree(on.includes(k) ? on.filter((x) => x !== k) : [...on, k], ward)} stack={toStack} scene={scene} />
@@ -249,9 +273,10 @@ function Stage({ data }: { data: TourData }) {
           {mode === 'free'
             ? <><button className="cta small" onClick={() => toStop(i, true)}><Play size={16} fill="currentColor" />Chạy hành trình</button><span className="rail-hint">Rê chuột để xem, bấm vào một xã, phường để bay tới</span></>
             : <Rail stops={stops} i={i} playing={playing} go={(n) => { setPlaying(false); toStop(n) }} toggle={() => { if (!playing && i === stops.length - 1) toStop(0, true); else setPlaying(!playing) }} still={!motion} />}
-          <Routes route={route} set={(r) => { setRoute(r); setI(0); setMode('tour'); setWard(null); setCats([]) }} />
+          <Routes route={route} set={turn} />
         </nav>
       </>}
+      <canvas className="film-cut" ref={canvas} aria-hidden="true" />
       {phase !== 'open' && !map && <div className="tour-loading" role="status">Đang mở bản đồ…</div>}
     </div>
   )
@@ -305,12 +330,13 @@ function Rail({ stops, i, playing, go, toggle, still }: { stops: Stop[]; i: numb
 }
 
 function Routes({ route, set }: { route: RouteId; set: (r: RouteId) => void }) {
-  const group = useIndicator<HTMLDivElement>(route === 'market' ? 0 : 1)
+  const group = useIndicator<HTMLDivElement>(['market', 'heritage', 'taste'].indexOf(route))
   return (
     <div className="pill routes" role="group" aria-label="Chọn tuyến" ref={group}>
       <span className="indicator" aria-hidden="true" />
       <button aria-pressed={route === 'market'} onClick={() => set('market')}>Thị trường</button>
       <button aria-pressed={route === 'heritage'} onClick={() => set('heritage')}>Di sản</button>
+      <button aria-pressed={route === 'taste'} onClick={() => set('taste')}>Đặc sản</button>
     </div>
   )
 }

@@ -8,7 +8,7 @@
 .top-brand:hover .brand-mark > :is(path, g) { animation: float-layers .9s var(--soft); } .brand-mark > path:nth-of-type(2) { animation-delay: .07s !important; } .brand-mark > g { animation-delay: .14s !important; }
 @keyframes float-layers { 40% { transform: translateY(-3.5px); } }
 /* Over the live map the name gets a plate of its own, like everything else up here. */
-.app[data-screen=tour]:not(:has(.tour.open)) .top-brand { background: #fffffff0; box-shadow: 0 2px 14px #0a343414; }
+.app[data-screen=tour]:not(:has(.tour:is(.open, .film))) .top-brand { background: #fffffff0; box-shadow: 0 2px 14px #0a343414; }
 .top-tools { justify-self: end; display: flex; gap: 4px; }
 .top-tools .btn, .hdr-tools .btn { min-height: 44px; border-radius: 13px; background: #fffffff0; color: #2f474d; box-shadow: 0 2px 10px #0a343414; }
 .top-tools .btn, .hdr-tools .btn:not(.wide) { width: 44px; padding: 0; }
@@ -41,16 +41,25 @@
 .screen-nav a { view-transition-class: nav-word; }
 .screen-nav a:nth-of-type(1) { view-transition-name: nav-1; } .screen-nav a:nth-of-type(2) { view-transition-name: nav-2; } .screen-nav a:nth-of-type(3) { view-transition-name: nav-3; } .screen-nav a:nth-of-type(4) { view-transition-name: nav-4; }
 /* Over the dark opening scene the header is light. */
-.app:has(.tour.open) .topbar { --ring: #f2b632; color: white; }
-.app:has(.tour.open) .screen-nav { background: #ffffff1f; box-shadow: none; }
-.app:has(.tour.open) .screen-nav a:not([aria-current=page]) { color: #e6f1ef; }
-.app:has(.tour.open) .screen-nav a:not([aria-current=page]):hover { color: white; }
-.app:has(.tour.open) .top-tools .btn { background: #ffffff1f; color: white; box-shadow: none; }
+.app:has(.tour:is(.open, .film)) .topbar { --ring: #f2b632; color: white; }
+.app:has(.tour:is(.open, .film)) .screen-nav { background: #ffffff1f; box-shadow: none; }
+.app:has(.tour:is(.open, .film)) .screen-nav a:not([aria-current=page]) { color: #e6f1ef; }
+.app:has(.tour:is(.open, .film)) .screen-nav a:not([aria-current=page]):hover { color: white; }
+.app:has(.tour:is(.open, .film)) .top-tools .btn { background: #ffffff1f; color: white; box-shadow: none; }
+/* The cuts of the film pass under the header, so its parts stand on a ground of their own. */
+.app:has(.tour.film) :is(.screen-nav, .top-tools .btn) { background: #14474a; }
+.app:has(.tour.film) .top-brand { background: #0b2729; }
 
 /* On the presentation screens the map fills the window and its workspace controls are put away. */
 .app:not([data-screen=work]) .center { position: fixed; inset: 0; margin: 0; border-radius: 0; background: #e4ebe9; }
 .app:not([data-screen=work]) .center :is(.layout-tools, .legend, .map-notice, .map-hint) { display: none; }
 .app:not([data-screen=work]) .center :is(.maplibregl-ctrl-top-right, .mapboxgl-ctrl-top-right) { display: none; }
+/* The film goes on in the dark behind the map, also while the map is still loading. */
+.app:has(.tour:is(.open, .film)) .center { background: #0b2729; }
+.app:has(.tour:is(.open, .film)) .map-loading { background: #0b2729; color: white; }
+.app:has(.tour:is(.open, .film)) .provider-badge { background: transparent; color: #9edfc9; }
+.app:has(.tour:is(.open, .film)) .center :is(.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib) { background: #0b2729; color: #9edfc9; }
+.app:has(.tour:is(.open, .film)) .center :is(.maplibregl-ctrl-attrib, .mapboxgl-ctrl-attrib) a { color: #d6f1e6; }
 .app:is([data-screen=review], [data-screen=chance]) .center { visibility: hidden; }
 .app[data-screen=tour] .provider-badge { top: auto; bottom: 4px; left: 40px; box-shadow: none; padding: 1px 9px; border-radius: 99px; }
 /* The credits of the map stay readable below the rail. */

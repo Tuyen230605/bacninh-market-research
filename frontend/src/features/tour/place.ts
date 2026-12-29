@@ -2,7 +2,7 @@ import type { SheetKey } from '../../stage/stack'
 import { openScreen } from '../../store/screen'
 
 /** Where the visitor left the tour, so that a look at another screen does not send them back to the start. */
-export interface Place { mode: 'stack' | 'tour' | 'free'; route: 'market' | 'heritage'; stop: number; layers: SheetKey[]; ward: string | null }
+export interface Place { mode: 'stack' | 'tour' | 'free'; route: 'market' | 'heritage' | 'taste'; stop: number; layers: SheetKey[]; ward: string | null }
 const START: Place = { mode: 'stack', route: 'market', stop: 0, layers: ['prov', 'pop'], ward: null }
 let place = START
 export const lastPlace = () => place

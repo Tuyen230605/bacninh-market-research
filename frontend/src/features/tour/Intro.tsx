@@ -5,6 +5,7 @@ import { fmt } from '../../lib/format'
 import { classOf, RAMP, type TourData } from '../../stage/data'
 import type { Category } from '../../stage/sprites'
 import { clamp } from '../../stage/view'
+import { picture } from '../taste/prints'
 import { SHEETS, Stack, type Flat, type SheetKey } from '../../stage/stack'
 import { FIGURE, LAYER_ICON } from './art'
 import { CategoryIcon } from './icons'
@@ -21,6 +22,7 @@ interface Props {
   phase: 'open' | 'diving' | 'out'
   onPick: (key: SheetKey) => void
   onStart: () => void
+  onFilm: () => void
   onFree: () => void
   ref: Ref<IntroHandle>
 }
@@ -47,7 +49,7 @@ function Detail({ k, d }: { k: SheetKey; d: TourData }) {
   return <><span className="towers">{[14, 22, 11, 26, 17, 20, 12].map((h, i) => <i key={i} style={{ height: h, animationDelay: i * 50 + 'ms' }} />)}</span>{d.meta.row_counts.industrial_zones} khu, cụm công nghiệp</>
 }
 
-export default function Intro({ data, still, phase, onPick, onStart, onFree, ref }: Props) {
+export default function Intro({ data, still, phase, onPick, onStart, onFilm, onFree, ref }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const stack = useRef<Stack | null>(null)
   const els = useRef<Record<string, HTMLElement | SVGElement | null>>({})
@@ -155,6 +157,10 @@ export default function Intro({ data, still, phase, onPick, onStart, onFree, ref
           <button className="cta" onClick={onStart}>Bắt đầu hành trình</button>
           <button className="cta ghost" onClick={onFree}>Tự khám phá</button>
         </div>
+        <button className="film-door" onClick={onFilm}>
+          <i aria-hidden="true">{['vai', 'ga', 'banhda'].map((id) => <img key={id} src={picture(id)} alt="" />)}</i>
+          <span>Phim đặc sản<small>12 món ngon và nghề cũ</small></span>
+        </button>
       </div>
     </div>
   )
