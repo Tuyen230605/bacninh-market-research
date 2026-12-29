@@ -1,0 +1,20 @@
+import type { TakeData } from './Take'
+import chance from './data/take/chance.json'
+import compare from './data/take/compare.json'
+import dash from './data/take/dash.json'
+import out from './data/take/export.json'
+import free from './data/take/free.json'
+import heritage from './data/take/heritage.json'
+import layers from './data/take/layers.json'
+import phone from './data/take/phone.json'
+import phone2 from './data/take/phone2.json'
+import radius from './data/take/radius.json'
+import review from './data/take/review.json'
+import scores from './data/take/scores.json'
+import sources from './data/take/sources.json'
+import taste from './data/take/taste.json'
+import tour from './data/take/tour.json'
+import work from './data/take/work.json'
+
+/** What the camera scripts wrote down while filming (`capture/full/takes.mjs`). */
+export const TAKES = { chance, compare, dash, export: out, free, heritage, layers, phone, phone2, radius, review, scores, sources, taste, tour, work } as unknown as Record<string, TakeData>

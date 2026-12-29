@@ -1,0 +1,2222 @@
+[
+[
+0,
+"night",
+-19,
+"Đêm bên ngoài cửa hàng, dế kêu xa"
+],
+[
+0.9,
+"switch-sign",
+-4,
+"Bật công tắc, biển \"?\" chớp"
+],
+[
+1.16,
+"tap",
+-15,
+"Biển chớp lần hai rồi sáng hẳn"
+],
+[
+2.7,
+"tap",
+-9,
+"Cửa kính sáng đèn"
+],
+[
+3.05,
+"aura",
+-13,
+"Ánh đèn toả ra vỉa hè"
+],
+[
+6.92,
+"hit-low",
+-5,
+"Câu hỏi hiện ra"
+],
+[
+6.97,
+"glint",
+-14,
+"Câu hỏi loé sáng"
+],
+[
+9.66,
+"crane",
+-8,
+"Máy quay cất lên cao"
+],
+[
+10.06,
+"count-99",
+-16,
+"Số đếm chạy tới 99"
+],
+[
+10.46,
+"wave",
+-9,
+"Sóng sáng lan qua các xã, phường"
+],
+[
+15.04,
+"whoosh-quick",
+-13,
+"Lao tới mảnh thứ nhất"
+],
+[
+15.14,
+"hit-short",
+-8,
+"Giữa phố"
+],
+[
+15.73,
+"throw",
+-11,
+"Quét sang mảnh thứ hai"
+],
+[
+15.83,
+"hit-short",
+-9,
+"Cạnh khu công nghiệp"
+],
+[
+17.09,
+"whoosh-quick",
+-13,
+"Quét sang mảnh thứ ba"
+],
+[
+17.19,
+"hit-short",
+-9,
+"Một xã miền núi"
+],
+[
+20.09,
+"whoosh-deep",
+-11,
+"Lùi ra thấy cả tỉnh"
+],
+[
+20.44,
+"beam",
+-11,
+"Đèn quét lần một"
+],
+[
+21.19,
+"beam",
+-12,
+"Đèn quét lần hai"
+],
+[
+24.3,
+"crane",
+-16,
+"Đêm lắng xuống"
+],
+[
+26.07,
+"shimmer",
+-13,
+"Tuyến đường sáng lên từng chặng"
+],
+[
+30.06,
+"whoosh-fast",
+-9,
+"Lao xuống cửa hàng"
+],
+[
+32.69,
+"sheet-a",
+-8,
+"Lớp 1 rơi xuống: địa giới"
+],
+[
+33.44,
+"sheet-b",
+-8,
+"Lớp 2: xã, phường"
+],
+[
+34.04,
+"sheet-a",
+-7,
+"Lớp 3: dân số"
+],
+[
+34.49,
+"sheet-b",
+-6,
+"Lớp 4: đường, ngõ"
+],
+[
+34.79,
+"sheet-c",
+-5,
+"Lớp 5: điểm quan tâm"
+],
+[
+35.09,
+"reveal",
+0,
+"Sáu lớp khớp lại, tên phim hiện"
+],
+[
+35.09,
+"sheet-a",
+-4,
+"Lớp 6: công ty"
+],
+[
+35.69,
+"shimmer",
+-9,
+"Ánh sáng chạy qua các lớp"
+],
+[
+37.9,
+"whoosh-quick",
+-13,
+"Chữ rút xuống"
+],
+[
+38.3,
+"suck",
+-10,
+"Trang thật bay vào trong cửa sổ trình duyệt"
+],
+[
+44.23,
+"labels",
+-14,
+"Sáu nhãn lớp"
+],
+[
+45.33,
+"card",
+-13,
+"Bốn màn hình"
+],
+[
+46.32,
+"stone",
+-12,
+"Một câu hỏi"
+],
+[
+49.98,
+"whoosh-deep",
+-12,
+"Trải tuyến đường bảy chặng"
+],
+[
+50.94,
+"rows",
+-14,
+"Bảy điểm dừng"
+],
+[
+56.55,
+"whoosh-deep",
+-9,
+"Chặng 1: cửa hàng bay lên"
+],
+[
+57.6,
+"blow",
+-7,
+"Chặng 1: cửa hàng đáp xuống"
+],
+[
+57.6,
+"hit-short",
+-8,
+"Chặng 1: đáp xuống"
+],
+[
+57.95,
+"glint",
+-16,
+"Chặng 1: đèn sáng"
+],
+[
+59.95,
+"sheet-b",
+-8,
+"Trang \"Sáu lớp\" dựng lên từ bản đồ"
+],
+[
+62.55,
+"whoosh-deep",
+-14,
+"Tới gần chồng lớp"
+],
+[
+65.57,
+"sheet-c",
+-13,
+"Tới lớp địa giới"
+],
+[
+69.46,
+"tiles",
+-13,
+"Tới lớp xã, phường"
+],
+[
+75.72,
+"sheet-c",
+-13,
+"Tới lớp dân số"
+],
+[
+80.38,
+"tiles",
+-13,
+"Tới lớp đường"
+],
+[
+84.84,
+"sheet-c",
+-13,
+"Tới lớp điểm quan tâm"
+],
+[
+90.09,
+"tiles",
+-13,
+"Tới lớp công ty"
+],
+[
+94.79,
+"whoosh-quick",
+-13,
+"Lùi ra thấy cả sáu lớp"
+],
+[
+98.91,
+"zoom",
+-15,
+"Lên thanh bốn trang"
+],
+[
+101.26,
+"tap",
+-14,
+"Hành trình"
+],
+[
+102.66,
+"tap",
+-14,
+"Mạnh, yếu"
+],
+[
+103.94,
+"tap",
+-14,
+"Cơ hội"
+],
+[
+105.12,
+"tap",
+-14,
+"Phân tích"
+],
+[
+107.95,
+"suck",
+-12,
+"Trang \"Sáu lớp\" thu về bản đồ"
+],
+[
+109.35,
+"whoosh-deep",
+-9,
+"Chặng 2: cửa hàng bay lên"
+],
+[
+110.4,
+"blow",
+-7,
+"Chặng 2: cửa hàng đáp xuống"
+],
+[
+110.4,
+"hit-short",
+-8,
+"Chặng 2: đáp xuống"
+],
+[
+110.75,
+"glint",
+-16,
+"Chặng 2: đèn sáng"
+],
+[
+112.75,
+"sheet-b",
+-8,
+"Trang \"Hành trình\" dựng lên từ bản đồ"
+],
+[
+114.41,
+"click",
+-10.7,
+"Bấm chuột trong cảnh tour"
+],
+[
+114.64,
+"whoosh-fast",
+-9,
+"Các lớp sập xuống thành bản đồ"
+],
+[
+120.5,
+"labels",
+-14,
+"Bảy điểm dừng"
+],
+[
+122.32,
+"whoosh-deep",
+-13,
+"Bản đồ tự bay"
+],
+[
+127.12,
+"card",
+-15,
+"Mạnh và yếu"
+],
+[
+129.77,
+"whoosh-deep",
+-11,
+"Bay sang điểm 99 xã, phường"
+],
+[
+131.25,
+"stone",
+-11,
+"Các phường nhô lên"
+],
+[
+134.6,
+"whoosh-deep",
+-12,
+"Bay sang Dân số"
+],
+[
+135.93,
+"grains",
+-13,
+"Cột dân số mọc lên"
+],
+[
+142.0,
+"thud",
+-11,
+"Biên Sơn: 57"
+],
+[
+143.79,
+"whoosh-deep",
+-10,
+"Rời điểm dừng"
+],
+[
+145.94,
+"whoosh-fast",
+-11,
+"Sà xuống con ngõ"
+],
+[
+150.6,
+"count-km",
+-17,
+"Số đoạn đường"
+],
+[
+154.67,
+"whoosh-deep",
+-11,
+"Bay sang Kinh Bắc"
+],
+[
+156.82,
+"drop",
+-11,
+"Vòng 1 km loang ra"
+],
+[
+157.88,
+"rain",
+-15,
+"507 điểm cắm xuống"
+],
+[
+161.95,
+"click",
+-9.8,
+"Bấm chuột trong cảnh tour"
+],
+[
+163.02,
+"rows",
+-15,
+"Những nhóm khác lùi lại"
+],
+[
+165.46,
+"click",
+-10.0,
+"Bấm chuột trong cảnh tour"
+],
+[
+165.96,
+"whoosh-deep",
+-12,
+"Bay sang khu công nghiệp"
+],
+[
+166.62,
+"stone",
+-13,
+"Khối công ty cao lên"
+],
+[
+170.85,
+"click",
+-10.0,
+"Bấm chuột trong cảnh tour"
+],
+[
+171.4,
+"whoosh-deep",
+-11,
+"Bay sang điểm cuối"
+],
+[
+173.59,
+"aura",
+-13,
+"Các cột vàng"
+],
+[
+174.32,
+"hit-short",
+-10,
+"Phương Liễu"
+],
+[
+174.37,
+"glint",
+-14,
+"Phương Liễu loé sáng"
+],
+[
+180.95,
+"whoosh-quick",
+-11,
+"Rời đoàn"
+],
+[
+185.76,
+"tap",
+-16,
+"Số liệu hiện dưới chuột"
+],
+[
+187.6,
+"click",
+-9.8,
+"Bấm chuột trong cảnh free"
+],
+[
+188.24,
+"whoosh-deep",
+-11,
+"Bay đến tận nơi"
+],
+[
+191.22,
+"click",
+-10.4,
+"Bấm chuột trong cảnh free"
+],
+[
+191.43,
+"knock",
+-19.7,
+"Gõ chữ không dấu"
+],
+[
+191.55,
+"knock",
+-19.2,
+"Gõ chữ không dấu"
+],
+[
+191.67,
+"knock",
+-17.2,
+"Gõ chữ không dấu"
+],
+[
+191.79,
+"knock",
+-18.0,
+"Gõ chữ không dấu"
+],
+[
+191.91,
+"knock",
+-19.7,
+"Gõ chữ không dấu"
+],
+[
+192.03,
+"knock",
+-18.5,
+"Gõ chữ không dấu"
+],
+[
+192.15,
+"knock",
+-18.3,
+"Gõ chữ không dấu"
+],
+[
+192.99,
+"whoosh-deep",
+-13,
+"Bay tới Phù Khê"
+],
+[
+195.59,
+"click",
+-9.9,
+"Bấm chuột trong cảnh free"
+],
+[
+196.36,
+"click",
+-9.7,
+"Bấm chuột trong cảnh free"
+],
+[
+197.09,
+"click",
+-10.8,
+"Bấm chuột trong cảnh free"
+],
+[
+200.22,
+"click",
+-9.7,
+"Bấm chuột trong cảnh free"
+],
+[
+200.62,
+"sheet-a",
+-10,
+"Các lớp bung ra"
+],
+[
+200.89,
+"sheet-b",
+-11,
+"Các lớp bung ra"
+],
+[
+201.12,
+"sheet-c",
+-12,
+"Các lớp bung ra"
+],
+[
+205.15,
+"suck",
+-12,
+"Trang \"Hành trình\" thu về bản đồ"
+],
+[
+206.55,
+"whoosh-deep",
+-9,
+"Chặng 3: cửa hàng bay lên"
+],
+[
+207.6,
+"blow",
+-7,
+"Chặng 3: cửa hàng đáp xuống"
+],
+[
+207.6,
+"hit-short",
+-8,
+"Chặng 3: đáp xuống"
+],
+[
+207.95,
+"glint",
+-16,
+"Chặng 3: đèn sáng"
+],
+[
+209.95,
+"sheet-b",
+-8,
+"Trang \"Di sản\" dựng lên từ bản đồ"
+],
+[
+213.61,
+"click",
+-10.4,
+"Bấm chuột trong cảnh heritage"
+],
+[
+215.44,
+"whoosh-deep",
+-13,
+"Tới Thổ Hà"
+],
+[
+216.54,
+"click",
+-10.3,
+"Bấm chuột trong cảnh heritage"
+],
+[
+217.04,
+"whoosh-quick",
+-14,
+"Tới Đền Đô"
+],
+[
+218.94,
+"click",
+-10.8,
+"Bấm chuột trong cảnh heritage"
+],
+[
+219.44,
+"whoosh-quick",
+-15,
+"Tới chùa Phật Tích"
+],
+[
+219.75,
+"click",
+-10.0,
+"Bấm chuột trong cảnh heritage"
+],
+[
+220.2,
+"whoosh-quick",
+-15,
+"Tới chùa Dâu"
+],
+[
+221.13,
+"click",
+-10.6,
+"Bấm chuột trong cảnh heritage"
+],
+[
+221.58,
+"tiles",
+-11,
+"Tới Đông Hồ, ván in"
+],
+[
+221.93,
+"click",
+-9.7,
+"Bấm chuột trong cảnh heritage"
+],
+[
+222.38,
+"stone",
+-12,
+"Tới Đại Bái, tiếng gò đồng"
+],
+[
+222.79,
+"click",
+-10.6,
+"Bấm chuột trong cảnh heritage"
+],
+[
+223.14,
+"grains",
+-13,
+"Tới Phù Lãng, đất gốm"
+],
+[
+227.77,
+"card",
+-15,
+"Mạnh gì, thiếu gì"
+],
+[
+233.28,
+"click",
+-10.2,
+"Bấm chuột trong cảnh heritage"
+],
+[
+236.75,
+"wave",
+-13,
+"Chuyển cảnh: quan họ"
+],
+[
+237.78,
+"tiles",
+-8,
+"Chuyển cảnh: tranh Đông Hồ"
+],
+[
+238.56,
+"sheet-a",
+-8,
+"Chuyển cảnh: nem Bùi"
+],
+[
+239.12,
+"grains",
+-9,
+"Chuyển cảnh: bánh phu thê"
+],
+[
+240.79,
+"wrap",
+-9,
+"Chuyển cảnh: bánh tẻ"
+],
+[
+241.82,
+"drop",
+-9,
+"Chuyển cảnh: rượu làng Vân"
+],
+[
+242.74,
+"throw",
+-9,
+"Chuyển cảnh: gà đồi"
+],
+[
+243.7,
+"sheet-c",
+-8,
+"Chuyển cảnh: chè Bản Ven"
+],
+[
+245.36,
+"snap",
+-10,
+"Chuyển cảnh: bánh đa Kế"
+],
+[
+246.16,
+"stone",
+-10,
+"Chuyển cảnh: vải thiều"
+],
+[
+247.2,
+"sheet-b",
+-8,
+"Chuyển cảnh: mỳ Chũ"
+],
+[
+247.94,
+"swirl",
+-12,
+"Chuyển cảnh: gốm Phù Lãng"
+],
+[
+249.84,
+"hit-low",
+-8,
+"Mười hai cảnh"
+],
+[
+249.84,
+"tiles",
+-7,
+"Mười hai cảnh xếp thành bức tường"
+],
+[
+249.99,
+"rain",
+-17,
+"Từng ô rơi vào chỗ"
+],
+[
+254.92,
+"suck",
+-9,
+"Bức tường thu vào cửa sổ trình duyệt"
+],
+[
+257.19,
+"shimmer",
+-14,
+"Tất cả vẽ trên trình duyệt"
+],
+[
+262.95,
+"whoosh-deep",
+-9,
+"Chặng 4: cửa hàng bay lên"
+],
+[
+264.0,
+"blow",
+-7,
+"Chặng 4: cửa hàng đáp xuống"
+],
+[
+264.0,
+"hit-short",
+-8,
+"Chặng 4: đáp xuống"
+],
+[
+264.35,
+"glint",
+-16,
+"Chặng 4: đèn sáng"
+],
+[
+266.35,
+"sheet-b",
+-8,
+"Trang \"Mạnh, yếu\" dựng lên từ bản đồ"
+],
+[
+272.9,
+"rows",
+-14,
+"Hai cột phường và xã"
+],
+[
+284.52,
+"marker",
+-12,
+"Khoanh 83%"
+],
+[
+288.17,
+"whoosh-quick",
+-11,
+"Cuộn xuống ba tấm thẻ"
+],
+[
+290.2,
+"stone",
+-10,
+"Mạnh"
+],
+[
+293.28,
+"marker",
+-13,
+"Khoanh hơn 10%"
+],
+[
+297.33,
+"thud",
+-9,
+"Yếu"
+],
+[
+299.92,
+"marker",
+-13,
+"Khoanh 98 lần"
+],
+[
+302.86,
+"sheet-c",
+-9,
+"Còn thiếu"
+],
+[
+303.76,
+"marker",
+-13,
+"Khoanh 66 nơi"
+],
+[
+311.61,
+"whoosh-quick",
+-12,
+"Cuộn tới bảng xếp hạng"
+],
+[
+313.52,
+"click",
+-10.4,
+"Bấm chuột trong cảnh review"
+],
+[
+314.82,
+"click",
+-10.1,
+"Bấm chuột trong cảnh review"
+],
+[
+316.01,
+"click",
+-10.7,
+"Bấm chuột trong cảnh review"
+],
+[
+320.32,
+"whoosh-deep",
+-13,
+"Cuộn xuống cuối trang"
+],
+[
+324.25,
+"rows",
+-15,
+"Độ phủ"
+],
+[
+328.26,
+"marker",
+-13,
+"Viết ra hết"
+],
+[
+330.95,
+"click",
+-10.7,
+"Bấm chuột trong cảnh review"
+],
+[
+331.15,
+"suck",
+-12,
+"Trang \"Mạnh, yếu\" thu về bản đồ"
+],
+[
+332.55,
+"whoosh-deep",
+-9,
+"Chặng 5: cửa hàng bay lên"
+],
+[
+333.6,
+"blow",
+-7,
+"Chặng 5: cửa hàng đáp xuống"
+],
+[
+333.6,
+"hit-short",
+-8,
+"Chặng 5: đáp xuống"
+],
+[
+333.95,
+"glint",
+-16,
+"Chặng 5: đèn sáng"
+],
+[
+335.95,
+"sheet-b",
+-8,
+"Trang \"Cơ hội\" dựng lên từ bản đồ"
+],
+[
+338.58,
+"hit-low",
+-10,
+"Câu hỏi chính"
+],
+[
+343.56,
+"knock",
+-12,
+"Đông dân"
+],
+[
+344.26,
+"knock",
+-12,
+"Ít cạnh tranh"
+],
+[
+345.22,
+"knock",
+-12,
+"Nhiều đường"
+],
+[
+345.7,
+"knock",
+-12,
+"Nhiều công ty"
+],
+[
+348.34,
+"ratchet",
+-15,
+"Từng nấc của thanh trọng số"
+],
+[
+348.34,
+"tap",
+-8,
+"Nắm thanh trọng số"
+],
+[
+353.68,
+"tap",
+-11,
+"Thả tay"
+],
+[
+358.56,
+"click",
+-9.9,
+"Bấm chuột trong cảnh chance"
+],
+[
+359.12,
+"click",
+-9.9,
+"Bấm chuột trong cảnh chance"
+],
+[
+359.76,
+"click",
+-10.1,
+"Bấm chuột trong cảnh chance"
+],
+[
+360.86,
+"click",
+-9.6,
+"Bấm chuột trong cảnh chance"
+],
+[
+365.65,
+"snap",
+-11,
+"Phương Liễu đứng đầu"
+],
+[
+365.7,
+"glint",
+-13,
+"Phương Liễu loé sáng"
+],
+[
+367.45,
+"click",
+-10.7,
+"Bấm chuột trong cảnh chance"
+],
+[
+367.75,
+"whoosh-quick",
+-12,
+"Cuộn tới lời giải thích"
+],
+[
+373.57,
+"count-km",
+-17,
+"400 lần thử"
+],
+[
+377.72,
+"thud",
+-11,
+"400 trên 400"
+],
+[
+379.57,
+"whoosh-fast",
+-9,
+"Cuộn tới màn so găng"
+],
+[
+380.81,
+"stone",
+-11,
+"Kinh Bắc"
+],
+[
+381.41,
+"stone",
+-11,
+"Phương Liễu"
+],
+[
+384.31,
+"count-22",
+-12,
+"Đếm 22 cửa hàng"
+],
+[
+386.7,
+"count-7",
+-11,
+"Đếm 7 cửa hàng"
+],
+[
+390.3,
+"marker",
+-13,
+"69 mét"
+],
+[
+394.78,
+"click",
+-9.7,
+"Bấm chuột trong cảnh chance"
+],
+[
+394.78,
+"drop",
+-11,
+"Vòng nới ra 2 km"
+],
+[
+399.88,
+"whoosh-quick",
+-12,
+"Cuộn tới tờ phiếu"
+],
+[
+402.43,
+"sheet-a",
+-11,
+"Tờ phiếu thực địa"
+],
+[
+406.75,
+"suck",
+-12,
+"Trang \"Cơ hội\" thu về bản đồ"
+],
+[
+408.15,
+"whoosh-deep",
+-9,
+"Chặng 6: cửa hàng bay lên"
+],
+[
+409.2,
+"blow",
+-7,
+"Chặng 6: cửa hàng đáp xuống"
+],
+[
+409.2,
+"hit-short",
+-8,
+"Chặng 6: đáp xuống"
+],
+[
+409.55,
+"glint",
+-16,
+"Chặng 6: đèn sáng"
+],
+[
+411.55,
+"sheet-b",
+-8,
+"Trang \"Phân tích\" dựng lên từ bản đồ"
+],
+[
+416.92,
+"sheet-c",
+-13,
+"Cột trái"
+],
+[
+418.55,
+"sheet-c",
+-13,
+"Bản đồ ở giữa"
+],
+[
+419.86,
+"sheet-c",
+-13,
+"Cột phải"
+],
+[
+422.85,
+"click",
+-10.7,
+"Bấm chuột trong cảnh work"
+],
+[
+423.03,
+"rows",
+-16,
+"Bản đồ đổi vai"
+],
+[
+423.35,
+"click",
+-9.6,
+"Bấm chuột trong cảnh work"
+],
+[
+423.53,
+"rows",
+-16,
+"Bản đồ đổi vai"
+],
+[
+423.77,
+"click",
+-10.1,
+"Bấm chuột trong cảnh work"
+],
+[
+423.95,
+"rows",
+-16,
+"Bản đồ đổi vai"
+],
+[
+428.07,
+"click",
+-10.1,
+"Bấm chuột trong cảnh work"
+],
+[
+428.84,
+"click",
+-9.5,
+"Bấm chuột trong cảnh work"
+],
+[
+429.71,
+"click",
+-9.8,
+"Bấm chuột trong cảnh work"
+],
+[
+432.67,
+"click",
+-9.8,
+"Bấm chuột trong cảnh work"
+],
+[
+434.01,
+"count-22",
+-17,
+"Con số đổi theo"
+],
+[
+437.55,
+"click",
+-10.9,
+"Bấm chuột trong cảnh work"
+],
+[
+439.29,
+"knock",
+-19.4,
+"Gõ \"thi tran lim\""
+],
+[
+439.37,
+"knock",
+-17.4,
+"Gõ \"thi tran lim\""
+],
+[
+439.44,
+"knock",
+-19.6,
+"Gõ \"thi tran lim\""
+],
+[
+439.52,
+"knock",
+-18.6,
+"Gõ \"thi tran lim\""
+],
+[
+439.59,
+"knock",
+-18.2,
+"Gõ \"thi tran lim\""
+],
+[
+439.67,
+"knock",
+-18.5,
+"Gõ \"thi tran lim\""
+],
+[
+439.74,
+"knock",
+-17.9,
+"Gõ \"thi tran lim\""
+],
+[
+439.81,
+"knock",
+-17.4,
+"Gõ \"thi tran lim\""
+],
+[
+439.89,
+"knock",
+-16.7,
+"Gõ \"thi tran lim\""
+],
+[
+439.97,
+"knock",
+-19.0,
+"Gõ \"thi tran lim\""
+],
+[
+440.04,
+"knock",
+-17.7,
+"Gõ \"thi tran lim\""
+],
+[
+440.12,
+"knock",
+-17.6,
+"Gõ \"thi tran lim\""
+],
+[
+441.59,
+"click",
+-10.4,
+"Bấm chuột trong cảnh work"
+],
+[
+441.86,
+"whoosh-deep",
+-12,
+"Bản đồ bay về Tiên Du"
+],
+[
+444.82,
+"rows",
+-15,
+"314 dòng đối chiếu"
+],
+[
+450.8,
+"card",
+-13,
+"Thứ hạng trong 99"
+],
+[
+453.6,
+"whoosh-quick",
+-9,
+"Đẩy ngang sang \"So sánh\""
+],
+[
+456.36,
+"click",
+-10.9,
+"Bấm chuột trong cảnh compare"
+],
+[
+457.71,
+"click",
+-10.7,
+"Bấm chuột trong cảnh compare"
+],
+[
+459.82,
+"marker",
+-14,
+"Kinh Bắc"
+],
+[
+462.66,
+"marker",
+-14,
+"Phương Liễu"
+],
+[
+464.04,
+"marker",
+-14,
+"Lương Tài"
+],
+[
+468.11,
+"shimmer",
+-15,
+"Tô xanh bên lợi thế"
+],
+[
+470.4,
+"whoosh-quick",
+-9,
+"Đẩy ngang sang \"Vòng bán kính\""
+],
+[
+470.75,
+"click",
+-10.7,
+"Bấm chuột trong cảnh radius"
+],
+[
+471.83,
+"click",
+-9.7,
+"Bấm chuột trong cảnh radius"
+],
+[
+472.63,
+"click",
+-10.8,
+"Bấm chuột trong cảnh radius"
+],
+[
+472.63,
+"knock",
+-8,
+"Cắm điểm A"
+],
+[
+473.33,
+"click",
+-10.6,
+"Bấm chuột trong cảnh radius"
+],
+[
+474.13,
+"click",
+-10.3,
+"Bấm chuột trong cảnh radius"
+],
+[
+474.13,
+"knock",
+-8,
+"Cắm điểm B"
+],
+[
+475.82,
+"click",
+-9.7,
+"Bấm chuột trong cảnh radius"
+],
+[
+475.87,
+"drop",
+-12,
+"Vòng 500 mét"
+],
+[
+476.3,
+"click",
+-9.6,
+"Bấm chuột trong cảnh radius"
+],
+[
+476.4,
+"drop",
+-12,
+"Vòng 1 km"
+],
+[
+476.72,
+"click",
+-9.9,
+"Bấm chuột trong cảnh radius"
+],
+[
+476.82,
+"drop",
+-12,
+"Vòng 2 km"
+],
+[
+477.21,
+"click",
+-10.7,
+"Bấm chuột trong cảnh radius"
+],
+[
+477.31,
+"drop",
+-12,
+"Vòng 5 km"
+],
+[
+479.03,
+"click",
+-10.2,
+"Bấm chuột trong cảnh radius"
+],
+[
+482.51,
+"count-22",
+-13,
+"Đếm xong"
+],
+[
+484.8,
+"whoosh-quick",
+-9,
+"Đẩy ngang sang \"Mổ xẻ cơ hội\""
+],
+[
+485.93,
+"click",
+-9.9,
+"Bấm chuột trong cảnh scores"
+],
+[
+488.28,
+"whoosh-quick",
+-14,
+"Cuộn tới phần giải thích điểm"
+],
+[
+492.83,
+"sheet-b",
+-12,
+"Biểu đồ dân và đối thủ"
+],
+[
+499.07,
+"glint",
+-13,
+"Phù Khê"
+],
+[
+500.54,
+"card",
+-13,
+"86 nơi chưa được chấm"
+],
+[
+501.39,
+"click",
+-10.9,
+"Bấm chuột trong cảnh scores"
+],
+[
+504,
+"whoosh-quick",
+-9,
+"Đẩy ngang sang \"Dashboard\""
+],
+[
+506.14,
+"click",
+-10.0,
+"Bấm chuột trong cảnh dash"
+],
+[
+508.08,
+"marker",
+-14,
+"Đường cong tập trung"
+],
+[
+510.91,
+"tiles",
+-13,
+"Lưới ô vuông"
+],
+[
+514.43,
+"click",
+-10.4,
+"Bấm chuột trong cảnh dash"
+],
+[
+515.06,
+"rows",
+-15,
+"Cả trang lọc theo"
+],
+[
+517.2,
+"whoosh-quick",
+-9,
+"Đẩy ngang sang \"Mang về\""
+],
+[
+519.47,
+"card",
+-12,
+"Ba bảng số liệu"
+],
+[
+519.62,
+"card",
+-12,
+"Ba bảng số liệu"
+],
+[
+519.77,
+"card",
+-12,
+"Ba bảng số liệu"
+],
+[
+520.65,
+"card",
+-12,
+"Một ảnh bản đồ"
+],
+[
+524.41,
+"click",
+-10.1,
+"Bấm chuột trong cảnh export"
+],
+[
+524.96,
+"suck",
+-11,
+"Mở màn trình chiếu"
+],
+[
+525.52,
+"click",
+-10.0,
+"Bấm chuột trong cảnh export"
+],
+[
+526.4,
+"click",
+-10.0,
+"Bấm chuột trong cảnh export"
+],
+[
+528.27,
+"throw",
+-10,
+"Điện thoại thứ nhất bay vào"
+],
+[
+528.57,
+"sheet-b",
+-11,
+"Điện thoại thứ hai bay vào"
+],
+[
+535.35,
+"whoosh-deep",
+-9,
+"Chặng 7: cửa hàng bay lên"
+],
+[
+536.4,
+"blow",
+-7,
+"Chặng 7: cửa hàng đáp xuống"
+],
+[
+536.4,
+"hit-short",
+-8,
+"Chặng 7: đáp xuống"
+],
+[
+536.75,
+"glint",
+-16,
+"Chặng 7: đèn sáng"
+],
+[
+540.92,
+"sheet-a",
+-6,
+"Trang lật ra mặt sau"
+],
+[
+540.92,
+"whoosh-deep",
+-10,
+"Trang lật ra mặt sau"
+],
+[
+542.11,
+"whoosh-quick",
+-12,
+"Trượt sang băng chuyền"
+],
+[
+544.01,
+"thud",
+-12,
+"Cửa 1: danh mục"
+],
+[
+544.77,
+"thud",
+-12,
+"Cửa 2: trích bản đồ"
+],
+[
+545.65,
+"thud",
+-12,
+"Cửa 3: biến đổi"
+],
+[
+546.13,
+"thud",
+-12,
+"Cửa 4: phát hành"
+],
+[
+546.75,
+"thud",
+-11,
+"Cửa 5: kiểm tra"
+],
+[
+548.31,
+"zoom",
+-13,
+"Tới gần cửa thứ ba"
+],
+[
+550.28,
+"count-km",
+-16,
+"22.368 dòng bị loại"
+],
+[
+552.46,
+"snap",
+-11,
+"Không sửa tay"
+],
+[
+554.52,
+"whoosh-quick",
+-12,
+"Trượt sang dấu niêm phong"
+],
+[
+557.04,
+"rows",
+-14,
+"Chạy lại lần hai"
+],
+[
+558.76,
+"blow",
+-5,
+"Đóng dấu 12/12"
+],
+[
+560.02,
+"whoosh-deep",
+-11,
+"Xuống mặt cong trái đất"
+],
+[
+561.61,
+"beam",
+-13,
+"Cung đo theo mặt cong"
+],
+[
+563.75,
+"stone",
+-12,
+"Gạch bỏ đường thẳng"
+],
+[
+565.29,
+"whoosh-quick",
+-12,
+"Trượt sang đồng hồ"
+],
+[
+568.3,
+"tap",
+-5,
+"Bấm giờ"
+],
+[
+568.66,
+"glint",
+-11,
+"Dừng ở 36,3 mili giây"
+],
+[
+571.13,
+"whoosh-quick",
+-12,
+"Lên bảng kiểm thử"
+],
+[
+571.48,
+"count-km",
+-14,
+"132 ô sáng dần"
+],
+[
+575.61,
+"whoosh-quick",
+-12,
+"Trượt sang cửa sổ lệnh"
+],
+[
+576.01,
+"knock",
+-20.0,
+"Gõ một lệnh"
+],
+[
+576.1,
+"knock",
+-21.0,
+"Gõ một lệnh"
+],
+[
+576.18,
+"knock",
+-17.6,
+"Gõ một lệnh"
+],
+[
+576.26,
+"knock",
+-20.0,
+"Gõ một lệnh"
+],
+[
+576.35,
+"knock",
+-19.9,
+"Gõ một lệnh"
+],
+[
+576.43,
+"knock",
+-17.9,
+"Gõ một lệnh"
+],
+[
+576.52,
+"knock",
+-19.0,
+"Gõ một lệnh"
+],
+[
+576.61,
+"knock",
+-19.4,
+"Gõ một lệnh"
+],
+[
+576.69,
+"knock",
+-18.3,
+"Gõ một lệnh"
+],
+[
+576.77,
+"knock",
+-20.9,
+"Gõ một lệnh"
+],
+[
+576.86,
+"knock",
+-18.5,
+"Gõ một lệnh"
+],
+[
+576.94,
+"knock",
+-19.7,
+"Gõ một lệnh"
+],
+[
+577.03,
+"knock",
+-20.7,
+"Gõ một lệnh"
+],
+[
+577.12,
+"knock",
+-18.7,
+"Gõ một lệnh"
+],
+[
+577.87,
+"suck",
+-8,
+"Cả hệ thống bật lên"
+],
+[
+579.9,
+"aura",
+-13,
+"Trang giấy sáng loang ra"
+],
+[
+582.71,
+"thud",
+-12,
+"Chỗ mình chưa chắc"
+],
+[
+584.92,
+"sheet-b",
+-10,
+"Sang trang: cửa hàng và công ty"
+],
+[
+588.6,
+"grains",
+-14,
+"Thưa ở quê"
+],
+[
+590.36,
+"sheet-a",
+-10,
+"Sang trang: dân số"
+],
+[
+590.96,
+"click",
+-10.2,
+"Bấm chuột trong cảnh sources"
+],
+[
+593.49,
+"count-km",
+-18,
+"Chênh 321.909 người"
+],
+[
+597.86,
+"sheet-b",
+-10,
+"Sang trang: đường chim bay"
+],
+[
+598.98,
+"marker",
+-13,
+"Kẻ đường chim bay"
+],
+[
+600.18,
+"marker",
+-14,
+"Kẻ đường đi thật"
+],
+[
+602.3,
+"sheet-a",
+-10,
+"Sang trang: điểm số"
+],
+[
+605.6,
+"marker",
+-10,
+"Gạch bỏ đồng tiền"
+],
+[
+607.5,
+"sheet-b",
+-10,
+"Sang trang: con phố"
+],
+[
+611.14,
+"knock",
+-8.7,
+"Đếm từng cửa hàng"
+],
+[
+611.41,
+"knock",
+-11.3,
+"Đếm từng cửa hàng"
+],
+[
+611.68,
+"knock",
+-9.8,
+"Đếm từng cửa hàng"
+],
+[
+611.95,
+"knock",
+-11.0,
+"Đếm từng cửa hàng"
+],
+[
+612.22,
+"knock",
+-9.4,
+"Đếm từng cửa hàng"
+],
+[
+612.49,
+"knock",
+-9.5,
+"Đếm từng cửa hàng"
+],
+[
+614.25,
+"suck",
+-9,
+"Trang giấy khép lại"
+],
+[
+614.4,
+"night",
+-23,
+"Trở lại đêm đầu phim"
+],
+[
+616.95,
+"stone",
+-12,
+"Câu hỏi mọc lên"
+],
+[
+619.77,
+"hit-low",
+-5,
+"Dấu hỏi rơi xuống"
+],
+[
+619.82,
+"glint",
+-13,
+"Dấu hỏi loé sáng"
+],
+[
+621.3,
+"hit-short",
+-9,
+"99 nơi"
+],
+[
+621.3,
+"wave",
+-13,
+"99 nơi sáng lên"
+],
+[
+622.48,
+"hit-short",
+-9,
+"13 nơi"
+],
+[
+624.55,
+"hit-short",
+-8,
+"2 nơi"
+],
+[
+627.55,
+"whoosh-deep",
+-9,
+"Cửa hàng bay tới Phương Liễu"
+],
+[
+628.26,
+"blow",
+-5,
+"Đáp xuống Phương Liễu"
+],
+[
+628.26,
+"hit-short",
+-6,
+"Đáp xuống Phương Liễu"
+],
+[
+628.64,
+"switch-sign",
+-10,
+"Dấu \"?\" lật thành \"1\""
+],
+[
+632.13,
+"whoosh-quick",
+-12,
+"Lướt sang Kinh Bắc"
+],
+[
+633.04,
+"beam",
+-11,
+"Kinh Bắc sáng đèn"
+],
+[
+637.15,
+"crane",
+-14,
+"Hạ xuống đầu ngõ"
+],
+[
+639.99,
+"aura",
+-13,
+"Ánh đèn trong ngõ"
+],
+[
+642.33,
+"whoosh-deep",
+-12,
+"Sáu lớp nhấc lên"
+],
+[
+643.56,
+"reveal",
+-2,
+"Sáu lớp khép thành logo"
+],
+[
+644.81,
+"shimmer",
+-9,
+"Ánh sáng quanh logo"
+],
+[
+646.57,
+"snap",
+-9,
+"Nút \"Bắt đầu hành trình\""
+]
+]

@@ -1,0 +1,1944 @@
+[
+{
+"at": 0,
+"plus": 0,
+"file": "night",
+"db": -19,
+"what": "Đêm bên ngoài cửa hàng, dế kêu xa"
+},
+{
+"at": "open.sign",
+"plus": 0,
+"file": "switch-sign",
+"db": -4,
+"what": "Bật công tắc, biển \"?\" chớp"
+},
+{
+"at": "open.sign",
+"plus": 0.26,
+"file": "tap",
+"db": -15,
+"what": "Biển chớp lần hai rồi sáng hẳn"
+},
+{
+"at": "open.window",
+"plus": 0,
+"file": "tap",
+"db": -9,
+"what": "Cửa kính sáng đèn"
+},
+{
+"at": "open.window",
+"plus": 0.35,
+"file": "aura",
+"db": -13,
+"what": "Ánh đèn toả ra vỉa hè"
+},
+{
+"at": "open.ask",
+"plus": 0,
+"file": "hit-low",
+"db": -5,
+"what": "Câu hỏi hiện ra"
+},
+{
+"at": "open.ask",
+"plus": 0.05,
+"file": "glint",
+"db": -14,
+"what": "Câu hỏi loé sáng"
+},
+{
+"at": "open.rise",
+"plus": 1.0,
+"file": "crane",
+"db": -8,
+"what": "Máy quay cất lên cao"
+},
+{
+"at": "open.wave",
+"plus": 0.5,
+"file": "wave",
+"db": -9,
+"what": "Sóng sáng lan qua các xã, phường"
+},
+{
+"at": "open.wave",
+"plus": 0.1,
+"file": "count-99",
+"db": -16,
+"what": "Số đếm chạy tới 99"
+},
+{
+"at": "open.three.0",
+"plus": 0,
+"file": "hit-short",
+"db": -8,
+"what": "Giữa phố"
+},
+{
+"at": "open.three.1",
+"plus": 0,
+"file": "hit-short",
+"db": -9,
+"what": "Cạnh khu công nghiệp"
+},
+{
+"at": "open.three.2",
+"plus": 0,
+"file": "hit-short",
+"db": -9,
+"what": "Một xã miền núi"
+},
+{
+"at": "open.three.0",
+"plus": -0.1,
+"file": "whoosh-quick",
+"db": -13,
+"what": "Lao tới mảnh thứ nhất"
+},
+{
+"at": "open.three.1",
+"plus": -0.1,
+"file": "throw",
+"db": -11,
+"what": "Quét sang mảnh thứ hai"
+},
+{
+"at": "open.three.2",
+"plus": -0.1,
+"file": "whoosh-quick",
+"db": -13,
+"what": "Quét sang mảnh thứ ba"
+},
+{
+"at": "open.wide",
+"plus": 0.3,
+"file": "whoosh-deep",
+"db": -11,
+"what": "Lùi ra thấy cả tỉnh"
+},
+{
+"at": "open.beams.0",
+"plus": 0.05,
+"file": "beam",
+"db": -11,
+"what": "Đèn quét lần một"
+},
+{
+"at": "open.beams.1",
+"plus": 0.05,
+"file": "beam",
+"db": -12,
+"what": "Đèn quét lần hai"
+},
+{
+"at": "open.calm",
+"plus": 0.3,
+"file": "crane",
+"db": -16,
+"what": "Đêm lắng xuống"
+},
+{
+"at": "open.route",
+"plus": 0.1,
+"file": "shimmer",
+"db": -13,
+"what": "Tuyến đường sáng lên từng chặng"
+},
+{
+"at": "open.dive",
+"plus": 0.7,
+"file": "whoosh-fast",
+"db": -9,
+"what": "Lao xuống cửa hàng"
+},
+{
+"at": "title.land.0",
+"plus": 0,
+"file": "sheet-a",
+"db": -8,
+"what": "Lớp 1 rơi xuống: địa giới"
+},
+{
+"at": "title.land.1",
+"plus": 0,
+"file": "sheet-b",
+"db": -8,
+"what": "Lớp 2: xã, phường"
+},
+{
+"at": "title.land.2",
+"plus": 0,
+"file": "sheet-a",
+"db": -7,
+"what": "Lớp 3: dân số"
+},
+{
+"at": "title.land.3",
+"plus": 0,
+"file": "sheet-b",
+"db": -6,
+"what": "Lớp 4: đường, ngõ"
+},
+{
+"at": "title.land.4",
+"plus": 0,
+"file": "sheet-c",
+"db": -5,
+"what": "Lớp 5: điểm quan tâm"
+},
+{
+"at": "title.land.5",
+"plus": 0,
+"file": "sheet-a",
+"db": -4,
+"what": "Lớp 6: công ty"
+},
+{
+"at": "title.hit",
+"plus": 0,
+"file": "reveal",
+"db": 0,
+"what": "Sáu lớp khớp lại, tên phim hiện"
+},
+{
+"at": "title.hit",
+"plus": 0.6,
+"file": "shimmer",
+"db": -9,
+"what": "Ánh sáng chạy qua các lớp"
+},
+{
+"at": "title.leave",
+"plus": 0.1,
+"file": "whoosh-quick",
+"db": -13,
+"what": "Chữ rút xuống"
+},
+{
+"at": "title.window",
+"plus": 0.2,
+"file": "suck",
+"db": -10,
+"what": "Trang thật bay vào trong cửa sổ trình duyệt"
+},
+{
+"at": "title.six",
+"plus": 0,
+"file": "labels",
+"db": -14,
+"what": "Sáu nhãn lớp"
+},
+{
+"at": "title.four",
+"plus": 0,
+"file": "card",
+"db": -13,
+"what": "Bốn màn hình"
+},
+{
+"at": "title.one",
+"plus": 0,
+"file": "stone",
+"db": -12,
+"what": "Một câu hỏi"
+},
+{
+"at": "title.road",
+"plus": 0.3,
+"file": "whoosh-deep",
+"db": -12,
+"what": "Trải tuyến đường bảy chặng"
+},
+{
+"at": "b4:bảy",
+"plus": 0.1,
+"file": "rows",
+"db": -14,
+"what": "Bảy điểm dừng"
+},
+{
+"at": "scene.k1",
+"plus": 1.35,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Chặng 1: cửa hàng bay lên"
+},
+{
+"at": "scene.k1",
+"plus": 2.4,
+"file": "blow",
+"db": -7,
+"what": "Chặng 1: cửa hàng đáp xuống"
+},
+{
+"at": "scene.k1",
+"plus": 2.4,
+"file": "hit-short",
+"db": -8,
+"what": "Chặng 1: đáp xuống"
+},
+{
+"at": "scene.k1",
+"plus": 2.75,
+"file": "glint",
+"db": -16,
+"what": "Chặng 1: đèn sáng"
+},
+{
+"at": "scene.k2",
+"plus": 1.35,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Chặng 2: cửa hàng bay lên"
+},
+{
+"at": "scene.k2",
+"plus": 2.4,
+"file": "blow",
+"db": -7,
+"what": "Chặng 2: cửa hàng đáp xuống"
+},
+{
+"at": "scene.k2",
+"plus": 2.4,
+"file": "hit-short",
+"db": -8,
+"what": "Chặng 2: đáp xuống"
+},
+{
+"at": "scene.k2",
+"plus": 2.75,
+"file": "glint",
+"db": -16,
+"what": "Chặng 2: đèn sáng"
+},
+{
+"at": "scene.k3",
+"plus": 1.35,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Chặng 3: cửa hàng bay lên"
+},
+{
+"at": "scene.k3",
+"plus": 2.4,
+"file": "blow",
+"db": -7,
+"what": "Chặng 3: cửa hàng đáp xuống"
+},
+{
+"at": "scene.k3",
+"plus": 2.4,
+"file": "hit-short",
+"db": -8,
+"what": "Chặng 3: đáp xuống"
+},
+{
+"at": "scene.k3",
+"plus": 2.75,
+"file": "glint",
+"db": -16,
+"what": "Chặng 3: đèn sáng"
+},
+{
+"at": "scene.k4",
+"plus": 1.35,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Chặng 4: cửa hàng bay lên"
+},
+{
+"at": "scene.k4",
+"plus": 2.4,
+"file": "blow",
+"db": -7,
+"what": "Chặng 4: cửa hàng đáp xuống"
+},
+{
+"at": "scene.k4",
+"plus": 2.4,
+"file": "hit-short",
+"db": -8,
+"what": "Chặng 4: đáp xuống"
+},
+{
+"at": "scene.k4",
+"plus": 2.75,
+"file": "glint",
+"db": -16,
+"what": "Chặng 4: đèn sáng"
+},
+{
+"at": "scene.k5",
+"plus": 1.35,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Chặng 5: cửa hàng bay lên"
+},
+{
+"at": "scene.k5",
+"plus": 2.4,
+"file": "blow",
+"db": -7,
+"what": "Chặng 5: cửa hàng đáp xuống"
+},
+{
+"at": "scene.k5",
+"plus": 2.4,
+"file": "hit-short",
+"db": -8,
+"what": "Chặng 5: đáp xuống"
+},
+{
+"at": "scene.k5",
+"plus": 2.75,
+"file": "glint",
+"db": -16,
+"what": "Chặng 5: đèn sáng"
+},
+{
+"at": "scene.k6",
+"plus": 1.35,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Chặng 6: cửa hàng bay lên"
+},
+{
+"at": "scene.k6",
+"plus": 2.4,
+"file": "blow",
+"db": -7,
+"what": "Chặng 6: cửa hàng đáp xuống"
+},
+{
+"at": "scene.k6",
+"plus": 2.4,
+"file": "hit-short",
+"db": -8,
+"what": "Chặng 6: đáp xuống"
+},
+{
+"at": "scene.k6",
+"plus": 2.75,
+"file": "glint",
+"db": -16,
+"what": "Chặng 6: đèn sáng"
+},
+{
+"at": "scene.k7",
+"plus": 1.35,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Chặng 7: cửa hàng bay lên"
+},
+{
+"at": "scene.k7",
+"plus": 2.4,
+"file": "blow",
+"db": -7,
+"what": "Chặng 7: cửa hàng đáp xuống"
+},
+{
+"at": "scene.k7",
+"plus": 2.4,
+"file": "hit-short",
+"db": -8,
+"what": "Chặng 7: đáp xuống"
+},
+{
+"at": "scene.k7",
+"plus": 2.75,
+"file": "glint",
+"db": -16,
+"what": "Chặng 7: đèn sáng"
+},
+{
+"at": "scene.layers",
+"plus": -0.05,
+"file": "sheet-b",
+"db": -8,
+"what": "Trang \"Sáu lớp\" dựng lên từ bản đồ"
+},
+{
+"at": "scene.tour",
+"plus": -0.05,
+"file": "sheet-b",
+"db": -8,
+"what": "Trang \"Hành trình\" dựng lên từ bản đồ"
+},
+{
+"at": "scene.heritage",
+"plus": -0.05,
+"file": "sheet-b",
+"db": -8,
+"what": "Trang \"Di sản\" dựng lên từ bản đồ"
+},
+{
+"at": "scene.review",
+"plus": -0.05,
+"file": "sheet-b",
+"db": -8,
+"what": "Trang \"Mạnh, yếu\" dựng lên từ bản đồ"
+},
+{
+"at": "scene.chance",
+"plus": -0.05,
+"file": "sheet-b",
+"db": -8,
+"what": "Trang \"Cơ hội\" dựng lên từ bản đồ"
+},
+{
+"at": "scene.work",
+"plus": -0.05,
+"file": "sheet-b",
+"db": -8,
+"what": "Trang \"Phân tích\" dựng lên từ bản đồ"
+},
+{
+"at": "scene.layers>",
+"plus": -0.05,
+"file": "suck",
+"db": -12,
+"what": "Trang \"Sáu lớp\" thu về bản đồ"
+},
+{
+"at": "scene.tour>",
+"plus": -0.05,
+"file": "suck",
+"db": -12,
+"what": "Trang \"Hành trình\" thu về bản đồ"
+},
+{
+"at": "scene.review>",
+"plus": -0.05,
+"file": "suck",
+"db": -12,
+"what": "Trang \"Mạnh, yếu\" thu về bản đồ"
+},
+{
+"at": "scene.chance>",
+"plus": -0.05,
+"file": "suck",
+"db": -12,
+"what": "Trang \"Cơ hội\" thu về bản đồ"
+},
+{
+"at": "scene.compare",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -9,
+"what": "Đẩy ngang sang \"So sánh\""
+},
+{
+"at": "scene.radius",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -9,
+"what": "Đẩy ngang sang \"Vòng bán kính\""
+},
+{
+"at": "scene.scores",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -9,
+"what": "Đẩy ngang sang \"Mổ xẻ cơ hội\""
+},
+{
+"at": "scene.dash",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -9,
+"what": "Đẩy ngang sang \"Dashboard\""
+},
+{
+"at": "scene.carry",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -9,
+"what": "Đẩy ngang sang \"Mang về\""
+},
+{
+"at": "c2",
+"plus": 0.1,
+"file": "sheet-c",
+"db": -13,
+"what": "Tới lớp địa giới"
+},
+{
+"at": "c3",
+"plus": 0.1,
+"file": "tiles",
+"db": -13,
+"what": "Tới lớp xã, phường"
+},
+{
+"at": "c4",
+"plus": 0.1,
+"file": "sheet-c",
+"db": -13,
+"what": "Tới lớp dân số"
+},
+{
+"at": "c5",
+"plus": 0.1,
+"file": "tiles",
+"db": -13,
+"what": "Tới lớp đường"
+},
+{
+"at": "c6",
+"plus": 0.1,
+"file": "sheet-c",
+"db": -13,
+"what": "Tới lớp điểm quan tâm"
+},
+{
+"at": "c7",
+"plus": 0.1,
+"file": "tiles",
+"db": -13,
+"what": "Tới lớp công ty"
+},
+{
+"at": "c1",
+"plus": 0.9,
+"file": "whoosh-deep",
+"db": -14,
+"what": "Tới gần chồng lớp"
+},
+{
+"at": "c8",
+"plus": 0.1,
+"file": "whoosh-quick",
+"db": -13,
+"what": "Lùi ra thấy cả sáu lớp"
+},
+{
+"at": "c9",
+"plus": 0.2,
+"file": "zoom",
+"db": -15,
+"what": "Lên thanh bốn trang"
+},
+{
+"at": "c10:hành",
+"plus": 0,
+"file": "tap",
+"db": -14,
+"what": "Hành trình"
+},
+{
+"at": "c10:mạnh,",
+"plus": 0,
+"file": "tap",
+"db": -14,
+"what": "Mạnh, yếu"
+},
+{
+"at": "c10:cơ",
+"plus": 0,
+"file": "tap",
+"db": -14,
+"what": "Cơ hội"
+},
+{
+"at": "c10:và",
+"plus": 0.2,
+"file": "tap",
+"db": -14,
+"what": "Phân tích"
+},
+{
+"at": "d1:sáu",
+"plus": -0.2,
+"file": "whoosh-fast",
+"db": -9,
+"what": "Các lớp sập xuống thành bản đồ"
+},
+{
+"at": "d2:bảy",
+"plus": 0.1,
+"file": "labels",
+"db": -14,
+"what": "Bảy điểm dừng"
+},
+{
+"at": "d2:cứ",
+"plus": 0.9,
+"file": "whoosh-deep",
+"db": -13,
+"what": "Bản đồ tự bay"
+},
+{
+"at": "d3:mạnh",
+"plus": 0,
+"file": "card",
+"db": -15,
+"what": "Mạnh và yếu"
+},
+{
+"at": "d4",
+"plus": -0.7,
+"file": "whoosh-deep",
+"db": -11,
+"what": "Bay sang điểm 99 xã, phường"
+},
+{
+"at": "d4:nhô",
+"plus": 0,
+"file": "stone",
+"db": -11,
+"what": "Các phường nhô lên"
+},
+{
+"at": "d5",
+"plus": -0.55,
+"file": "whoosh-deep",
+"db": -12,
+"what": "Bay sang Dân số"
+},
+{
+"at": "d5:phường",
+"plus": -0.1,
+"file": "grains",
+"db": -13,
+"what": "Cột dân số mọc lên"
+},
+{
+"at": "d6:57",
+"plus": 0,
+"file": "thud",
+"db": -11,
+"what": "Biên Sơn: 57"
+},
+{
+"at": "d7",
+"plus": -0.75,
+"file": "whoosh-deep",
+"db": -10,
+"what": "Rời điểm dừng"
+},
+{
+"at": "d7:đây",
+"plus": -0.1,
+"file": "whoosh-fast",
+"db": -11,
+"what": "Sà xuống con ngõ"
+},
+{
+"at": "d8:195",
+"plus": -0.1,
+"file": "count-km",
+"db": -17,
+"what": "Số đoạn đường"
+},
+{
+"at": "d9",
+"plus": -0.7,
+"file": "whoosh-deep",
+"db": -11,
+"what": "Bay sang Kinh Bắc"
+},
+{
+"at": "d9:trong",
+"plus": 0.2,
+"file": "drop",
+"db": -11,
+"what": "Vòng 1 km loang ra"
+},
+{
+"at": "d9:507",
+"plus": -0.2,
+"file": "rain",
+"db": -15,
+"what": "507 điểm cắm xuống"
+},
+{
+"at": "d10:những",
+"plus": 0,
+"file": "rows",
+"db": -15,
+"what": "Những nhóm khác lùi lại"
+},
+{
+"at": "d11",
+"plus": -0.5,
+"file": "whoosh-deep",
+"db": -12,
+"what": "Bay sang khu công nghiệp"
+},
+{
+"at": "d11:khối",
+"plus": 0,
+"file": "stone",
+"db": -13,
+"what": "Khối công ty cao lên"
+},
+{
+"at": "d12",
+"plus": -0.45,
+"file": "whoosh-deep",
+"db": -11,
+"what": "Bay sang điểm cuối"
+},
+{
+"at": "d12:cột",
+"plus": 0.1,
+"file": "aura",
+"db": -13,
+"what": "Các cột vàng"
+},
+{
+"at": "d12:phương",
+"plus": 0.05,
+"file": "hit-short",
+"db": -10,
+"what": "Phương Liễu"
+},
+{
+"at": "d12:phương",
+"plus": 0.1,
+"file": "glint",
+"db": -14,
+"what": "Phương Liễu loé sáng"
+},
+{
+"at": "d14",
+"plus": -0.3,
+"file": "whoosh-quick",
+"db": -11,
+"what": "Rời đoàn"
+},
+{
+"at": "d15:số",
+"plus": 0,
+"file": "tap",
+"db": -16,
+"what": "Số liệu hiện dưới chuột"
+},
+{
+"at": "d15:bay",
+"plus": 0.3,
+"file": "whoosh-deep",
+"db": -11,
+"what": "Bay đến tận nơi"
+},
+{
+"at": "d16",
+"plus": 0.15,
+"file": "knock",
+"db": -18,
+"what": "Gõ chữ không dấu",
+"n": 7,
+"step": 0.12
+},
+{
+"at": "d16>",
+"plus": 0.1,
+"file": "whoosh-deep",
+"db": -13,
+"what": "Bay tới Phù Khê"
+},
+{
+"at": "d18:mọi",
+"plus": -0.05,
+"file": "sheet-a",
+"db": -10,
+"what": "Các lớp bung ra"
+},
+{
+"at": "d18:mọi",
+"plus": 0.22,
+"file": "sheet-b",
+"db": -11,
+"what": "Các lớp bung ra"
+},
+{
+"at": "d18:mọi",
+"plus": 0.45,
+"file": "sheet-c",
+"db": -12,
+"what": "Các lớp bung ra"
+},
+{
+"at": "e2",
+"plus": -0.3,
+"file": "whoosh-deep",
+"db": -13,
+"what": "Tới Thổ Hà"
+},
+{
+"at": "e2:đền",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -14,
+"what": "Tới Đền Đô"
+},
+{
+"at": "e2:chùa phật",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -15,
+"what": "Tới chùa Phật Tích"
+},
+{
+"at": "e2:chùa dâu",
+"plus": 0,
+"file": "whoosh-quick",
+"db": -15,
+"what": "Tới chùa Dâu"
+},
+{
+"at": "e3:tranh",
+"plus": 0,
+"file": "tiles",
+"db": -11,
+"what": "Tới Đông Hồ, ván in"
+},
+{
+"at": "e3:đồng",
+"plus": 0,
+"file": "stone",
+"db": -12,
+"what": "Tới Đại Bái, tiếng gò đồng"
+},
+{
+"at": "e3:và",
+"plus": 0,
+"file": "grains",
+"db": -13,
+"what": "Tới Phù Lãng, đất gốm"
+},
+{
+"at": "e4:mạnh",
+"plus": 0,
+"file": "card",
+"db": -15,
+"what": "Mạnh gì, thiếu gì"
+},
+{
+"at": "taste.wall",
+"plus": 0,
+"file": "tiles",
+"db": -7,
+"what": "Mười hai cảnh xếp thành bức tường"
+},
+{
+"at": "taste.wall",
+"plus": 0,
+"file": "hit-low",
+"db": -8,
+"what": "Mười hai cảnh"
+},
+{
+"at": "taste.wall",
+"plus": 0.15,
+"file": "rain",
+"db": -17,
+"what": "Từng ô rơi vào chỗ"
+},
+{
+"at": "taste.frame",
+"plus": 0.5,
+"file": "suck",
+"db": -9,
+"what": "Bức tường thu vào cửa sổ trình duyệt"
+},
+{
+"at": "e10:vẽ",
+"plus": 0,
+"file": "shimmer",
+"db": -14,
+"what": "Tất cả vẽ trên trình duyệt"
+},
+{
+"at": "f2:45",
+"plus": 0.1,
+"file": "rows",
+"db": -14,
+"what": "Hai cột phường và xã"
+},
+{
+"at": "f4:83",
+"plus": 0.1,
+"file": "marker",
+"db": -12,
+"what": "Khoanh 83%"
+},
+{
+"at": "f5",
+"plus": 0.3,
+"file": "whoosh-quick",
+"db": -11,
+"what": "Cuộn xuống ba tấm thẻ"
+},
+{
+"at": "f6",
+"plus": 0,
+"file": "stone",
+"db": -10,
+"what": "Mạnh"
+},
+{
+"at": "f7",
+"plus": 0,
+"file": "thud",
+"db": -9,
+"what": "Yếu"
+},
+{
+"at": "f8:còn",
+"plus": 0,
+"file": "sheet-c",
+"db": -9,
+"what": "Còn thiếu"
+},
+{
+"at": "f6:hơn",
+"plus": 0,
+"file": "marker",
+"db": -13,
+"what": "Khoanh hơn 10%"
+},
+{
+"at": "f7:98",
+"plus": 0,
+"file": "marker",
+"db": -13,
+"what": "Khoanh 98 lần"
+},
+{
+"at": "f8:66",
+"plus": 0.1,
+"file": "marker",
+"db": -13,
+"what": "Khoanh 66 nơi"
+},
+{
+"at": "f10",
+"plus": 0.2,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Cuộn tới bảng xếp hạng"
+},
+{
+"at": "f12",
+"plus": 0.3,
+"file": "whoosh-deep",
+"db": -13,
+"what": "Cuộn xuống cuối trang"
+},
+{
+"at": "f13:lớp",
+"plus": 0,
+"file": "rows",
+"db": -15,
+"what": "Độ phủ"
+},
+{
+"at": "f13:đều",
+"plus": 0,
+"file": "marker",
+"db": -13,
+"what": "Viết ra hết"
+},
+{
+"at": "g1:khảo",
+"plus": 0,
+"file": "hit-low",
+"db": -10,
+"what": "Câu hỏi chính"
+},
+{
+"at": "g2:đông",
+"plus": 0,
+"file": "knock",
+"db": -12,
+"what": "Đông dân"
+},
+{
+"at": "g2:ít",
+"plus": 0,
+"file": "knock",
+"db": -12,
+"what": "Ít cạnh tranh"
+},
+{
+"at": "g2:nhiều đường",
+"plus": 0,
+"file": "knock",
+"db": -12,
+"what": "Nhiều đường"
+},
+{
+"at": "g2:nhiều công",
+"plus": 0,
+"file": "knock",
+"db": -12,
+"what": "Nhiều công ty"
+},
+{
+"at": "g3",
+"plus": 0.5,
+"file": "tap",
+"db": -8,
+"what": "Nắm thanh trọng số"
+},
+{
+"at": "g3",
+"plus": 0.5,
+"file": "ratchet",
+"db": -15,
+"what": "Từng nấc của thanh trọng số"
+},
+{
+"at": "g4>",
+"plus": 0.4,
+"file": "tap",
+"db": -11,
+"what": "Thả tay"
+},
+{
+"at": "g7:phương",
+"plus": 0,
+"file": "snap",
+"db": -11,
+"what": "Phương Liễu đứng đầu"
+},
+{
+"at": "g7:phương",
+"plus": 0.05,
+"file": "glint",
+"db": -13,
+"what": "Phương Liễu loé sáng"
+},
+{
+"at": "g8",
+"plus": 0.2,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Cuộn tới lời giải thích"
+},
+{
+"at": "g9:400",
+"plus": -0.1,
+"file": "count-km",
+"db": -17,
+"what": "400 lần thử"
+},
+{
+"at": "g9>",
+"plus": 0.15,
+"file": "thud",
+"db": -11,
+"what": "400 trên 400"
+},
+{
+"at": "g10",
+"plus": 0.2,
+"file": "whoosh-fast",
+"db": -9,
+"what": "Cuộn tới màn so găng"
+},
+{
+"at": "g10:kinh",
+"plus": 0,
+"file": "stone",
+"db": -11,
+"what": "Kinh Bắc"
+},
+{
+"at": "g10:phương",
+"plus": 0,
+"file": "stone",
+"db": -11,
+"what": "Phương Liễu"
+},
+{
+"at": "g11:22",
+"plus": -0.35,
+"file": "count-22",
+"db": -12,
+"what": "Đếm 22 cửa hàng"
+},
+{
+"at": "g11:bảy",
+"plus": -0.12,
+"file": "count-7",
+"db": -11,
+"what": "Đếm 7 cửa hàng"
+},
+{
+"at": "g12:69",
+"plus": 0,
+"file": "marker",
+"db": -13,
+"what": "69 mét"
+},
+{
+"at": "g13:hai",
+"plus": 0.1,
+"file": "drop",
+"db": -11,
+"what": "Vòng nới ra 2 km"
+},
+{
+"at": "g14",
+"plus": 0.2,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Cuộn tới tờ phiếu"
+},
+{
+"at": "g14:hai",
+"plus": 0.1,
+"file": "sheet-a",
+"db": -11,
+"what": "Tờ phiếu thực địa"
+},
+{
+"at": "h2:lớp",
+"plus": 0,
+"file": "sheet-c",
+"db": -13,
+"what": "Cột trái"
+},
+{
+"at": "h2:ở",
+"plus": 0.35,
+"file": "sheet-c",
+"db": -13,
+"what": "Bản đồ ở giữa"
+},
+{
+"at": "h2:bên phải",
+"plus": 0.4,
+"file": "sheet-c",
+"db": -13,
+"what": "Cột phải"
+},
+{
+"at": "h3:dân",
+"plus": 0.3,
+"file": "rows",
+"db": -16,
+"what": "Bản đồ đổi vai"
+},
+{
+"at": "h3:giao",
+"plus": 0.3,
+"file": "rows",
+"db": -16,
+"what": "Bản đồ đổi vai"
+},
+{
+"at": "h3:kinh",
+"plus": 0.3,
+"file": "rows",
+"db": -16,
+"what": "Bản đồ đổi vai"
+},
+{
+"at": "h5:con",
+"plus": 0,
+"file": "count-22",
+"db": -17,
+"what": "Con số đổi theo"
+},
+{
+"at": "h6:gõ",
+"plus": 0,
+"file": "knock",
+"db": -18,
+"what": "Gõ \"thi tran lim\"",
+"n": 12,
+"step": 0.075
+},
+{
+"at": "h6>",
+"plus": 0.1,
+"file": "whoosh-deep",
+"db": -12,
+"what": "Bản đồ bay về Tiên Du"
+},
+{
+"at": "h7:hơn",
+"plus": 0,
+"file": "rows",
+"db": -15,
+"what": "314 dòng đối chiếu"
+},
+{
+"at": "h8:đứng",
+"plus": 0,
+"file": "card",
+"db": -13,
+"what": "Thứ hạng trong 99"
+},
+{
+"at": "h10:kinh",
+"plus": 0.2,
+"file": "marker",
+"db": -14,
+"what": "Kinh Bắc"
+},
+{
+"at": "h10:phương",
+"plus": 0.1,
+"file": "marker",
+"db": -14,
+"what": "Phương Liễu"
+},
+{
+"at": "h10:lương",
+"plus": 0.1,
+"file": "marker",
+"db": -14,
+"what": "Lương Tài"
+},
+{
+"at": "h11:tô",
+"plus": 0,
+"file": "shimmer",
+"db": -15,
+"what": "Tô xanh bên lợi thế"
+},
+{
+"at": "h12:cắm",
+"plus": 0.25,
+"file": "knock",
+"db": -8,
+"what": "Cắm điểm A"
+},
+{
+"at": "h12:cắm",
+"plus": 1.75,
+"file": "knock",
+"db": -8,
+"what": "Cắm điểm B"
+},
+{
+"at": "h13:500",
+"plus": 0.4,
+"file": "drop",
+"db": -12,
+"what": "Vòng 500 mét"
+},
+{
+"at": "h13:một",
+"plus": 0.15,
+"file": "drop",
+"db": -12,
+"what": "Vòng 1 km"
+},
+{
+"at": "h13:hai",
+"plus": 0.15,
+"file": "drop",
+"db": -12,
+"what": "Vòng 2 km"
+},
+{
+"at": "h13:năm",
+"plus": 0.2,
+"file": "drop",
+"db": -12,
+"what": "Vòng 5 km"
+},
+{
+"at": "h14:đếm",
+"plus": 0,
+"file": "count-22",
+"db": -13,
+"what": "Đếm xong"
+},
+{
+"at": "h15:điểm",
+"plus": 0.2,
+"file": "whoosh-quick",
+"db": -14,
+"what": "Cuộn tới phần giải thích điểm"
+},
+{
+"at": "h16",
+"plus": 0.1,
+"file": "sheet-b",
+"db": -12,
+"what": "Biểu đồ dân và đối thủ"
+},
+{
+"at": "h17:phù",
+"plus": 0.1,
+"file": "glint",
+"db": -13,
+"what": "Phù Khê"
+},
+{
+"at": "h18",
+"plus": 0.1,
+"file": "card",
+"db": -13,
+"what": "86 nơi chưa được chấm"
+},
+{
+"at": "h20:đường",
+"plus": 0.2,
+"file": "marker",
+"db": -14,
+"what": "Đường cong tập trung"
+},
+{
+"at": "h20:lưới",
+"plus": 0.3,
+"file": "tiles",
+"db": -13,
+"what": "Lưới ô vuông"
+},
+{
+"at": "h21:cả",
+"plus": 0.3,
+"file": "rows",
+"db": -15,
+"what": "Cả trang lọc theo"
+},
+{
+"at": "h22:ba",
+"plus": 0,
+"file": "card",
+"db": -12,
+"what": "Ba bảng số liệu",
+"n": 3,
+"step": 0.15
+},
+{
+"at": "h22:một",
+"plus": 0.1,
+"file": "card",
+"db": -12,
+"what": "Một ảnh bản đồ"
+},
+{
+"at": "h23:trình",
+"plus": 0.7,
+"file": "suck",
+"db": -11,
+"what": "Mở màn trình chiếu"
+},
+{
+"at": "h24",
+"plus": -0.2,
+"file": "throw",
+"db": -10,
+"what": "Điện thoại thứ nhất bay vào"
+},
+{
+"at": "h24",
+"plus": 0.1,
+"file": "sheet-b",
+"db": -11,
+"what": "Điện thoại thứ hai bay vào"
+},
+{
+"at": "behind.flip",
+"plus": 0.5,
+"file": "sheet-a",
+"db": -6,
+"what": "Trang lật ra mặt sau"
+},
+{
+"at": "behind.flip",
+"plus": 0.5,
+"file": "whoosh-deep",
+"db": -10,
+"what": "Trang lật ra mặt sau"
+},
+{
+"at": "behind.belt",
+"plus": 0.3,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Trượt sang băng chuyền"
+},
+{
+"at": "i2:lập",
+"plus": 0,
+"file": "thud",
+"db": -12,
+"what": "Cửa 1: danh mục"
+},
+{
+"at": "i2:trích",
+"plus": 0,
+"file": "thud",
+"db": -12,
+"what": "Cửa 2: trích bản đồ"
+},
+{
+"at": "i2:biến",
+"plus": 0,
+"file": "thud",
+"db": -12,
+"what": "Cửa 3: biến đổi"
+},
+{
+"at": "i2:phát",
+"plus": 0,
+"file": "thud",
+"db": -12,
+"what": "Cửa 4: phát hành"
+},
+{
+"at": "i2:kiểm",
+"plus": 0,
+"file": "thud",
+"db": -11,
+"what": "Cửa 5: kiểm tra"
+},
+{
+"at": "behind.gate",
+"plus": 0.3,
+"file": "zoom",
+"db": -13,
+"what": "Tới gần cửa thứ ba"
+},
+{
+"at": "i3:dòng",
+"plus": -0.1,
+"file": "count-km",
+"db": -16,
+"what": "22.368 dòng bị loại"
+},
+{
+"at": "i3:không",
+"plus": 0,
+"file": "snap",
+"db": -11,
+"what": "Không sửa tay"
+},
+{
+"at": "behind.seal",
+"plus": 0.3,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Trượt sang dấu niêm phong"
+},
+{
+"at": "i4:chạy",
+"plus": 0,
+"file": "rows",
+"db": -14,
+"what": "Chạy lại lần hai"
+},
+{
+"at": "i4:trùng",
+"plus": 0.3,
+"file": "blow",
+"db": -5,
+"what": "Đóng dấu 12/12"
+},
+{
+"at": "behind.earth",
+"plus": 0.3,
+"file": "whoosh-deep",
+"db": -11,
+"what": "Xuống mặt cong trái đất"
+},
+{
+"at": "i5:độ",
+"plus": 0.2,
+"file": "beam",
+"db": -13,
+"what": "Cung đo theo mặt cong"
+},
+{
+"at": "i5:giấy",
+"plus": 0,
+"file": "stone",
+"db": -12,
+"what": "Gạch bỏ đường thẳng"
+},
+{
+"at": "behind.clock",
+"plus": 0.3,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Trượt sang đồng hồ"
+},
+{
+"at": "i6:mất",
+"plus": -0.1,
+"file": "tap",
+"db": -5,
+"what": "Bấm giờ"
+},
+{
+"at": "i6:mất",
+"plus": 0.26,
+"file": "glint",
+"db": -11,
+"what": "Dừng ở 36,3 mili giây"
+},
+{
+"at": "behind.tests",
+"plus": 0.3,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Lên bảng kiểm thử"
+},
+{
+"at": "i7",
+"plus": -0.1,
+"file": "count-km",
+"db": -14,
+"what": "132 ô sáng dần"
+},
+{
+"at": "behind.one",
+"plus": 0.3,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Trượt sang cửa sổ lệnh"
+},
+{
+"at": "i8",
+"plus": -0.05,
+"file": "knock",
+"db": -19,
+"what": "Gõ một lệnh",
+"n": 14,
+"step": 0.085
+},
+{
+"at": "i8:đúng",
+"plus": 0.25,
+"file": "suck",
+"db": -8,
+"what": "Cả hệ thống bật lên"
+},
+{
+"at": "scene.honest",
+"plus": 0.3,
+"file": "aura",
+"db": -13,
+"what": "Trang giấy sáng loang ra"
+},
+{
+"at": "i9:chỗ",
+"plus": 0,
+"file": "thud",
+"db": -12,
+"what": "Chỗ mình chưa chắc"
+},
+{
+"at": "honest.map",
+"plus": 0.3,
+"file": "sheet-b",
+"db": -10,
+"what": "Sang trang: cửa hàng và công ty"
+},
+{
+"at": "i10:thưa",
+"plus": 0,
+"file": "grains",
+"db": -14,
+"what": "Thưa ở quê"
+},
+{
+"at": "honest.two",
+"plus": 0.3,
+"file": "sheet-a",
+"db": -10,
+"what": "Sang trang: dân số"
+},
+{
+"at": "i11:hơn",
+"plus": 0,
+"file": "count-km",
+"db": -18,
+"what": "Chênh 321.909 người"
+},
+{
+"at": "honest.road",
+"plus": 0.3,
+"file": "sheet-b",
+"db": -10,
+"what": "Sang trang: đường chim bay"
+},
+{
+"at": "i12:đường",
+"plus": 0,
+"file": "marker",
+"db": -13,
+"what": "Kẻ đường chim bay"
+},
+{
+"at": "i12:không",
+"plus": 0.1,
+"file": "marker",
+"db": -14,
+"what": "Kẻ đường đi thật"
+},
+{
+"at": "honest.score",
+"plus": 0.3,
+"file": "sheet-a",
+"db": -10,
+"what": "Sang trang: điểm số"
+},
+{
+"at": "i13:hứa",
+"plus": 0,
+"file": "marker",
+"db": -10,
+"what": "Gạch bỏ đồng tiền"
+},
+{
+"at": "honest.count",
+"plus": 0.3,
+"file": "sheet-b",
+"db": -10,
+"what": "Sang trang: con phố"
+},
+{
+"at": "i14:đếm",
+"plus": -0.2,
+"file": "knock",
+"db": -10,
+"what": "Đếm từng cửa hàng",
+"n": 6,
+"step": 0.27
+},
+{
+"at": "scene.honest>",
+"plus": -0.15,
+"file": "suck",
+"db": -9,
+"what": "Trang giấy khép lại"
+},
+{
+"at": "scene.finale",
+"plus": 0,
+"file": "night",
+"db": -23,
+"what": "Trở lại đêm đầu phim"
+},
+{
+"at": "finale.title",
+"plus": 0,
+"file": "stone",
+"db": -12,
+"what": "Câu hỏi mọc lên"
+},
+{
+"at": "finale.mark",
+"plus": 0,
+"file": "hit-low",
+"db": -5,
+"what": "Dấu hỏi rơi xuống"
+},
+{
+"at": "finale.mark",
+"plus": 0.05,
+"file": "glint",
+"db": -13,
+"what": "Dấu hỏi loé sáng"
+},
+{
+"at": "finale.all",
+"plus": 0,
+"file": "wave",
+"db": -13,
+"what": "99 nơi sáng lên"
+},
+{
+"at": "finale.all",
+"plus": 0,
+"file": "hit-short",
+"db": -9,
+"what": "99 nơi"
+},
+{
+"at": "finale.thirteen",
+"plus": 0,
+"file": "hit-short",
+"db": -9,
+"what": "13 nơi"
+},
+{
+"at": "finale.two",
+"plus": 0,
+"file": "hit-short",
+"db": -8,
+"what": "2 nơi"
+},
+{
+"at": "finale.near",
+"plus": 0.75,
+"file": "whoosh-deep",
+"db": -9,
+"what": "Cửa hàng bay tới Phương Liễu"
+},
+{
+"at": "finale.land",
+"plus": 0.02,
+"file": "blow",
+"db": -5,
+"what": "Đáp xuống Phương Liễu"
+},
+{
+"at": "finale.land",
+"plus": 0.02,
+"file": "hit-short",
+"db": -6,
+"what": "Đáp xuống Phương Liễu"
+},
+{
+"at": "finale.land",
+"plus": 0.4,
+"file": "switch-sign",
+"db": -10,
+"what": "Dấu \"?\" lật thành \"1\""
+},
+{
+"at": "finale.over",
+"plus": 0.4,
+"file": "whoosh-quick",
+"db": -12,
+"what": "Lướt sang Kinh Bắc"
+},
+{
+"at": "finale.second",
+"plus": 0.05,
+"file": "beam",
+"db": -11,
+"what": "Kinh Bắc sáng đèn"
+},
+{
+"at": "finale.dive",
+"plus": 0.5,
+"file": "crane",
+"db": -14,
+"what": "Hạ xuống đầu ngõ"
+},
+{
+"at": "finale.inside",
+"plus": 0.2,
+"file": "aura",
+"db": -13,
+"what": "Ánh đèn trong ngõ"
+},
+{
+"at": "finale.gather",
+"plus": 0.4,
+"file": "whoosh-deep",
+"db": -12,
+"what": "Sáu lớp nhấc lên"
+},
+{
+"at": "finale.brand",
+"plus": 0,
+"file": "reveal",
+"db": -2,
+"what": "Sáu lớp khép thành logo"
+},
+{
+"at": "finale.brand",
+"plus": 1.25,
+"file": "shimmer",
+"db": -9,
+"what": "Ánh sáng quanh logo"
+},
+{
+"at": "finale.button",
+"plus": 0.02,
+"file": "snap",
+"db": -9,
+"what": "Nút \"Bắt đầu hành trình\""
+},
+{
+"at": "cuts.0",
+"plus": 0,
+"file": "wave",
+"db": -13,
+"what": "Chuyển cảnh: quan họ"
+},
+{
+"at": "cuts.1",
+"plus": 0,
+"file": "tiles",
+"db": -8,
+"what": "Chuyển cảnh: tranh Đông Hồ"
+},
+{
+"at": "cuts.2",
+"plus": 0,
+"file": "sheet-a",
+"db": -8,
+"what": "Chuyển cảnh: nem Bùi"
+},
+{
+"at": "cuts.3",
+"plus": 0,
+"file": "grains",
+"db": -9,
+"what": "Chuyển cảnh: bánh phu thê"
+},
+{
+"at": "cuts.4",
+"plus": 0,
+"file": "wrap",
+"db": -9,
+"what": "Chuyển cảnh: bánh tẻ"
+},
+{
+"at": "cuts.5",
+"plus": 0,
+"file": "drop",
+"db": -9,
+"what": "Chuyển cảnh: rượu làng Vân"
+},
+{
+"at": "cuts.6",
+"plus": 0,
+"file": "throw",
+"db": -9,
+"what": "Chuyển cảnh: gà đồi"
+},
+{
+"at": "cuts.7",
+"plus": 0,
+"file": "sheet-c",
+"db": -8,
+"what": "Chuyển cảnh: chè Bản Ven"
+},
+{
+"at": "cuts.8",
+"plus": 0,
+"file": "snap",
+"db": -10,
+"what": "Chuyển cảnh: bánh đa Kế"
+},
+{
+"at": "cuts.9",
+"plus": 0,
+"file": "stone",
+"db": -10,
+"what": "Chuyển cảnh: vải thiều"
+},
+{
+"at": "cuts.10",
+"plus": 0,
+"file": "sheet-b",
+"db": -8,
+"what": "Chuyển cảnh: mỳ Chũ"
+},
+{
+"at": "cuts.11",
+"plus": 0,
+"file": "swirl",
+"db": -12,
+"what": "Chuyển cảnh: gốm Phù Lãng"
+}
+]
