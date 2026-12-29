@@ -52,12 +52,21 @@ Nhãn trên bản đồ cho biết engine đang chạy: **“WeMap GL JS”** ho
 
 | Màn hình | Địa chỉ | Nội dung |
 |---|---|---|
-| **Hành trình** | `/` | Sáu lớp dữ liệu tách rời. Bấm một lớp để bay xuống bản đồ, đi qua bảy điểm dừng hoặc tự khám phá |
+| **Hành trình** | `/` | Sáu lớp dữ liệu tách rời. Bấm một lớp để bay xuống bản đồ, đi qua bảy điểm dừng, tự khám phá hoặc xem **Phim đặc sản** |
 | **Mạnh, yếu** | `/#/manh-yeu` | 45 phường giữ bao nhiêu phần đất, dân và công ty, ba nhóm Mạnh, Yếu, Còn thiếu, xếp hạng 99 địa bàn, độ tin cậy của từng lớp |
 | **Cơ hội** | `/#/co-hoi` | Kéo thanh trọng số để đổi thứ hạng 13 địa bàn, so Kinh Bắc với Phương Liễu trong 1 km và 2 km |
 | **Phân tích** | `/#/phan-tich` | Không gian làm việc đầy đủ: bật tắt lớp, bộ lọc, thứ hạng của từng địa bàn, so sánh, bán kính, dashboard, xuất CSV và PNG |
 
 Mỗi lớp có một chuyển động riêng: ánh sáng chạy dọc địa giới, xã phường nổi lên, người đứng dậy ở lớp Dân số, xe chạy trên đường, ghim rơi xuống, khối công ty mọc lên. Hình người là ký hiệu mật độ và đứng ngẫu nhiên trong địa bàn, không phải nơi ở thật và không tham gia phép tính nào. Biểu tượng sóng ở góc phải tắt toàn bộ chuyển động.
+
+### Phim đặc sản
+
+Bấm **Phim đặc sản** ở màn đầu, hoặc chọn **Đặc sản** trên thanh Hành trình. Mười hai món ngon và nghề cũ hiện thành tranh in kiểu Đông Hồ, đứng trên đúng xã, phường làm ra chúng. Phim tự chạy khoảng 100 giây. Mỗi lần đổi món là một chuyển cảnh riêng: sóng nước, bản khắc, thính gạo, lá gói bánh, rượu rót, mặt trời, bánh đa vỡ…
+
+- Tạm dừng hoặc đi tiếp bằng thanh dưới, phím ← →, hoặc bấm thẳng vào một bức tranh. Trên điện thoại, vuốt ngang dải tranh để chọn món. Kéo bản đồ cũng dừng phim.
+- Phim được vẽ trực tiếp trên bản đồ, không phải tệp video. Khi tắt chuyển động, từng món hiện ngay và không có chuyển cảnh.
+- Lời giới thiệu lấy từ báo, cổng thông tin tỉnh và một trang du lịch (rượu làng Vân). Nguồn của từng món nằm dưới tên món và trong bảng **Nguồn và phương pháp**. Vị trí trên bản đồ là gần đúng trong địa bàn, chỉ để giới thiệu và không tham gia phép tính nào.
+- Thêm hoặc sửa món ở `frontend/src/features/taste/dishes.ts`, tranh ở `frontend/src/features/taste/art/`.
 
 ### Khám phá dashboard
 
@@ -126,8 +135,8 @@ scripts/build_release.sh bn-2026-12-18
 ```bash
 (cd backend && uv run --frozen pytest -q)    # 37 test, bao gồm kiểm tra release
 (cd frontend && npm ci && npm run lint && npm run build && npm run e2e -- --workers=1)
-(cd frontend && npm exec -- vitest run tests)      # 34 test cho phép tính và phần chuyển động
-# 41 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
+(cd frontend && npm exec -- vitest run tests)      # 49 test cho phép tính, phần chuyển động và phim đặc sản
+# 46 test E2E. Playwright tự mở API nếu cổng 8000 đang trống.
 # Đặt CHROME_PATH nếu Chrome không ở /usr/bin/google-chrome.
 backend/.venv/bin/python scripts/perf.py       # NFR-02: 100 request × 5 luồng/kịch bản
 ```
