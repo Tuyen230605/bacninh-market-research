@@ -4,6 +4,7 @@ import { api } from '../api/client'
 import type { Source } from '../api/types'
 import { fmt } from '../lib/format'
 import { late } from '../lib/late'
+import { DISHES } from '../features/taste/dishes'
 import { governmentSources, province2025 } from '../lib/references'
 import { useApp } from '../store/app'
 import { useData } from '../store/data'
@@ -94,6 +95,16 @@ export default function SourcesDrawer() {
             <li>Bản dữ liệu <code>{meta.release_id}</code>, tạo ngày {new Date(meta.created_at).toLocaleDateString('vi-VN')}.</li>
             <li>Bản đồ nền: {base}</li>
           </ul>
+        </details>
+        <details>
+          <summary>Đặc sản trong phim ({DISHES.length})</summary>
+          {DISHES.map((d) => (
+            <div key={d.id} className="src">
+              <b>{d.name}</b>
+              <p>{d.ward}. {d.line}</p>
+              <a href={d.source} target="_blank" rel="noreferrer">Mở nguồn<ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+          ))}
         </details>
         <details>
           <summary>Danh mục nguồn ({src?.length ?? '…'})</summary>
