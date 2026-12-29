@@ -40,8 +40,8 @@ describe('Đặc sản trong phim', () => {
   })
   it('màn đầu nhìn cả tỉnh, mỗi món nâng đúng một địa bàn', () => {
     const data = { byCode: new Map(DISHES.map((d) => [d.code, { box: [0, 0, 60, 40] }])), frame: { km: 8 } } as unknown as Parameters<typeof sceneOf>[1]
-    expect(sceneOf(0, data)).toMatchObject({ view: 'all', night: { stand: null } })
-    DISHES.forEach((d, n) => expect(sceneOf(n + 1, data)).toMatchObject({ view: { at: d.at }, night: { stand: d.code } }))
+    expect(sceneOf(0, data)).toMatchObject({ night: { stand: null, view: 'all' } })
+    DISHES.forEach((d, n) => expect(sceneOf(n + 1, data)).toMatchObject({ origin: d.at, night: { stand: d.code, view: { at: d.at } } }))
   })
 })
 

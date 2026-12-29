@@ -53,13 +53,13 @@ export const wipeOf = (stop: number): Wipe => (stop ? DISHES[stop - 1].wipe : 's
 
 /** The way through the villages as one round trip. */
 const thread = [...DISHES, DISHES[0]].map((d) => d.at)
-const bare: Scene = { layers: ['prov'], lead: null, view: null }
+const bare: Scene = { layers: ['prov'], lead: null }
 export function sceneOf(stop: number, data: Pick<TourData, 'byCode' | 'frame'>): Scene {
   const dish = DISHES[stop - 1]
-  if (!dish) return { ...bare, view: 'all', night: { stand: null, thread } }
+  if (!dish) return { ...bare, night: { stand: null, thread, view: 'all' } }
   // The ward fills the same part of the picture, whether it is a small town ward or a wide mountain commune.
   const box = data.byCode.get(dish.code)?.box ?? [0, 0, 0, 0]
   const km = clamp((Math.max(box[2] - box[0], box[3] - box[1]) / data.frame.km) * 1.9, 13, 34)
   // Every other shot looks from the other side, so that the cut also turns the ground.
-  return { ...bare, view: { at: dish.at, km, pitch: 54, bearing: stop % 2 ? -18 : 16 }, night: { stand: dish.code, thread } }
+  return { ...bare, origin: dish.at, night: { stand: dish.code, thread, view: { at: dish.at, km, pitch: 54, bearing: stop % 2 ? -18 : 16 } } }
 }

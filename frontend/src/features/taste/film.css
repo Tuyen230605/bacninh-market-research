@@ -62,7 +62,8 @@
 
 /* ---------- the strip of prints ---------- */
 .tour .film-rail { z-index: 4; background: #0b2729; box-shadow: 0 0 0 1.5px #2c5653, 0 14px 34px #02121366; }
-.tour .film-rail .round { background: #f2b632; color: #10292e; } .tour .film-rail .round:hover { background: white; }
+.tour .film-rail .round { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #f2b632; color: #10292e; transition: transform .3s var(--pop), background-color .2s; }
+.tour .film-rail .round:hover { transform: scale(1.08); background: white; }
 .tour .film-rail .round:disabled { background: #2c5653; color: #9edfc9; }
 .tour .film-rail .step { color: white; } .tour .film-rail .step:hover:not(:disabled) { background: #14474a; } .tour .film-rail .step:disabled { color: #5c7b7b; }
 .tour .film-rail .step[aria-label='Đặc sản trước']:hover:not(:disabled) svg { transform: translateX(-3px); }
@@ -76,7 +77,7 @@
 .tour .film-rail li button:hover.now img { transform: translateY(-14px) scale(1.5); }
 .tour .film-rail .leg { position: absolute; left: 2px; right: 2px; bottom: 7px; margin: 0; height: 4px; background: #2c5653; }
 .tour .film-rail li button:hover .leg { height: 4px; }
-.tour .film-rail .leg i { background: #f2b632; }
+.tour .film-rail .leg i { background: #f2b632; } .tour .film-rail .leg .run { animation: reveal linear both; transition: none; }
 .tour .film-rail .routes { background: #14474a; } .tour .film-rail .routes .indicator { background: #f2b632; }
 .tour .film-rail .routes button { color: #e6f1ef; }
 .tour .film-rail .routes button[aria-pressed=true] { color: #10292e; }

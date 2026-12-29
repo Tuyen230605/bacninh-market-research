@@ -9,40 +9,37 @@
 
 ## Tóm tắt
 
-Báo cáo trình bày một prototype WebGIS nghiên cứu thị trường cho Thành phố Bắc Ninh. Đây là đô thị trực thuộc Trung ương, gồm 99 đơn vị hành chính cấp xã (45 phường, 54 xã) theo mốc 20/09/2026. Hệ thống tích hợp sáu lớp dữ liệu:
-- địa giới;
-- xã/phường;
-- 29.554 km đường;
-- 3.976 POI;
-- dân số 99/99 đơn vị;
-- 246 cơ sở doanh nghiệp, kèm 38 khu/cụm công nghiệp.
+Đề tài xây dựng hệ thống thông tin địa lý trên web (WebGIS) để hỗ trợ nghiên cứu thị trường bán lẻ và dịch vụ tại thành phố Bắc Ninh. Hệ thống giúp người kinh doanh tìm hiểu khách hàng tiềm năng tập trung ở đâu, những loại hình kinh doanh nào đã hiện diện và các địa điểm dự kiến có thuận lợi cho việc mua hàng, giao hàng hoặc nhận hàng đã đặt trực tuyến hay không.
 
-Ba công cụ phân tích kinh tế được xây trên một API thống nhất:
-- so sánh vùng;
-- khảo sát bán kính quanh vị trí ứng viên;
-- chỉ số cơ hội cho cửa hàng tiện lợi, kèm kiểm định độ bền trọng số.
+Nhóm tích hợp dữ liệu địa giới, mạng đường, dân số, điểm quan tâm và cơ sở doanh nghiệp trên phạm vi 99 xã, phường. Trong 3.976 điểm quan tâm sau khi lọc trùng, nhóm ghi nhận 826 điểm mua sắm, 554 điểm ăn uống và 619 địa điểm giáo dục. Người dùng có thể lọc các nhóm này trên bản đồ, so sánh từ hai đến năm địa bàn và khảo sát khu vực quanh hai vị trí với cùng bán kính.
 
-Kết quả thực nghiệm cho thấy **mật độ dân không đồng nghĩa với cơ hội**. Phường Kinh Bắc có khoảng 2.100 dân trên mỗi điểm bán mục tiêu ghi nhận trong mẫu. Phường Phương Liễu có mật độ cao nhất cohort và nhiều cơ sở công nghiệp, với khoảng 3.700 dân trên một cửa hàng. Phương Liễu đứng đầu theo trọng số cơ sở và lọt nhóm 5 vùng đầu trong 400/400 lần lấy mẫu trọng số.
+Kết quả phân tích cho thấy 45 phường chiếm 28,7% diện tích, tập trung 59,5% dân số theo bảng quy mô năm 2025 và 205 trong số 246 cơ sở doanh nghiệp đủ điều kiện phân tích. Để đánh giá một địa điểm cụ thể, người dùng có thể đối chiếu sự phân bố này với các cơ sở cùng ngành và mạng đường xung quanh. Với bài toán bán lẻ, hệ thống còn cho phép điều chỉnh trọng số của từng tiêu chí và xem thứ hạng địa bàn thay đổi như thế nào.
 
-Hệ thống là công cụ *sàng lọc nơi cần khảo sát*, không dự báo doanh thu.
+Dữ liệu điểm quan tâm có độ phủ khác nhau giữa các xã, phường. Vì vậy, kết quả phân tích giúp xác định những nơi cần khảo sát và thông tin cần bổ sung, như lượng khách theo giờ, giá thuê và tình trạng hoạt động của các cơ sở lân cận.
 
 ---
 
-## 1. Đặt vấn đề
+## 1. Nghiên cứu thị trường theo địa bàn
 
 ### 1.1 Bài toán kinh doanh
-Một chuỗi cửa hàng tiện lợi cần quyết định **khảo sát mặt bằng ở đâu trước**. Nếu khảo sát dàn trải trên 99 đơn vị thì tốn kém. Nếu chỉ chọn nơi đông dân thì dễ rơi vào thị trường bão hòa. Hệ thống cần trả lời ba câu hỏi:
-1. **Cầu** ở đâu lớn? (dân cư, lao động công nghiệp)
-2. **Cung hiện hữu** đã đáp ứng đến đâu? (đối thủ trên 10.000 dân)
-3. **Chi phí tiếp cận** ra sao? (mạng đường, hoạt động doanh nghiệp)
 
-### 1.2 Vì sao chọn Bắc Ninh và mốc 20/09/2026
-- Sau hợp nhất Bắc Giang và Bắc Ninh, khu vực nghiên cứu bao quát đô thị, vành đai công nghiệp và miền núi. Theo [báo cáo kinh tế – xã hội địa phương năm 2025](https://bacninh.gov.vn/news/-/details/37632/tinh-hinh-kinh-te-xa-hoi-thang-12-va-ca-nam-2025-tinh-bac-ninh-85712002), công nghiệp và xây dựng đóng góp 8,52 điểm phần trăm trong mức tăng GRDP ước tính 10,27%. Nhóm chọn khảo sát mặt bằng quanh nơi làm việc và khu dân cư để kiểm tra nhu cầu theo giờ, theo ca.
-- **20/09/2026** là ngày Thành phố Bắc Ninh trực thuộc Trung ương được thành lập (NQ 39/2026/QH16). Đồng thời 12 xã được thành lập thành phường theo NQ 388/NQ-UBTVQH16. Kết quả là cơ cấu **45 phường + 54 xã = 99**. Mốc hành chính được ghi trong manifest của bản phát hành. Ngày tham chiếu dân số và ngày trích xuất OSM được lưu riêng.
+Một mặt bằng cạnh cổng trường có thể thu hút học sinh mua văn phòng phẩm vào giờ tan học. Nếu đường hẹp và thiếu chỗ dừng xe, chính mặt bằng ấy lại gây khó khăn cho khách đến nhận hàng đã đặt trực tuyến.
 
-### 1.3 Câu hỏi nghiên cứu
-- Hệ thống cho phép so sánh cầu, cạnh tranh và kết nối giữa các xã/phường như thế nào?
-- Có thể xếp hạng vùng ưu tiên khảo sát một cách minh bạch và bền vững trước giả định chủ quan không?
+Đề tài nghiên cứu cách sử dụng dữ liệu địa lý để lựa chọn địa bàn phù hợp với từng mô hình kinh doanh. Người dùng xác định nhóm khách hàng và loại hình dịch vụ, so sánh các xã, phường rồi khảo sát từng vị trí trên bản đồ.
+
+### 1.2 Phạm vi nghiên cứu tại Bắc Ninh
+
+Bắc Ninh sau hợp nhất với Bắc Giang có cả khu dân cư đô thị, khu công nghiệp và vùng thưa dân. Nhóm chọn mốc hành chính 20/09/2026 theo đặc tả để đối chiếu dữ liệu trên cùng danh mục 45 phường và 54 xã. Kỳ dân số và ngày trích xuất bản đồ được ghi riêng để người đọc có thể kiểm tra nguồn của từng chỉ tiêu.
+
+### 1.3 Ứng dụng theo loại hình kinh doanh
+
+| Loại hình | Dữ liệu cần đối chiếu | Câu hỏi tại hiện trường |
+|---|---|---|
+| Cửa hàng văn phòng phẩm | Đối chiếu vị trí trường học, điểm mua sắm và đường vào khu dân cư. | Trường nào có lối ra gần mặt bằng? Những cửa hàng nào bán cùng mặt hàng? |
+| Quán ăn | Xem các điểm ăn uống quanh văn phòng, nhà máy và khu dân cư. | Khách tập trung vào giờ nào? Các quán lân cận phục vụ nhóm khách nào? |
+| Điểm nhận hàng trực tuyến | So sánh mật độ dân, mạng đường và khoảng cách tới đường chính tại hai vị trí. | Xe giao hàng có thể dừng ở đâu? Khách đến lấy hàng có thuận tiện không? |
+
+Người dùng có thể lọc bảy nhóm điểm quan tâm và khảo sát trong bán kính từ 0,5 đến 5 km. Khi xếp hạng địa bàn bán lẻ, người dùng chọn nhóm cửa hàng để đánh giá cạnh tranh rồi điều chỉnh trọng số cho mật độ dân cư, mức cạnh tranh, mật độ đường và mật độ cơ sở doanh nghiệp.
 
 ## 2. Cơ sở lý thuyết
 

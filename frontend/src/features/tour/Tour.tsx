@@ -1,4 +1,4 @@
-import { Box, ChevronLeft, ChevronRight, Layers, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
+import { Box, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Layers, Minus, Plus, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Meta } from '../../api/types'
 import Counter from '../../components/Counter'
@@ -24,7 +24,6 @@ import { ALLEY, heritage, LAYER_NAME, market, profile, type Extra, type Mark, ty
 import { CraftViz, PeopleViz, PoisViz, ProvinceViz, RoadsViz, ScoreViz, SitesViz, WardsViz } from './viz'
 import './tour.css'
 
-const STOP_MS = 11000
 type RouteId = Place['route']
 
 /** Free space before any panel is there, where the paper layers land. */
@@ -69,6 +68,8 @@ function Stage({ data }: { data: TourData }) {
   const [phase, setPhase] = useState<'open' | 'diving' | 'out'>(start.mode === 'stack' ? 'open' : 'out')
   const [route, setRoute] = useState<RouteId>(start.route)
   const [i, setI] = useState(start.stop)
+  const [railCollapsed, setRailCollapsed] = useState(false)
+  /** Only the film runs by itself. The stops of the other routes wait for the visitor. */
   const [wanted, setPlaying] = useState(false)
   const playing = wanted && motion
   const [layers, setLayers] = useState<SheetKey[]>(start.layers)
@@ -109,7 +110,8 @@ function Stage({ data }: { data: TourData }) {
     scene.enter(landing())
     scene.listen({ onHover: setTip, onLevel: setFigure, onGrab: () => { setPlaying(false); setTip(null) } })
     scene.named(ALLEY.street)
-    scene.show({ layers: ['prov'], lead: null, view: 'all' }, true)
+    scene.frameProvince()
+    scene.show({ layers: ['prov'], lead: null })
     return () => map.setTouring(false)
   }, [map, scene])
   // After every render, before the camera sets off: a card can be tall or short, a legend can come and go.
@@ -135,38 +137,42 @@ function Stage({ data }: { data: TourData }) {
       return { ...stop.scene, cats }
     }
     const lead: Lead | null = (['poi', 'site', 'pop', 'road', 'ward', 'prov'] as SheetKey[]).find((k) => layers.includes(k)) ?? null
-    return { layers, lead, view: null, focus: ward?.code ?? null, cats }
+    return { layers, lead, focus: ward?.code ?? null, cats }
   }, [data, film, i, mode, stop, layers, ward, cats])
-  // Same stop, new content (filter, plan, late results): repaint without flying again.
+  // Replay the layer animation when entering a stop, and repaint in place when its data changes.
   const place = [mode, route, i, ward?.code].join()
   const shown = useRef('')
   const seen = useRef('')
-  const flights = useRef(0)
+  const filmed = useRef(false)
   useEffect(() => {
-    if (!scene || mode === 'stack' || phase === 'open') return
+    if (!scene || mode === 'stack' || phase === 'open') { filmed.current = false; return }
+    // The film leaves the camera close above a village. The next route starts from the whole province.
+    if (filmed.current && !film) scene.frameProvince()
+    filmed.current = film
     const content = JSON.stringify([current.layers, current.lead, current.focus, current.ring, current.cats, [...(current.score ?? [])]])
     if (shown.current === place && seen.current === content) return
     seen.current = content
-    if (shown.current === place) scene.show({ ...current, view: null })
-    else if (mode === 'free' && ward) {
-      const w = ward
-      scene.show({ ...current, view: { at: data.frame.inv(w.x, w.y), km: Math.max(3.4, ((w.box[2] - w.box[0]) / data.frame.km) * 1.7), pitch: 50, bearing: -10 } })
-    } else if (mode === 'free') scene.show({ ...current, view: flights.current ? null : 'all' })
-    else scene.show(current)
+    scene.show(current, mode === 'tour' && shown.current !== place)
     shown.current = place
-    flights.current++
-  }, [current, place, mode, phase, ward, data, scene])
+  }, [current, place, film, mode, phase, scene])
+
+  // Search and links request navigation. Picking a polygon only updates its information.
+  const [destination, setDestination] = useState(() => ward ? { ward } : null)
+  useEffect(() => {
+    if (scene && destination) scene.locateWard(destination.ward)
+  }, [scene, destination])
 
   /* ---------- moving between the paper stack and the map ---------- */
   const land = useCallback((key: SheetKey, next: () => void, night = false) => {
     setPhase('diving')
     setDusk(night)
     scene?.setRoom(landing())
-    scene?.show({ layers: key === 'prov' ? ['prov'] : ['prov', key], lead: null, view: 'all', night: night ? { stand: null, thread: [] } : null }, true)
+    scene?.frameProvince()
+    scene?.show({ layers: key === 'prov' ? ['prov'] : ['prov', key], lead: null, night: night ? { stand: null, thread: [], view: null } : null })
     void intro.current?.dive(key, scene?.flat() ?? null).then(() => { next(); setPhase('out') })
   }, [scene])
-  const toStop = useCallback((n: number, play = false, to: RouteId = route) => {
-    const go = () => { setMode('tour'); setRoute(to); setI(n); setWard(null); setPlaying(play && motion); setCats([]); setPlan('base') }
+  const toStop = useCallback((n: number, to: RouteId = route) => {
+    const go = () => { setMode('tour'); setRoute(to); setI(n); setWard(null); setPlaying(to === 'taste' && motion); setCats([]); setPlan('base') }
     if (mode === 'stack' && to === 'taste') land('prov', go, true)
     else if (mode === 'stack') {
       const layer = stops[n].layer
@@ -174,8 +180,9 @@ function Stage({ data }: { data: TourData }) {
     } else go()
   }, [mode, route, stops, land, motion])
   const toFree = useCallback((on: SheetKey[], w: TourWard | null = null) => {
-    const go = () => { setMode('free'); setLayers(on); setWard(w); setPlaying(false) }
-    if (mode === 'stack') { flights.current = 0; land(on.includes('pop') ? 'pop' : 'prov', go) } else go()
+    const go = () => { setMode('free'); setLayers(on); setWard(w) }
+    if (mode === 'stack') land(on.includes('pop') ? 'pop' : 'prov', go)
+    else go()
   }, [mode, land])
   const toStack = useCallback(() => {
     setPlaying(false)
@@ -198,18 +205,6 @@ function Stage({ data }: { data: TourData }) {
     scene?.listen({ onPick: (t) => { if (t.kind === 'ward') toFree(mode === 'free' ? layers : current.layers, t.ward) } })
   }, [toFree, mode, layers, current, scene])
 
-  // Autoplay waits while the tab is hidden.
-  useEffect(() => {
-    if (!playing || mode !== 'tour' || film) return
-    let timer = 0
-    let left = STOP_MS
-    let from = 0
-    const run = () => { from = performance.now(); timer = window.setTimeout(() => { if (i + 1 < stops.length) setI(i + 1); else setPlaying(false) }, left) }
-    const pause = () => { clearTimeout(timer); if (document.hidden) left -= performance.now() - from; else run() }
-    run()
-    document.addEventListener('visibilitychange', pause)
-    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', pause) }
-  }, [playing, mode, film, i, stops.length])
   useEffect(() => {
     if (mode !== 'tour' || film) return
     const key = (e: KeyboardEvent) => {
@@ -224,20 +219,21 @@ function Stage({ data }: { data: TourData }) {
   /** Into the film and out of it goes through a cut, because the whole stage changes. */
   const turn = (to: RouteId) => {
     if (to === route && mode === 'tour') return
-    if (film || to === 'taste') { setPlaying(false); cut('sheets', () => toStop(0, to === 'taste', to)) }
-    else toStop(0, false, to)
+    if (film || to === 'taste') { setPlaying(false); cut('sheets', () => toStop(0, to)) }
+    else toStop(0, to)
   }
 
   const card = mode === 'tour' && !film ? stop : null
   const on = mode === 'tour' ? stop.scene.layers : layers
-  const toggleCat = (c: Category) => { setPlaying(false); setCats((v) => (v.includes(c) ? v.filter((x) => x !== c) : [...v, c])) }
-  const visit = (code: string) => { const w = data.byCode.get(code); if (w) toFree(on, w) }
+  const toggleCat = (c: Category) => setCats((v) => v.includes(c) ? v.filter((x) => x !== c) : [...v, c])
+  const locate = (w: TourWard) => { toFree(on, w); setDestination({ ward: w }) }
+  const visit = (code: string) => { const w = data.byCode.get(code); if (w) locate(w) }
   const marks = film ? [] : mode === 'tour' ? stop.marks : ward ? [{ id: 'w', label: ward.name, ll: data.frame.inv(ward.x, ward.y), main: true }] : []
 
   return (
     <div ref={root} className={'tour ' + mode + ' ' + phase + (film || (dusk && phase === 'diving') ? ' film' : '')}>
-      <Intro ref={intro} data={data} still={!motion} phase={phase} onPick={(k) => toStop(Math.max(0, stops.findIndex((s) => s.layer === k)), false, base)}
-        onStart={() => toStop(0, true, base)} onFilm={() => toStop(0, true, 'taste')} onFree={() => toFree(['prov', 'pop'])} />
+      <Intro ref={intro} data={data} still={!motion} phase={phase} onPick={(k) => toStop(Math.max(0, stops.findIndex((s) => s.layer === k)), base)}
+        onStart={() => toStop(0, base)} onFilm={() => toStop(0, 'taste')} onFree={() => toFree(['prov', 'pop'])} />
 
       {phase === 'out' && film && (
         <Film scene={scene} i={i} set={setI} playing={playing} play={setPlaying} still={!motion} cut={cut}><Routes route={route} set={turn} /></Film>
@@ -246,7 +242,7 @@ function Stage({ data }: { data: TourData }) {
         <div className="marks" aria-hidden="true">{scene && marks.map((m) => <MapMark key={place + m.id} mark={m} scene={scene} />)}</div>
         {tip && <Tip t={tip} data={data} lead={current.lead} score={extra.scores?.[plan]} />}
         <Dock on={on} toggle={(k) => toFree(on.includes(k) ? on.filter((x) => x !== k) : [...on, k], ward)} stack={toStack} scene={scene} />
-        <WardSearch data={data} pick={(w) => toFree(on, w)} />
+        <WardSearch data={data} pick={locate} />
         <Key data={data} on={on} lead={current.lead} figure={figure} />
 
         {card && (
@@ -254,7 +250,7 @@ function Stage({ data }: { data: TourData }) {
             <div className="tc-tag"><TagIcon layer={card.layer} />{card.tag}</div>
             <h2>{card.place}</h2>
             <div className="tc-num"><strong><Counter value={fmt(card.value, card.digits)} /></strong><span>{card.unit}</span></div>
-            <Drawing stop={card} data={data} scene={scene} cats={cats} toggleCat={toggleCat} visit={visit} scores={extra.scores ?? {}} plan={plan} choose={(p) => { setPlaying(false); setPlan(p) }} />
+            <Drawing stop={card} data={data} scene={scene} cats={cats} toggleCat={toggleCat} visit={visit} scores={extra.scores ?? {}} plan={plan} choose={setPlan} />
             <Notes notes={card.notes} />
           </section>
         )}
@@ -269,11 +265,19 @@ function Stage({ data }: { data: TourData }) {
           </section>
         )}
 
-        <nav className="rail" aria-label="Các điểm dừng">
-          {mode === 'free'
-            ? <><button className="cta small" onClick={() => toStop(i, true)}><Play size={16} fill="currentColor" />Chạy hành trình</button><span className="rail-hint">Rê chuột để xem, bấm vào một xã, phường để bay tới</span></>
-            : <Rail stops={stops} i={i} playing={playing} go={(n) => { setPlaying(false); toStop(n) }} toggle={() => { if (!playing && i === stops.length - 1) toStop(0, true); else setPlaying(!playing) }} still={!motion} />}
-          <Routes route={route} set={turn} />
+        <nav className={railCollapsed ? 'rail collapsed' : 'rail'} aria-label="Các điểm dừng">
+          <div className="rail-controls" id="tour-rail-controls" hidden={railCollapsed}>
+            {mode === 'free'
+              ? <><button className="cta small" onClick={() => toStop(route === base ? i : 0, base)}>Xem hành trình</button><span className="rail-hint">Bấm vào xã, phường để xem thông tin</span></>
+              : <Rail stops={stops} i={i} go={toStop} />}
+            <Routes route={route} set={turn} />
+          </div>
+          <button className="rail-toggle" aria-controls="tour-rail-controls" aria-expanded={!railCollapsed}
+            aria-label={railCollapsed ? 'Mở rộng thanh hành trình' : 'Thu gọn thanh hành trình'}
+            title={railCollapsed ? 'Mở rộng thanh hành trình' : 'Thu gọn thanh hành trình'} onClick={() => setRailCollapsed(!railCollapsed)}>
+            {railCollapsed ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            {railCollapsed && <span aria-hidden="true">Mở rộng</span>}
+          </button>
         </nav>
       </>}
       <canvas className="film-cut" ref={canvas} aria-hidden="true" />
@@ -307,18 +311,15 @@ function Drawing({ stop, data, scene, cats, toggleCat, visit, scores, plan, choo
   }
 }
 
-function Rail({ stops, i, playing, go, toggle, still }: { stops: Stop[]; i: number; playing: boolean; go: (n: number) => void; toggle: () => void; still: boolean }) {
+function Rail({ stops, i, go }: { stops: Stop[]; i: number; go: (n: number) => void }) {
   return (
     <>
-      <button className="round" onClick={toggle} disabled={still} aria-label={playing ? 'Tạm dừng' : 'Tự chạy'} title={still ? 'Đang tắt hiệu ứng chuyển động' : undefined}>
-        {playing ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
-      </button>
       <button className="step" disabled={i === 0} onClick={() => go(i - 1)} aria-label="Điểm trước"><ChevronLeft size={20} /></button>
       <ol>
         {stops.map((s, n) => (
           <li key={s.id}>
-            <button onClick={() => go(n)} aria-current={n === i ? 'step' : undefined} className={n < i ? 'past' : n === i ? 'now' : ''}>
-              <span className="leg" aria-hidden="true"><i className={n === i && playing ? 'run' : ''} style={{ animationDuration: STOP_MS + 'ms' }} /></span>
+            <button onClick={() => go(n)} aria-label={s.name} aria-current={n === i ? 'step' : undefined} className={n < i ? 'past' : n === i ? 'now' : ''}>
+              <span className="leg" aria-hidden="true"><i /></span>
               <span className="leg-name">{s.name}</span>
             </button>
           </li>

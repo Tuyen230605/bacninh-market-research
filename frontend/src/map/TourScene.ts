@@ -11,6 +11,7 @@ import { clamp, easeBack, easeOut, lerp, View } from '../stage/view'
 import { peopleSize, peopleStep, readCamera } from './camera'
 
 type LngLat = [number, number]
+type Camera = { at: LngLat; km: number; pitch: number; bearing: number } | 'all'
 export type Lead = SheetKey | 'score' | 'alley' | 'trail'
 
 /** What one stop shows. Everything else fades out. */
@@ -18,8 +19,8 @@ export interface Scene {
   layers: SheetKey[]
   /** The layer that performs its gesture when the scene opens. */
   lead: Lead | null
-  /** `km` is the width of ground that must fit between the panels. Null keeps the current camera. */
-  view: { at: LngLat; km: number; pitch: number; bearing: number } | 'all' | null
+  /** Where the layer's animation starts. */
+  origin?: LngLat
   /** Ward with a strong outline. */
   focus?: string | null
   ring?: { at: LngLat; km: number } | null
@@ -27,8 +28,11 @@ export interface Scene {
   /** Score per ward code: the wards rise as columns. */
   score?: Map<string, number> | null
   trail?: LngLat[] | null
-  /** The dark stage of the film. `stand` is the ward that rises below its picture, `thread` the way through all places. */
-  night?: { stand: string | null; thread: LngLat[] } | null
+  /**
+   * The dark stage of the film. `stand` is the ward that rises below its picture, `thread` the way through all places.
+   * Only the film brings a camera (`view`). The stops of the tour leave the map where the visitor put it.
+   */
+  night?: { stand: string | null; thread: LngLat[]; view: Camera | null } | null
 }
 export type Target =
   | { kind: 'ward'; ward: TourWard; x: number; y: number }
@@ -71,7 +75,7 @@ export class TourScene {
   private w = 0
   private h = 0
   private dpr = 1
-  private scene: Scene = { layers: [], lead: null, view: null }
+  private scene: Scene = { layers: [], lead: null }
   private inset: Insets = { left: 0, right: 0, top: 0, bottom: 0 }
   private open = false
   private asleep = false
@@ -259,7 +263,7 @@ export class TourScene {
     this.flatten()
     this.people.clear()
     this.pins.clear()
-    this.scene = { layers: [], lead: null, view: null }
+    this.scene = { layers: [], lead: null }
     m.jumpTo({ pitch: 0, bearing: 0 })
   }
   private resize = () => {
@@ -315,31 +319,35 @@ export class TourScene {
     const { dx, dy } = this.room()
     return { ox: this.w / 2 + dx, oy: this.h / 2 + dy, k: this.allK() }
   }
-  /** `flat` looks straight down, as the paper layers need it when they land. */
-  private camera(view: NonNullable<Scene['view']>, flat = false) {
+  /** `flat` looks straight down, as the paper layers need it when they land. Only the film sees all of the province at an angle. */
+  private camera(view: Camera, flat = false) {
     const { frame } = this.data
     const { aw, dx, dy } = this.room()
     if (view === 'all') {
-      return { center: frame.inv(500, frame.h / 2) as LngLat, zoom: Math.log2((this.allK() * frame.scale) / 512), pitch: this.scene.night && !flat ? 40 : 0, bearing: 0, offset: [dx, dy] as LngLat }
+      return { center: frame.inv(500, frame.h / 2) as LngLat, zoom: Math.log2((this.allK() * frame.scale) / 512), pitch: flat ? 0 : 40, bearing: 0, offset: [dx, dy] as LngLat }
     }
     const zoom = Math.log2((EARTH_M * Math.cos((view.at[1] * Math.PI) / 180) * aw) / (512 * view.km * 1000))
     return { center: view.at, zoom, pitch: view.pitch, bearing: view.bearing, offset: [dx, dy] as LngLat }
+  }
+  frameProvince() {
+    this.away()
+    this.map.easeTo({ ...this.camera('all', true), duration: 0, essential: true })
   }
   /** Back above the whole province. Returns where it will lie, for the paper layers to lift off from there. */
   home(): Flat {
     const flat = this.flat()
     // From the film the way back stays dark, like the opening scene that follows.
-    this.show({ layers: ['prov'], lead: null, view: null, night: this.scene.night ? { stand: null, thread: [] } : null })
+    this.show({ layers: ['prov'], lead: null, night: this.scene.night ? { stand: null, thread: [], view: null } : null })
     this.away()
     this.map.easeTo({ ...this.camera('all', true), duration: this.still ? 0 : 1000, essential: true })
     return flat
   }
   /** What was under the cursor is about to move away. */
   private away() { this.lastKey = ''; this.onHover(null) }
-  private go(view: NonNullable<Scene['view']>, jump: boolean) {
-    const to = this.camera(view, jump)
+  private go(view: Camera) {
+    const to = this.camera(view)
     this.away()
-    if (jump || this.still) this.map.easeTo({ ...to, duration: 0, essential: true })
+    if (this.still) this.map.easeTo({ ...to, duration: 0, essential: true })
     else {
       const from = this.map.getZoom()
       const c = this.map.getCenter()
@@ -349,7 +357,7 @@ export class TourScene {
     }
   }
   /** Film cut: start wide and turned away while the screen is covered, then push in and keep turning slowly. */
-  private pushIn(view: Exclude<NonNullable<Scene['view']>, 'all'>) {
+  private pushIn(view: Exclude<Camera, 'all'>) {
     const to = this.camera(view)
     this.away()
     this.map.easeTo({ ...to, zoom: to.zoom - 1.1, bearing: view.bearing - 34, pitch: Math.max(0, view.pitch - 26), duration: 0, essential: true })
@@ -357,9 +365,13 @@ export class TourScene {
     const since = performance.now()
     this.map.once('moveend', () => {
       // A visitor who grabs the map ends the move early and keeps the camera.
-      if (!this.open || this.still || this.scene.view !== view || performance.now() - since < 2200) return
+      if (!this.open || this.still || this.scene.night?.view !== view || performance.now() - since < 2200) return
       this.map.easeTo({ ...to, bearing: view.bearing + 13, zoom: to.zoom + 0.12, duration: 16000, easing: (t) => t, essential: true })
     })
+  }
+  locateWard(w: TourWard) {
+    const frame = this.data.frame
+    this.go({ at: frame.inv(w.x, w.y), km: Math.max(3.4, (w.box[2] - w.box[0]) * 1.7 / frame.km), pitch: 50, bearing: -10 })
   }
   zoomBy(d: number) {
     const { dx, dy } = this.room()
@@ -371,12 +383,12 @@ export class TourScene {
   pitch() { return this.map.getPitch() }
 
   /* ---------- scenes ---------- */
-  show(scene: Scene, jump = false) {
+  show(scene: Scene, replay = false) {
     const was = this.scene
     this.scene = scene
     const now = performance.now()
     // A filter or a late result refreshes the scene in place; only a new subject starts its gesture again.
-    const same = was.lead === scene.lead && !scene.view
+    const same = was.lead === scene.lead && !replay
     if (!same) this.since = now
     const has = (k: SheetKey) => scene.layers.includes(k)
     const alley = scene.lead === 'alley'
@@ -385,7 +397,7 @@ export class TourScene {
     const night = scene.night ?? null
     this.nightfall(!!night)
     // Behind the landing paper the dark stage stands at once, or the light basemap would shine through.
-    for (const id of ['t-mask', 't-veil', 't-tile']) this.paint(id, TourScene.OPACITY[id] + '-opacity-transition', { duration: this.still || (jump && night) ? 0 : 900, delay: 0 })
+    for (const id of ['t-mask', 't-veil', 't-tile']) this.paint(id, TourScene.OPACITY[id] + '-opacity-transition', { duration: this.still || (night && !night.view) ? 0 : 900, delay: 0 })
     // Streets are the ground for shops and companies, and the subject only on their own stop.
     const soft = scene.lead === 'poi' || scene.lead === 'site'
     this.paint('t-lane', 'line-color', alley ? ALLEY_COLOR : LANE_COLOR)
@@ -403,12 +415,14 @@ export class TourScene {
     if (scene.trail) (this.map.getSource('t-trail') as GeoJSONSource).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: scene.trail } })
     this.focusOn(scene.focus ?? null)
     this.setHover(-1)
-    if (scene.view && scene.view !== 'all' && scene.night && !jump && !this.still) this.pushIn(scene.view)
-    else if (scene.view) this.go(scene.view, jump)
+    if (night?.view && !same) {
+      if (night.view !== 'all' && !this.still) this.pushIn(night.view)
+      else this.go(night.view)
+    }
 
     // Gestures start from the subject of the stop and spread outwards.
-    const [px, py] = scene.view && scene.view !== 'all' ? this.data.frame.fwd(...scene.view.at) : this.data.model.core
-    const wait = jump || this.still || !scene.view ? 120 : 650
+    const [px, py] = scene.origin ? this.data.frame.fwd(...scene.origin) : this.data.model.core
+    const wait = night?.view && !this.still ? 650 : 120
     if (!same) this.pulse = this.still ? null : { x: px, y: py, at: now + wait, speed: 260 }
     if (night) this.raise((w) => (w.code === night.stand ? STAND : night.stand ? LOW : FAR), px, py, now + (same ? 0 : wait), 520, (w) => (w.code === night.stand ? '#F2B632' : w.town ? '#1D8072' : '#125650'))
     else if (tiles && same) { /* already standing */ } else if (tiles) this.raise((w) => (w.town ? 1500 : 420), px, py, now + wait, 420, () => null)
@@ -436,10 +450,10 @@ export class TourScene {
       const key = (only ?? []).join()
       if (!was.layers.includes('poi')) this.pins.clear()
       this.pinKey = key
-      this.pinsAt = now + (jump || !scene.view ? 0 : 900)
+      this.pinsAt = now
     }
     this.flowKey = ''
-    if (alley) void this.loadLanes(true)
+    if (has('road')) void this.loadLanes(alley ? scene.origin : undefined)
   }
   /** The film plays on a dark relief without the basemap: the same colours as the opening scene. */
   private nightfall(on: boolean) {
@@ -489,14 +503,12 @@ export class TourScene {
   }
 
   /* ---------- roads in detail ---------- */
-  private async loadLanes(force = false) {
+  private async loadLanes(origin?: LngLat) {
     const zoom = this.map.getZoom()
-    const v = this.scene.view
     let b: number[]
-    if (force && v && v !== 'all') {
-      const dy = (v.km / 111) * 0.75
-      const dx = v.km / 104
-      b = [v.at[0] - dx, v.at[1] - dy, v.at[0] + dx, v.at[1] + dy]
+    if (origin && zoom < 13.4) {
+      const [lon, lat] = origin
+      b = [lon - 0.008, lat - 0.006, lon + 0.008, lat + 0.006]
     } else {
       if (zoom < 13.4 || !this.scene.layers.includes('road')) return
       const q = this.map.getBounds()
@@ -823,6 +835,7 @@ export class TourScene {
       this.ripples.add(x, y, 90 / this.view.k, now, '#10292E')
       this.pulse = { x, y, at: now, speed: 420 / this.view.k }
     }
+    if (t?.kind === 'ward') this.map.stop()
     if (t) this.onPick(t)
   }
   /** Same highlight as the mouse, driven from a card or a list. */

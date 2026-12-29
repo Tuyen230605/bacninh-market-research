@@ -3,6 +3,8 @@
   position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: clip; font-size: 15px; color: #10292e;
 }
 .tour > * { pointer-events: auto; }
+/* Let the opening tap finish before the underlying map accepts ward selections. */
+.tour.diving { pointer-events: auto; }
 .tour button { min-height: 44px; }
 .tour h1, .tour h2 { font-family: 'Phudu Variable', 'Manrope Variable', sans-serif; margin: 0; letter-spacing: -.3px; }
 .tour-wait, .tour .intro { --ring: #f2b632; }
@@ -263,13 +265,10 @@
 .leg { display: block; height: 5px; border-radius: 4px; background: #d5e0dd; overflow: hidden; margin-bottom: 7px; transition: height .2s; }
 .rail li button:hover .leg { height: 9px; }
 .leg i { display: block; height: 100%; border-radius: inherit; background: #006e62; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--go); }
-.past .leg i, .now .leg i:not(.run) { transform: none; }
-.leg .run { animation: reveal linear both; transition: none; }
+.past .leg i, .now .leg i { transform: none; }
 .leg-name { display: block; white-space: nowrap; }
 .rail .now { color: #10292e; }
 .rail .past { color: #2f5e58; }
-.tour .round { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #006e62; color: white; transition: transform .3s var(--pop), background-color .2s; }
-.round:hover { transform: scale(1.08); background: #04534e; }
 .tour .step { width: 44px; flex: none; display: grid; place-items: center; border-radius: 13px; color: #2f474d; }
 .step:hover:not(:disabled) { background: #e3efec; }
 .step:hover:not(:disabled) svg { transform: translateX(3px); } .step:first-of-type:hover:not(:disabled) svg, .step[aria-label='Điểm trước']:hover:not(:disabled) svg { transform: translateX(-3px); }
@@ -329,3 +328,21 @@
 /* Two buttons beside each other and the door to the film below them, also on a small phone. */
 @media (max-width: 379px) { .hero .cta { padding: 0 14px; font-size: 14.5px; } .hero > div { gap: 8px; } }
 @media (max-width: 759px) and (max-height: 700px) { .hero { bottom: 24px; gap: 9px; } .hero h1 { font-size: 50px; } .hero > div { padding-top: 2px; } .hero .cta { min-height: 48px; } .flag { bottom: 282px; } }
+
+.rail-controls:not([hidden]) { display: flex; flex: 1; min-width: 0; align-items: center; gap: inherit; }
+.rail-toggle {
+  flex: none; min-width: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 16px; color: #24574e; background: #e9f2ef;
+}
+.rail-toggle:hover, .rail-toggle:focus-visible { background: #d7eae3; }
+.rail.collapsed { left: auto; height: auto; padding: 0; border-radius: 16px; }
+.rail-toggle span { font-size: 13px; font-weight: 700; white-space: nowrap; }
+@media (hover: hover) {
+  .rail-toggle span { display: none; }
+  .rail-toggle:hover span, .rail-toggle:focus-visible span { display: inline; }
+}
+.rail-toggle:has(span) { gap: 5px; }
+@media (max-width: 759px) {
+  .rail-hint { display: none; }
+  .rail-controls { justify-content: space-between; }
+}
